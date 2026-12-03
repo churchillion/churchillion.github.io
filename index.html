@@ -401,6 +401,116 @@ body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
 .tscroll{overflow-x:auto}.tscroll table{border-collapse:collapse;width:100%;font-size:13px}.tscroll th,.tscroll td{padding:7px 8px;border-bottom:1px solid #ffffff14;text-align:right;white-space:nowrap}.tscroll th:first-child,.tscroll td:first-child{text-align:left}
 .admrow button.hl{background:#3bd16f;color:#07100b;border-color:#3bd16f}
 .chips .more{background:transparent!important;border-style:dashed!important;color:var(--dim)!important}
+/* ---------- Dawg Party ---------- */
+.big.party{background:linear-gradient(135deg,#ff4fb0,#ffb938);color:#2a0b1c;box-shadow:0 6px 0 #a0306f,0 10px 24px #ff4fb055;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(16px,2.6vw,21px)}
+.big.party small{font:800 11px Outfit;letter-spacing:.12em;text-transform:uppercase;background:#2a0b1c22;padding:3px 7px;border-radius:6px}
+.big.party:active{box-shadow:0 1px 0 #a0306f}
+.phero{display:flex;align-items:center;gap:16px;margin:0 0 18px}.phero .dawgsvg{width:96px;height:96px;flex:none;filter:drop-shadow(0 6px 12px #0008)}
+.phero h1{margin:0;font:400 clamp(26px,6vw,40px) Bungee;color:var(--gold);letter-spacing:.04em}.phero p{margin:4px 0 0;color:#f3e4d2;font-weight:600}
+.dawgsvg .puff{opacity:0}
+.pmenu{display:grid;gap:12px;justify-items:center;margin:0 0 8px}.pmenu .big{width:min(520px,100%)}
+.pjoin{display:flex;gap:8px;width:min(520px,100%)}
+.pjoin input{flex:1;height:54px;border-radius:12px;border:2px solid var(--edge);background:#140c12;color:#fff;font:400 24px Bungee;letter-spacing:.3em;text-align:center;text-transform:uppercase}
+.pjoin input:focus{outline:none;border-color:var(--gold)}
+.ppub{display:grid;gap:8px;margin:0 0 18px}
+.proom{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid #ffffff1c;background:#ffffff0b;color:var(--ink);font:600 15px Outfit;text-align:left}
+.proom:hover{border-color:var(--gold)}.proom b{font:400 18px Bungee;letter-spacing:.12em;color:var(--gold)}
+.pill{font:800 11px Outfit;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#3bd16f2b;color:#8ff0b0}
+.pill.playing{background:#ff4fb02b;color:#ffb3df}.pill.bad{background:#ff5a4f33;color:#ffb3a8;margin-left:6px}
+.prules{margin:18px 0 0;padding:12px 16px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff14}
+.prules summary{cursor:pointer;font:400 14px Bungee;letter-spacing:.06em;color:var(--gold)}.prules ol{margin:10px 0 0;padding-left:20px;color:#f3e4d2}.prules li{margin:6px 0}
+.pcode{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 16px;padding:16px;border-radius:16px;border:2px dashed var(--gold);background:#ffc83d12}
+.pcode small{font:800 12px Outfit;letter-spacing:.2em;color:var(--dim)}.pcode b{font:400 clamp(40px,12vw,64px)/1 Bungee;letter-spacing:.18em;color:var(--gold)}
+.pslots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.pslot{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:14px;background:#ffffff0b;border:1px solid #ffffff1c;min-height:150px}
+.pslot .ch{width:70px;height:98px}.pslot b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pslot.me{border-color:var(--gold);background:#ffc83d14}
+.pslot.empty{justify-content:center;border-style:dashed;color:var(--dim);font-weight:600;font-size:13px}
+.pslot .kick{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:1px solid #ffffff33;background:#0006;color:#ffb3a8;font:700 16px/1 Outfit}
+.pwait{color:#f3e4d2;font-weight:600}
+.pt{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding-bottom:84px}
+.ptop{width:100%;text-align:center;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--edge)}
+.ptop small{font:800 11px Outfit;letter-spacing:.16em;color:var(--dim)}.ptop h2{margin:4px 0 6px;font:400 clamp(18px,4.4vw,26px) Bungee;line-height:1.2}
+.ptop h2.new{animation:dig .6s cubic-bezier(.2,1.4,.4,1)}
+#ptSaid{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;min-height:24px}
+#ptSaid span{font:700 12px Outfit;padding:3px 8px;border-radius:99px;border:1px solid var(--c);color:#fff;background:#0004}
+#ptSaid .more{border-style:dashed;border-color:#ffffff44;color:var(--dim)}
+.ptable{position:relative;width:min(560px,100%);aspect-ratio:1/0.98;margin:34px 0 6px}
+.ptable.shake{animation:shake .45s}
+.pring{position:absolute;inset:14% 12%;border-radius:50%;background:radial-gradient(#3a6b8a 0%,#24465c 55%,#162b38 100%);box-shadow:inset 0 0 0 6px #ffffff12,inset 0 10px 30px #0008,0 10px 40px #0007}
+.pring::after{content:'';position:absolute;inset:18%;border-radius:50%;border:2px dashed #ffffff18}
+.pseat{position:absolute;transform:translate(-50%,-58%);display:flex;flex-direction:column;align-items:center;gap:1px;width:100px;text-align:center;transition:filter .3s,opacity .3s}
+.pseat .ch{width:clamp(48px,12vw,66px);height:auto;aspect-ratio:80/112}
+.pseat b{font-size:13px;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 7px;border-radius:99px;background:#000a}
+.pseat.me b{background:var(--gold);color:#3a1010}
+.pseat.hold .ch{filter:drop-shadow(0 0 10px #ff4fb0) drop-shadow(0 0 3px #fff)}
+.pseat.hold b{box-shadow:0 0 0 2px #ff4fb0}
+.pseat.dead{opacity:.45;filter:grayscale(1)}
+.hrts{color:#ff4f6d;font-size:14px;letter-spacing:1px;text-shadow:0 1px 0 #000}.hrts.out{font:800 11px Outfit;letter-spacing:.12em;color:#aaa}
+.bone{display:block;width:56px;height:5px;border-radius:3px;background:#0008;overflow:hidden}.bone i{display:block;height:100%;background:linear-gradient(90deg,#f2e6c8,#ffc83d);transition:width .5s}
+.pdawg{position:absolute;left:50%;top:50%;width:clamp(70px,17vw,104px);transform:translate(-50%,-50%) scale(calc(1 + var(--puff,0) * .45));transition:left .45s cubic-bezier(.3,1.4,.5,1),top .45s cubic-bezier(.3,1.4,.5,1);z-index:2;filter:drop-shadow(0 8px 10px #0009)}
+.pdawg .dawgsvg{width:100%;height:auto;animation:wob calc(1.1s - var(--puff,0) * .9s) ease-in-out infinite alternate}
+.pdawg .puff{opacity:calc(var(--puff,0) * .55);mix-blend-mode:multiply}
+.pdawg .brow{opacity:calc(var(--puff,0) * 1.4)}
+.pdawg.wait .dawgsvg{animation:none;opacity:.85}
+.pcount{position:absolute;inset:0;display:grid;place-items:center;font:400 42px Bungee;color:#fff;text-shadow:0 3px 0 #000,0 0 20px #000}
+@keyframes wob{from{transform:rotate(-5deg) scale(1)}to{transform:rotate(5deg) scale(1.04)}}
+.pfx{position:absolute;inset:0;pointer-events:none;z-index:3}
+.pf{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.pf.bub{display:flex;flex-direction:column;align-items:center;animation:bubup 2.2s ease-out forwards}
+.pf.bub span{font:800 15px Outfit;padding:6px 12px;border-radius:12px;background:#fff;color:#1a1016;border:3px solid var(--c);box-shadow:0 4px 0 #0006}
+.pf.bub small{font:800 10px Outfit;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 1px 2px #000}
+@keyframes bubup{0%{transform:translate(-50%,-30%) scale(.4);opacity:0}12%{transform:translate(-50%,-150%) scale(1.05);opacity:1}80%{opacity:1}100%{transform:translate(-50%,-190%);opacity:0}}
+.pf.bark{font:400 clamp(28px,7vw,44px) Bungee;color:#ff4f4f;-webkit-text-stroke:2px #fff;text-shadow:0 4px 0 #000;animation:barkit 1.8s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes barkit{0%{transform:translate(-50%,-100%) scale(.2) rotate(-20deg)}20%{transform:translate(-50%,-140%) scale(1.25) rotate(6deg)}80%{opacity:1}100%{transform:translate(-50%,-150%) scale(1);opacity:0}}
+.pf.heart{font:400 24px Bungee;color:#ff4f6d;text-shadow:0 2px 0 #000;animation:bubup 1.8s ease-out forwards}.pf.heart.lose{color:#aaa}
+.pf.outst{font:400 26px Bungee;color:#fff;background:#d6453a;padding:2px 12px;border-radius:8px;transform:translate(-50%,-50%) rotate(-12deg);animation:stamp 2.4s forwards}
+@keyframes stamp{0%{transform:translate(-50%,-50%) rotate(-12deg) scale(3);opacity:0}15%{transform:translate(-50%,-50%) rotate(-12deg) scale(1);opacity:1}85%{opacity:1}100%{opacity:0}}
+.pstatus{min-height:26px;text-align:center;font-weight:600;color:#f3e4d2;padding:0 10px}.pstatus b{color:var(--gold)}.pstatus.bad{color:#ffb3a8}.pstatus.bad b{color:#fff}
+.pdock{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;display:flex;gap:8px;width:min(560px,calc(100% - 24px));padding:8px;border-radius:16px;background:#1a0f16f2;border:2px solid #ff4fb0;box-shadow:0 0 30px #ff4fb066,0 10px 30px #000a;animation:dig .4s}
+.pdock input{flex:1;height:52px;border-radius:10px;border:0;background:#fff;color:#1a1016;font:700 19px Outfit;padding:0 14px}
+.pdock input:disabled{opacity:.5}.pdock input.shake{animation:nope .3s}
+.pdock .drop{min-width:92px;border:0;border-radius:10px;background:#ff4fb0;color:#2a0b1c;font:400 17px Bungee;letter-spacing:.06em}
+.pwatch{color:var(--dim);font-size:13px;text-align:center}
+.pleave{margin-top:4px}
+.pwin{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 16px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#ffc83d30,#ff4fb01c);border:1px solid var(--gold)}
+.pwin .ch{width:90px;height:auto;aspect-ratio:80/112}.pwin small{font:800 12px Outfit;letter-spacing:.2em;color:var(--gold)}.pwin h1{margin:0;font:400 clamp(24px,6vw,36px) Bungee}.pwin p{margin:2px 0 0;color:#f3e4d2;font-weight:600}
+.pstand{display:grid;gap:8px;margin:0 0 18px}
+.prow{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff14}.prow.me{border-color:var(--gold)}
+.prow .pl{width:34px;font:400 18px Bungee;text-align:center}.prow .ch{width:36px;height:auto;aspect-ratio:80/112}.prow b{display:block}.prow small{color:var(--dim);font-weight:600}
+.confetti{position:fixed;top:-12px;z-index:60;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:rain linear forwards}
+.cta.gift .pv{width:74px;flex:0 0 74px}.cta.gift .pv .ch{width:100%;height:auto}
+/* suggestions */
+#sugText{display:block;width:100%;border-radius:12px;border:2px solid var(--edge);background:#140c12;color:#fff;font:600 16px Outfit;padding:12px;resize:vertical}
+#sugText:focus{outline:none;border-color:var(--gold)}
+.sugcount{text-align:right;font-size:12px;color:var(--dim);margin:4px 0 8px}
+.warnnote{padding:10px 12px;border-radius:10px;background:#ff5a4f1a;border:1px solid #ff5a4f55;font-size:14px;color:#ffd9d3}
+.sug{padding:12px 14px;margin:0 0 10px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff14}
+.sugtop{display:flex;align-items:center;gap:6px}.sugtop small{margin-left:auto;color:var(--dim)}.sug p{margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sugact{display:flex;gap:8px;flex-wrap:wrap}.chipbtn.danger{border-color:#ff5a4f88;color:#ffb3a8}
+.plsearch{display:flex;gap:8px;margin:0 0 14px}.plsearch input{flex:1;height:48px;border-radius:10px;border:2px solid var(--edge);background:#140c12;color:#fff;font:600 16px Outfit;padding:0 12px}
+.plrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;margin:0 0 8px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff14}.plrow.banned{border-color:#ff5a4f55;background:#ff5a4f0d}
+.plinfo{flex:1 1 220px}.plinfo small{display:block;color:var(--dim);font-weight:600}.plinfo .coin{width:12px;height:12px;vertical-align:-1px}
+.plact{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.setc{display:flex;gap:4px}.setc input{width:100px;height:36px;border-radius:8px;border:1px solid #ffffff33;background:#140c12;color:#fff;padding:0 8px;font:600 14px Outfit}
+/* server-wide effects */
+.fxban{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:80;max-width:calc(100vw - 24px);padding:10px 18px;border-radius:12px;background:#ffc83d;color:#2a0b1c;font:400 clamp(13px,2.6vw,17px) Bungee;letter-spacing:.04em;text-align:center;box-shadow:0 8px 30px #000a;animation:dig .5s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.fxban.red{background:#d6453a;color:#fff}.fxban.pa{background:#1f3fa8;color:#fff;font:700 clamp(15px,3vw,20px) Outfit;letter-spacing:0}.fxban.pa b{font:400 13px Bungee;letter-spacing:.1em;color:#ffc83d;margin-right:6px}
+.fxfall{position:fixed;top:-80px;z-index:70;pointer-events:none;transform:scale(var(--s));animation:fxfall linear forwards}
+.fxfall.logo img{width:56px;height:auto;display:block}.fxfall.snow{color:#fff;font-size:22px;text-shadow:0 0 6px #fff}.fxfall.coinf .coin{width:30px;height:30px}
+@keyframes fxfall{to{transform:translateY(calc(100vh + 160px)) rotate(var(--r)) scale(var(--s))}}
+body.fx-aus{transform:rotate(180deg)}
+body.fx-disco{animation:disco 1.6s linear infinite}
+body.fx-quake{animation:quake .5s infinite}
+body.fx-tiny{transform:scale(.62);transform-origin:50% 40%}
+body.fx-comic,body.fx-comic *{font-family:"Comic Sans MS","Comic Sans","Chalkboard SE",cursive!important}
+body.fx-spin{animation:fxspin 9s linear infinite}@keyframes fxspin{to{transform:rotate(360deg)}}
+body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:none;animation:fxfire .9s steps(2) infinite;box-shadow:inset 0 0 120px 30px #ff2a2a}
+@keyframes fxfire{50%{box-shadow:inset 0 0 40px 0 #ff2a2a00}}
+.fxjake{position:fixed;left:50%;bottom:-20px;z-index:75;width:min(220px,50vw);transform:translateX(-50%);animation:fxpeek 2.5s ease-in-out infinite alternate;pointer-events:none}
+.fxjake svg{width:100%;height:auto}
+@keyframes fxpeek{from{transform:translate(-50%,70%)}to{transform:translate(-50%,10%) rotate(4deg)}}
+@media (max-width:520px){.pslots{grid-template-columns:repeat(2,1fr)}.pseat{width:84px}.pseat b{max-width:84px;font-size:12px}.phero .dawgsvg{width:72px;height:72px}}
+@media (prefers-reduced-motion:reduce){body.fx-spin,body.fx-quake,body.fx-disco{animation:none}}
 </style>
 </head>
 <body>
@@ -427,6 +537,7 @@ body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
   <div class="tbot">
     <button class="big" id="go">▼ Daily dig ▼</button>
     <button class="big alt" id="rndBtn">Endless dig ∞</button>
+    <button class="big party" id="partyBtn"><span class="pdog">🐶</span> Dawg Party <small>multiplayer</small></button>
     <div class="nav3">
       <button class="navt hot" id="lbBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6"/></svg>Leaderboard</button>
       <button class="navt" id="shopBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h16l-1.5 11h-13z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/></svg>Shop</button>
@@ -436,6 +547,7 @@ body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
     <div class="links">
       <button class="chipbtn" id="howBtn">How to play</button>
       <button class="chipbtn" id="sndBtn">Sound check</button>
+      <button class="chipbtn" id="sugBtn">💡 Suggest a question</button>
     </div>
     <div class="howto" id="how" hidden><ol>
       <li>You get 7 prompts. Type an answer to each within 25 seconds. If it isn't in the database you can keep guessing until time runs out.</li>
@@ -466,6 +578,10 @@ body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
 <section class="page" id="pgShop" aria-label="Shop"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>SHOP</h2><span class="pcoins"></span></div><div class="pbody" id="shopBody"></div></section>
 <section class="page" id="pgSet" aria-label="Account settings"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>ACCOUNT</h2><span class="pcoins"></span></div><div class="pbody" id="setBody"></div></section>
 <section class="page" id="pgStats" aria-label="Stats"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>STATS</h2><span class="pcoins"></span></div><div class="pbody" id="statBody"></div></section>
+<section class="page" id="pgParty" aria-label="Dawg Party"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>DAWG PARTY</h2><span class="pcoins"></span></div><div class="pbody" id="partyBody"></div></section>
+<section class="page" id="pgInbox" aria-label="Suggestions"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>SUGGESTIONS</h2><span class="pcoins"></span></div><div class="pbody" id="inboxBody"></div></section>
+<section class="page" id="pgPlayers" aria-label="Players"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>PLAYERS</h2><span class="pcoins"></span></div><div class="pbody" id="plBody"></div></section>
+<div class="modal" id="mSuggest"><div class="sheet"><button class="x" data-close>×</button><div id="sugBody"></div></div></div>
 <section class="page" id="pgLocker" aria-label="Locker"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>LOCKER</h2><span class="pcoins"></span></div><div class="pbody" id="lockBody"></div></section>
 <div class="modal" id="mBuild"><div class="sheet"><div class="tape"></div><button class="x" data-close>×</button>
 <svg class="cone" viewBox="0 0 80 80" aria-hidden="true"><rect x="10" y="66" width="60" height="8" rx="2" fill="#3a2a22"/><path d="M33 8h14l15 58H18z" fill="#ff7a2a"/><path d="M29 24h22l3 12H26zM24 44h32l3 12H21z" fill="#fff4e0"/></svg>
@@ -474,6 +590,7 @@ body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
 <section class="results" id="results"><div class="rin" id="rin"></div></section>
 
 <script src="answers.js"></script>
+<script src="prompts2.js"></script>
 <script>
 {
 /* ======================= PROMPTS =======================
@@ -618,6 +735,14 @@ function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(see
 
 /* ---------- answer matching ---------- */
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/['’`.]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/^(mr|ms|mrs|dr|miss|mx|mister|ap) /,'').replace(/^(the|a|an) /,'').replace(/ (club|team|high school|middle school|elementary school|elementary|middle|high|hs|ms|es)$/,'');
+/* extra prompts (prompts2.js): one list from most common to rarest, split into tiers by position */
+if(window.MORE)for(const m of MORE){if(POOL.some(P=>P.p===m.p))continue;const it=m.a.split(','),n=it.length,c0=Math.max(4,Math.round(n*.06)),c1=c0+Math.round(n*.18),c2=c1+Math.round(n*.33),c3=n-2;
+  POOL.push({p:m.p,more:1,t:[it.slice(0,c0),it.slice(c0,c1),it.slice(c1,c2),it.slice(c2,c3),it.slice(c3)].map(r=>r.join(','))})}
+/* past dailies join the Endless and Dawg Party pools once they're 5+ days old */
+const AGE_DAYS=5;
+const TODAY_ET=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
+const daysAgo=(d)=>Math.round((Date.parse(TODAY_ET()+'T12:00:00Z')-Date.parse(d+'T12:00:00Z'))/864e5);
+for(const [d,list] of Object.entries(DAILY))if(daysAgo(d)>=AGE_DAYS)for(const P of list)if(!POOL.includes(P)&&!POOL.some(Q=>Q.p===P.p))POOL.push(P);
 if(window.EXTRA)[...POOL,...Object.values(DAILY).flat()].forEach(P=>{const x=EXTRA[P.p];if(x&&!P.merged){P.merged=1;P.t=P.t.map((row,i)=>x[i]&&x[i].length?row+','+x[i]:row)}});
 [...POOL,...Object.values(DAILY).flat()].forEach(P=>{if(P.map)return;P.map=new Map();P.list=P.t.map((row,ti)=>row.split(',').map(item=>{const names=item.split('|');names.forEach(n=>{const k=norm(n);if(k&&!P.map.has(k))P.map.set(k,{ti,name:names[0]})});return names[0]}))});
 /* edit distance with swaps (Damerau/OSA), bails out early past `max` */
@@ -947,6 +1072,7 @@ const ITEMS={
  lunch:{k:'skin',n:'Lunch Legend',p:1100,g:3},
  none:{k:'hat',n:'No hat',p:0,g:-2},
  hardhat:{k:'hat',n:'Hard Hat',p:0,g:-2},
+ dawgears:{k:'hat',n:'Dawg Ears',p:0,g:-3},
  beanie:{k:'hat',n:'Bulldogs Beanie',p:200,g:0},
  gradcap:{k:'hat',n:'Grad Cap',p:450,g:0},
  crown:{k:'hat',n:'Crown',p:1400,g:0},
@@ -999,6 +1125,7 @@ const HATS={
  tophat:'<rect x="-18" y="-3" width="36" height="4.5" rx="2.2" fill="#141218"/><rect x="-11.5" y="-27" width="23" height="25" rx="1.5" fill="#141218"/><rect x="-11.5" y="-9" width="23" height="4.5" fill="#8a2a1f"/>',
  halo:'<ellipse cx="0" cy="-12" rx="14" ry="4" fill="none" stroke="#ffe98a" stroke-width="3.2"/><ellipse cx="0" cy="-12" rx="14" ry="4" fill="none" stroke="#fff" stroke-width="1" opacity=".8"/>',
  party:'<g transform="rotate(14)"><path d="M-10 0L0-27L10 0Z" fill="#ff4fb0"/><path d="M-7-8L5-14M-4-16L3-20" stroke="#5ec8e8" stroke-width="2.2"/><circle cx="0" cy="-28" r="3.5" fill="#ffc83d"/></g>',
+ dawgears:'<path d="M-15 0Q-15-16 0-16Q15-16 15 0" fill="none" stroke="#1f3fa8" stroke-width="3.2"/><path d="M-13-9Q-27-12-25 6Q-20 0-14-2Z" fill="#8e8b85" stroke="#6e6b66" stroke-width="1"/><path d="M13-9Q27-12 25 6Q20 0 14-2Z" fill="#8e8b85" stroke="#6e6b66" stroke-width="1"/><path d="M-17-6Q-22-5-21 1" stroke="#c9a0a0" stroke-width="2" fill="none"/><path d="M17-6Q22-5 21 1" stroke="#c9a0a0" stroke-width="2" fill="none"/><circle cx="0" cy="-16" r="3.6" fill="#2fa84f"/>',
  chef:'<rect x="-12" y="-7" width="24" height="8" fill="#f6f3ec"/><circle cx="-8" cy="-13" r="7.5" fill="#fff"/><circle cx="0" cy="-18" r="8.5" fill="#fff"/><circle cx="8" cy="-13" r="7.5" fill="#fff"/><path d="M-12-6h24" stroke="#e4ded2" stroke-width="1"/>',
 };
 const TOOLS={
@@ -1073,7 +1200,7 @@ async function rpc(fn,args){
 }
 let ME=store.get('churchillion:me'),PROF=ME?store.get('churchillion:prof'):null,SHOP_OFF=false;
 let GUEST_EQ=store.get('churchillion:guesteq')||{};
-const TOY={};
+const TOY={},FXON={};
 function setMe(m){ME=m;store.set('churchillion:me',m);if(!m){PROF=null;store.set('churchillion:prof',null)}acctUI();drawDigger()}
 function acctUI(){
   const a=$('#acct');a.textContent=ME?ME.username:'Sign up';a.classList.toggle('guest',!ME);
@@ -1089,13 +1216,14 @@ function setProf(p,animate){
 async function refreshProfile(animate){
   if(!ONLINE||!ME)return;
   try{setProf(await rpc('get_profile',{p_token:ME.token}),animate);SHOP_OFF=false}
-  catch(e){if(e.missing)SHOP_OFF=true;else if(/sign in/i.test(e.message))setMe(null)}
+  catch(e){if(e.missing)SHOP_OFF=true;else if(/sign in|banned/i.test(e.message)){setMe(null);if(/banned/i.test(e.message))alert('This account has been banned.')}}
 }
-const owns=id=>!!ITEMS[id]&&(ITEMS[id].g===-2||(!!PROF&&(PROF.owned||[]).includes(id)));
+const owns=id=>!!ITEMS[id]&&(ITEMS[id].g===-2||(ITEMS[id].g===-3&&!!ME)||(!!PROF&&(PROF.owned||[]).includes(id)));
 function EQ(){
   const src=ME?(PROF&&PROF.equipped)||{}:GUEST_EQ,o={...DEF_EQ};
   for(const k in DEF_EQ){const v=src[k];if(v&&ITEMS[v]&&ITEMS[v].k===k&&owns(v))o[k]=v}
   if(TOY.wardrobe&&TOY.wear)Object.assign(o,TOY.wear);
+  if(FXON.jake)o.skin='jake';
   return o;
 }
 
@@ -1149,7 +1277,7 @@ function renderAcct(msg=''){
     er.textContent='One sec…';
     try{const d=await rpc(acctTab==='up'?'sign_up':'sign_in',{p_username:u,p_password:p});
       if(acctTab==='up'&&GUEST_EQ)store.set('churchillion:guesteq',{});
-      setMe(d);SFX.tier(2);await refreshProfile();renderAcct();postScore();rerenderPages();setTimeout(()=>closeM($('#mAcct')),900)}
+      setMe(d);SFX.tier(2);await refreshProfile();if(acctTab==='up'){try{await equip('dawgears',true)}catch(e){}}renderAcct();postScore();rerenderPages();setTimeout(()=>closeM($('#mAcct')),900)}
     catch(x){er.textContent=x.message}};
 }
 
@@ -1237,7 +1365,7 @@ function renderLocker(){
   const list=Object.keys(ITEMS).filter(id=>ITEMS[id].k===lockTab&&(owns(id)||TOY.wardrobe));
   const missing=Object.keys(ITEMS).filter(id=>ITEMS[id].k===lockTab&&!owns(id)).length;
   B.innerHTML=`<div class="stage"><div class="spot"></div>${charSVG(eq,'idle')}<div class="stagetxt"><h1>${ME?esc(ME.username):'Your locker'}</h1><p>${ITEMS[eq.skin].n} · ${ITEMS[eq.hat].n} · ${ITEMS[eq.tool].n}</p>${ME?`<p class="bal">${COIN}<b>${fmt(PROF?PROF.coins:0)}</b></p>`:''}</div></div>
-   ${ME?'':guestCard('Save your locker to an account')}
+   ${ME?'':`<div class="cta gift"><div class="pv">${charSVG({...eq,hat:'dawgears'},'idle')}</div><div><b>🎁 Free hat: Dawg Ears</b><span>Earn this hat for free by signing up for an account. Your locker, coins and unlocks get saved too.</span></div><button class="big" data-signup>Sign up free</button></div>`}
    <div class="seg three">${['skin','hat','tool'].map(k=>`<button data-k="${k}" class="${lockTab===k?'on':''}">${{skin:'Characters',hat:'Hats',tool:'Dig tools'}[k]}</button>`).join('')}</div>
    <div class="grid">${list.map(id=>`<button class="item lk r${rarity(ITEMS[id].p)} ${eq[lockTab]===id?'worn':''}" data-wear="${id}"><div class="pv">${charSVG({...eq,[lockTab]:id})}</div><div class="iname"><b>${esc(ITEMS[id].n)}</b><small>${eq[lockTab]===id?'Equipped':owns(id)?'Tap to wear':'Admin try-on'}</small></div></button>`).join('')}
    ${missing&&!TOY.wardrobe?`<button class="item more" id="toShop"><span>+${missing}</span><small>more in the shop</small></button>`:''}</div>`;
@@ -1310,6 +1438,12 @@ function showAdmin(){
   a.innerHTML=`<div class="admbar" id="admDrag"><b>⚙ ADMIN</b><span>drag me</span><button id="admMin" aria-label="Collapse">–</button><button id="admX" aria-label="Close">×</button></div>
    <div class="admbody">
     <div class="admrow"><button id="admStats" class="hl">📊 Open stats</button></div>
+    <div class="admrow"><button id="admInbox">📬 Suggestions</button><button id="admPlayers">👥 Players</button></div>
+    <div class="admsec">Server-wide trolls · everyone online sees it</div>
+    <div class="admrow"><select id="fxSel" aria-label="Effect">${Object.entries(FX).map(([k,f])=>`<option value="${k}">${f.n}</option>`).join('')}</select><select id="fxDur" aria-label="How long" style="flex:1">${[[15,'15s'],[30,'30s'],[60,'1 min'],[120,'2 min'],[300,'5 min']].map(([v,l])=>`<option value="${v}" ${v===30?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="admrow"><input id="fxMsg" maxlength="140" placeholder="announcement text (PA only)"></div>
+    <small class="admnote" id="fxDesc"></small>
+    <div class="admrow"><button id="fxGo" class="hl">📣 Blast it</button><button id="fxStop">Stop</button></div>
     <div class="admsec">Account · ${ME?`<b>${esc(ME.username)}</b> · ${COIN}<b id="admBal">${fmt(PROF?PROF.coins:0)}</b>`:'sign in to give yourself stuff'}</div>
     ${ME?`<div class="admrow"><input id="admAmt" type="number" value="1000" step="100" aria-label="Coins"><button data-c="1">Give</button><button data-c="-1">Take</button></div>
     <div class="admrow">${[100,1000,10000,100000].map(n=>`<button data-q="${n}">+${fmt(n)}</button>`).join('')}</div>
@@ -1333,7 +1467,12 @@ function showAdmin(){
   $('#tRain').onclick=()=>{for(let i=0;i<60;i++){const c=document.createElement('div');c.className='rcoin';c.innerHTML=COIN;c.style.cssText=`left:${Math.random()*100}vw;animation-delay:${Math.random()*1.2}s;animation-duration:${1.4+Math.random()}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}[988,1319,1568].forEach((f,i)=>tone(f,.12,{type:'square',vol:.05,when:i*.1}))};
   $('#tReset').onclick=()=>{try{localStorage.removeItem(DKEY())}catch(e){}titleState();msg("Today's dig reset on this device.")};
   $('#tPlay').onclick=()=>{if(G&&!$('#results').classList.contains('on'))return msg('Finish the current dig first.');closePages();$('#results').classList.remove('on');start('practice',DAILY[$('#tDay').value])};
-  $('#admStats').onclick=()=>openPage('pgStats');
+  const admGo=pg=>{if(innerWidth<760)a.classList.add('min');openPage(pg)};
+  $('#admStats').onclick=()=>admGo('pgStats');
+  $('#admInbox').onclick=()=>admGo('pgInbox');$('#admPlayers').onclick=()=>admGo('pgPlayers');
+  const fxd=()=>{$('#fxDesc').textContent=FX[$('#fxSel').value].d};$('#fxSel').onchange=fxd;fxd();
+  const blast=async(eff,secs)=>{msg('Sending…');try{const r=await rpc('admin_fx',{p_pw:ADMIN,p_effect:eff,p_seconds:secs,p_msg:$('#fxMsg').value.trim()||null});msg(eff?`Playing for everyone online (${r.online} right now).`:'Stopped.');ping()}catch(e){msg(e.missing?'Run supabase/5-party-admin.sql first.':e.message)}};
+  $('#fxGo').onclick=()=>blast($('#fxSel').value,+$('#fxDur').value);$('#fxStop').onclick=()=>blast(null,0);
   $('#admX').onclick=()=>{a.hidden=true};
   $('#admMin').onclick=()=>a.classList.toggle('min');
   $('#admOut').onclick=e=>{e.preventDefault();ADMIN='';sessionStorage.removeItem('churchillion:adm');a.hidden=true};
@@ -1342,7 +1481,7 @@ function showAdmin(){
     bar.onpointerup=()=>{bar.onpointermove=null;store.set('churchillion:admpos',[parseFloat(a.style.left)||0,parseFloat(a.style.top)||0])}};
 }
 function applyToys(){const v=$('#view');v.classList.toggle('disco',!!TOY.disco);v.classList.toggle('flip',!!TOY.flip);drawDigger();$('#xray')&&($('#xray').hidden=!TOY.xray);rerenderPages()}
-if(ADMIN)showAdmin();
+if(ADMIN)setTimeout(showAdmin,0);
 
 /* ---------- account settings page ---------- */
 let INFO=null,delArm=false;
@@ -1411,7 +1550,7 @@ async function renderStats(){
   if(!ADMIN){closePages();return}
   B.innerHTML='<p class="dim center">Loading stats…</p>';
   let d;try{d=await rpc('admin_stats',{p_pw:ADMIN,p_days:statDays})}catch(e){B.innerHTML=`<p class="err center">${esc(e.message)}</p>`;return}
-  const days=d.days||[],T=d.totals||{},td=days[days.length-1]||{},yd=days[days.length-2]||{};
+  const days=d.days||[],T=d.totals||{},N=d.now||{},td=days[days.length-1]||{},yd=days[days.length-2]||{};
   const delta=(a,b)=>{const x=(a||0)-(b||0);return x===0?'<small class="dim">same as yesterday</small>':`<small class="${x>0?'up':'down'}">${x>0?'▲':'▼'} ${fmt(Math.abs(x))} vs yesterday</small>`};
   const tile=(n,l,k)=>`<div class="stat"><b>${fmt(n||0)}</b><span>${l}</span>${k?delta(td[k],yd[k]):''}</div>`;
   const md=s=>{const [y,m,dd]=String(s).slice(0,10).split('-');return `${+m}/${+dd}`};
@@ -1424,19 +1563,319 @@ async function renderStats(){
      <div class="xax"><span>${md(days[0].day)}</span><span>${md(days[days.length-1].day)}</span></div></figure>`};
   B.innerHTML=`<div class="phead"><div><h1>Stats</h1><p>Admin only · today is ${md(td.day||TODAY)} (Eastern) · ${statDays} days shown</p></div></div>
    <div class="seg three">${[7,14,30].map(n=>`<button data-n="${n}" class="${statDays===n?'on':''}">${n} days</button>`).join('')}</div>
+   <h3 class="sec2">Right now</h3>
+   <div class="stats">${tile(N.online,'online now')}${tile(N.signed_in,'signed in')}${tile(N.digging,'mid-dig')}${tile(N.in_party,'in Dawg Party')}</div>
+   <div class="stats">${tile(N.rooms_open,'party rooms open')}${tile(N.games_live,'party games live')}${tile(N.peak_today,'browsers seen today')}${tile(T.suggestions,'suggestions')}</div>
    <h3 class="sec2">Today</h3>
    <div class="stats">${tile(td.visitors,'visitors','visitors')}${tile(td.daily_started,'daily digs started','daily_started')}${tile(td.endless_started,'endless digs started','endless_started')}${tile(td.signups,'new accounts','signups')}</div>
    <div class="stats">${tile(td.daily_finished,'daily digs finished')}${tile(td.daily_players,'daily players')}${tile(td.scores_posted,'scores posted')}${tile(td.avg_score,'avg posted score')}</div>
+   <div class="stats">${tile(td.party_games,'Dawg Party games','party_games')}${tile(td.party_finished,'party games finished')}${tile(td.party_players,'party players','party_players')}${tile(td.party_rooms,'rooms that played')}</div>
    <h3 class="sec2">Last ${statDays} days</h3>
-   <div class="minis">${chart('visitors','Visitors')}${chart('daily_started','Daily digs')}${chart('endless_started','Endless digs')}</div>
+   <div class="minis">${chart('visitors','Visitors')}${chart('daily_started','Daily digs')}${chart('endless_started','Endless digs')}${chart('party_games','Dawg Party games')}</div>
    <h3 class="sec2">All time</h3>
    <div class="stats">${tile(T.visitors_ever,'unique visitors')}${tile(T.accounts,'accounts')}${tile(T.digs_ever,'digs started')}${tile(T.coins_in_circulation,'coins held')}</div>
-   <details class="tbl"><summary>Table view</summary><div class="tscroll"><table><thead><tr><th>Day</th><th>Visitors</th><th>Daily started</th><th>Daily finished</th><th>Endless started</th><th>Endless finished</th><th>New accounts</th><th>Scores</th><th>Avg</th><th>Top</th></tr></thead>
-    <tbody>${days.slice().reverse().map(x=>`<tr><td>${md(x.day)}</td><td>${x.visitors}</td><td>${x.daily_started}</td><td>${x.daily_finished}</td><td>${x.endless_started}</td><td>${x.endless_finished}</td><td>${x.signups}</td><td>${x.scores_posted}</td><td>${x.avg_score}</td><td>${x.top_score}</td></tr>`).join('')}</tbody></table></div></details>
+   <div class="stats">${tile(T.party_games_ever,'party games ever')}${tile(T.banned,'banned accounts')}${tile(T.items_owned,'items owned')}${tile(T.suggestions,'suggestions')}</div>
+   <details class="tbl"><summary>Table view</summary><div class="tscroll"><table><thead><tr><th>Day</th><th>Visitors</th><th>Daily started</th><th>Daily finished</th><th>Endless started</th><th>Endless finished</th><th>Party games</th><th>Party players</th><th>New accounts</th><th>Scores</th><th>Avg</th><th>Top</th></tr></thead>
+    <tbody>${days.slice().reverse().map(x=>`<tr><td>${md(x.day)}</td><td>${x.visitors}</td><td>${x.daily_started}</td><td>${x.daily_finished}</td><td>${x.endless_started}</td><td>${x.endless_finished}</td><td>${x.party_games??0}</td><td>${x.party_players??0}</td><td>${x.signups}</td><td>${x.scores_posted}</td><td>${x.avg_score}</td><td>${x.top_score}</td></tr>`).join('')}</tbody></table></div></details>
    <p class="dim small">A visitor is one browser per day. Counting started the day this went live, so earlier days show 0.</p>`;
   B.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{statDays=+b.dataset.n;SFX.click();renderStats()});
 }
 PAGES.pgStats=()=>renderStats();
+
+/* ======================= DAWG PARTY: hot-potato multiplayer ======================= */
+const DAWG_SVG=`<svg class="dawgsvg" viewBox="0 0 120 120" aria-hidden="true">
+ <path d="M24 38Q4 30 9 58Q16 50 27 50Z" fill="#8e8b85"/><path d="M96 38Q116 30 111 58Q104 50 93 50Z" fill="#8e8b85"/>
+ <ellipse cx="60" cy="64" rx="44" ry="41" fill="#b3b0aa"/><ellipse class="puff" cx="60" cy="64" rx="44" ry="41" fill="#ff5a4a"/>
+ <path d="M44 34q16-8 32 0M48 41q12-5 24 0" stroke="#8e8b85" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <circle cx="43" cy="57" r="9" fill="#fff"/><circle cx="77" cy="57" r="9" fill="#fff"/>
+ <circle cx="44" cy="58" r="5.4" fill="#2fa84f"/><circle cx="76" cy="58" r="5.4" fill="#2fa84f"/><circle cx="44.6" cy="58" r="2.6" fill="#111"/><circle cx="75.4" cy="58" r="2.6" fill="#111"/>
+ <path class="brow" d="M33 45l16 5M87 45l-16 5" stroke="#5c5954" stroke-width="3.2" stroke-linecap="round"/>
+ <ellipse cx="60" cy="82" rx="27" ry="18" fill="#d4d1cb"/><ellipse cx="60" cy="71" rx="10" ry="6.5" fill="#1b1216"/><ellipse cx="57" cy="69" rx="3" ry="1.6" fill="#fff6"/>
+ <path d="M39 85Q60 109 81 85Q60 93 39 85Z" fill="#5a0f16"/><path d="M48 92Q60 103 72 92Q60 96 48 92Z" fill="#e05a5a"/>
+ <path d="M43 86l3.4 7 2.6-6ZM77 86l-3.4 7-2.6-6Z" fill="#fff"/>
+ <circle cx="60" cy="108" r="7" fill="#fff" stroke="#1a2690" stroke-width="2"/><text x="60" y="111" font-family="Bungee,sans-serif" font-size="6.5" fill="#1a2690" text-anchor="middle">WC</text>
+</svg>`;
+const PARTY_POOL=()=>POOL.filter(P=>P.t.reduce((s,r)=>s+(r?r.split(',').length:0),0)>=40);
+const findP=t=>POOL.find(P=>P.p===t)||Object.values(DAILY).flat().find(P=>P.p===t)||null;
+const PT={code:'',st:null,ver:0,off:0,lastEv:0,timer:null,pubT:null,busy:false,mode:'',msg:'',pos:{},raf:0};
+const pNow=()=>Date.now()+PT.off;
+function eqOf(e){const o={...DEF_EQ};for(const k in DEF_EQ){const v=e&&e[k];if(v&&ITEMS[v]&&ITEMS[v].k===k)o[k]=v}if(FXON.jake)o.skin='jake';return o}
+const hearts=(n)=>n>0?'<span class="hrts">'+'♥'.repeat(Math.min(5,n))+'</span>':'<span class="hrts out">OUT</span>';
+function partyRules(){return `<details class="prules" open><summary>How Dawg Party works</summary><ol>
+ <li>Everyone gets the same prompt. Whoever is holding <b>the Dawg</b> types an answer.</li>
+ <li>A real answer nobody has said yet this round passes the Dawg to the next player. Repeats and made-up answers don't count, so keep guessing.</li>
+ <li>The Dawg has a <b>hidden fuse</b> (10–30 seconds). It keeps burning while he's passed around. Get him with under 8 seconds left and you're topped up to 8.</li>
+ <li>When the fuse runs out, the Dawg <b>barks</b> at whoever is holding him. They lose a heart and a new prompt starts.</li>
+ <li>You start with <b>2 hearts</b> (max 5). Rare answers fill your bone meter: Topsoil 10 · Clay 30 · Bedrock 60 · Fossil 85 · Churchillion 100. Every 120 bones = an extra heart.</li>
+ <li>Last digger standing wins. 2 to 6 players, everyone plays with their account.</li></ol></details>`}
+const partyHero=()=>`<div class="phero">${DAWG_SVG}<div><h1>DAWG PARTY</h1><p>Hot potato with Churchillion prompts. Don't be holding the Dawg when he barks.</p></div></div>`;
+
+function renderParty(){
+  const B=$('#partyBody');clearTimeout(PT.pubT);
+  if(!ONLINE){B.innerHTML='<p class="center dim">Dawg Party needs the Churchillion server.</p>';return}
+  if(!ME){B.innerHTML=partyHero()+guestCard('Dawg Party needs an account')+'<p class="dim center">Players join with their account name, so everyone knows who they\'re up against.</p>'+partyRules();wireSignup(B);return}
+  if(PT.code&&PT.st){PT.mode='';return drawRoom()}
+  PT.mode='menu';
+  B.innerHTML=`${partyHero()}
+   <div class="pmenu">
+    <button class="big" id="pQuick">Quick play</button>
+    <button class="big alt" id="pHost">Host a private room</button>
+    <form class="pjoin" id="pJoin"><input id="pCode" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Room code"><button class="big sm">Join</button></form>
+    <div class="err center" id="pErr">${esc(PT.msg||'')}</div>
+   </div>
+   <h3 class="sec2">Public rooms</h3><div id="pPub" class="ppub"><p class="dim">Looking for rooms…</p></div>
+   ${partyRules()}`;
+  PT.msg='';
+  $('#pQuick').onclick=()=>enterRoom('party_quick',{p_token:ME.token});
+  $('#pHost').onclick=()=>enterRoom('party_create',{p_token:ME.token});
+  $('#pJoin').onsubmit=e=>{e.preventDefault();const c=$('#pCode').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){$('#pErr').textContent='Room codes are 4 letters';return}enterRoom('party_join',{p_token:ME.token,p_code:c})};
+  loadPublic();
+}
+async function loadPublic(){
+  if(PT.mode!=='menu'||!$('#pgParty').classList.contains('on'))return;
+  const el=$('#pPub');
+  try{const rooms=await rpc('party_rooms_open',{});if(!el.isConnected)return;
+    el.innerHTML=rooms.length?rooms.map(r=>`<button class="proom" data-code="${esc(r.code)}"><b>${esc(r.code)}</b><span>${esc(r.host)}'s room</span><span class="pill ${r.status}">${r.status==='lobby'?'in lobby':'playing'}</span><span>${r.players}/6</span></button>`).join(''):'<p class="dim">No public rooms right now. Hit <b>Quick play</b> to open one.</p>';
+    el.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>enterRoom('party_join',{p_token:ME.token,p_code:b.dataset.code}))}
+  catch(e){el.innerHTML=`<p class="err">${esc(e.missing?'Dawg Party switches on once the server update is installed.':e.message)}</p>`}
+  PT.pubT=setTimeout(loadPublic,5000);
+}
+async function enterRoom(fn,args){
+  SFX.click();const er=$('#pErr');if(er)er.textContent='One sec…';
+  try{const st=await rpc(fn,args);PT.code=st.code;PT.ver=0;PT.st=null;PT.lastEv=Math.max(0,...(st.ev||[]).map(e=>e.n));applyState(st);startPoll()}
+  catch(e){if(/sign in|banned/i.test(e.message))setMe(null);PT.msg=e.missing?'Dawg Party switches on once the server update is installed.':e.message;renderParty()}
+}
+function startPoll(){clearInterval(PT.timer);PT.timer=setInterval(poll,900)}
+async function poll(){
+  if(!PT.code||PT.busy||!ME)return;
+  try{const d=await rpc('party_state',{p_token:ME.token,p_code:PT.code,p_ver:PT.ver});
+    if(!PT.code)return;
+    if(d.same){PT.off=d.now-Date.now();return}
+    applyState(d)}
+  catch(e){if(/not in that room|closed|sign in|banned/i.test(e.message)){const m=/banned/i.test(e.message)?e.message:'You left the room (or it closed).';partyReset(m);if(/sign in|banned/i.test(e.message))setMe(null)}}
+}
+function partyReset(msg){clearInterval(PT.timer);cancelAnimationFrame(PT.raf);Object.assign(PT,{code:'',st:null,ver:0,lastEv:0,mode:'',msg:msg||''});if($('#pgParty').classList.contains('on'))renderParty()}
+function partyLeave(){if(PT.code&&ME)rpc('party_leave',{p_token:ME.token,p_code:PT.code}).catch(()=>{});partyReset()}
+addEventListener('pagehide',()=>{if(PT.code&&ME)try{fetch(`${BACKEND.url}/rest/v1/rpc/party_leave`,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:BACKEND.key,Authorization:'Bearer '+BACKEND.key},body:JSON.stringify({p_token:ME.token,p_code:PT.code})})}catch(e){}});
+
+function applyState(st){
+  const prev=PT.st;PT.st=st;PT.ver=st.ver;PT.off=st.now-Date.now();
+  if(!$('#pgParty').classList.contains('on'))return;
+  drawRoom(prev);
+  const evs=(st.ev||[]).filter(e=>e.n>PT.lastEv).sort((a,b)=>a.n-b.n);
+  evs.forEach((e,i)=>setTimeout(()=>partyEv(e),i*350));
+  if(evs.length)PT.lastEv=evs[evs.length-1].n;
+}
+const isHost=()=>PT.st&&ME&&PT.st.host===ME.username;
+const meM=()=>PT.st&&PT.st.members.find(m=>m.name===PT.st.me);
+
+function drawRoom(prev){
+  const st=PT.st,B=$('#partyBody');
+  if(PT.mode!==st.status){PT.mode=st.status;
+    if(st.status==='lobby')B.innerHTML=`<div class="plobby" id="pRoom"></div>`;
+    else if(st.status==='playing'){B.innerHTML=`<div class="pt">
+      <div class="ptop"><small id="ptMeta"></small><h2 id="ptPrompt"></h2><div class="said" id="ptSaid"></div></div>
+      <div class="ptable" id="ptTable"><div class="pring"></div><div id="ptSeats"></div><div class="pdawg" id="ptDawg">${DAWG_SVG}<span class="pcount" id="ptCount"></span></div><div class="pfx" id="ptFx"></div></div>
+      <div class="pstatus" id="ptStatus"></div>
+      <form class="pdock" id="ptDock" autocomplete="off" hidden><input id="ptAns" maxlength="40" placeholder="name an answer…" spellcheck="false" aria-label="Your answer"><button class="drop">PASS</button></form>
+      <div class="pwatch" id="ptWatch"></div>
+      <button class="chipbtn pleave" id="ptLeave">Leave game</button></div>`;
+      $('#ptDock').onsubmit=partyAnswer;$('#ptLeave').onclick=()=>{if(confirm('Leave the game? You\'ll be knocked out.')){partyLeave()}};
+      cancelAnimationFrame(PT.raf);PT.raf=requestAnimationFrame(partyTick)}
+    else B.innerHTML=`<div class="pdone" id="pRoom"></div>`;
+  }
+  if(st.status==='lobby')drawLobby();else if(st.status==='playing')drawTable(prev);else drawDone();
+}
+
+function drawLobby(){
+  const st=PT.st,R=$('#pRoom'),host=isHost(),n=st.members.length;
+  R.innerHTML=`<div class="pcode"><small>ROOM CODE</small><b>${esc(st.code)}</b><button class="chipbtn" id="pCopy">Copy code</button></div>
+   ${host?`<div class="seg"><button data-pub="0" class="${st.public?'':'on'}">🔒 Private</button><button data-pub="1" class="${st.public?'on':''}">🌎 Public</button></div>`:`<p class="dim center">${st.public?'Public room: anyone can join from the room list.':'Private room: friends join with the code.'}</p>`}
+   <div class="pslots">${Array.from({length:6},(_,i)=>{const m=st.members[i];return m?`<div class="pslot ${m.name===st.me?'me':''}">${charSVG(eqOf(m.equipped))}<b>${m.host?'👑 ':''}${esc(m.name)}</b>${host&&!m.host?`<button class="kick" data-kick="${esc(m.name)}" aria-label="Kick ${esc(m.name)}">×</button>`:''}</div>`:`<div class="pslot empty"><span>open seat</span></div>`}).join('')}</div>
+   ${host?`<button class="big" id="pStart" ${n<2?'disabled':''}>${n<2?'Need 2+ players':'Start game'} (${n}/6)</button>`:`<p class="center pwait">Waiting for <b>${esc(st.host)}</b> to start… (${n}/6)</p>`}
+   <div class="center"><button class="chipbtn" id="pLeave">Leave room</button></div>${partyRules()}`;
+  $('#pCopy').onclick=()=>{try{navigator.clipboard.writeText(st.code)}catch(e){}$('#pCopy').textContent='Copied!'};
+  $('#pLeave').onclick=()=>{SFX.click();partyLeave()};
+  R.querySelectorAll('[data-pub]').forEach(b=>b.onclick=async()=>{try{applyState(await rpc('party_set_public',{p_token:ME.token,p_code:PT.code,p_public:b.dataset.pub==='1'}))}catch(e){}});
+  R.querySelectorAll('[data-kick]').forEach(b=>b.onclick=async()=>{try{applyState(await rpc('party_kick',{p_token:ME.token,p_code:PT.code,p_name:b.dataset.kick}))}catch(e){}});
+  const s=$('#pStart');if(s)s.onclick=hostStart;
+}
+async function hostStart(){
+  const b=$('#pStart');if(b){b.disabled=true;b.textContent='Shuffling prompts…'}
+  const r=rng(Date.now()),a=PARTY_POOL().slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  try{applyState(await rpc('party_start',{p_token:ME.token,p_code:PT.code,p_prompts:a.slice(0,60).map(P=>P.p)}));SFX.tier(2)}
+  catch(e){if(b){b.disabled=false;b.textContent=e.message}}
+}
+
+function seatPos(){
+  const st=PT.st,pl=st.members.filter(m=>m.playing).sort((a,b)=>a.seat-b.seat),n=pl.length,mi=Math.max(0,pl.findIndex(m=>m.name===st.me));PT.pos={};
+  pl.forEach((m,i)=>{const a=Math.PI/2+(i-mi)*2*Math.PI/n;PT.pos[m.name]={x:50+40*Math.cos(a),y:52+34*Math.sin(a)}});
+  return pl;
+}
+function drawTable(prev){
+  const st=PT.st,pl=seatPos(),P=st.prompts[st.pidx%Math.max(1,st.prompts.length)]||'';
+  $('#ptMeta').textContent=`ROOM ${st.code} · PROMPT ${st.pidx+1}`;
+  if($('#ptPrompt').textContent!==P){$('#ptPrompt').textContent=P;const pr=$('#ptPrompt');pr.classList.remove('new');void pr.offsetWidth;pr.classList.add('new')}
+  $('#ptSaid').innerHTML=st.said.slice().reverse().slice(0,14).map(s=>`<span style="--c:${TIERS[s.ti].c}">${esc(s.name)}</span>`).join('')+(st.said.length>14?`<span class="more">+${st.said.length-14}</span>`:'');
+  $('#ptSeats').innerHTML=pl.map(m=>{const p=PT.pos[m.name];return `<div class="pseat ${m.alive?'':'dead'} ${m.name===st.turn?'hold':''} ${m.name===st.me?'me':''}" style="left:${p.x}%;top:${p.y}%" data-who="${esc(m.name)}">
+     ${charSVG(eqOf(m.equipped),'idle')}<b>${esc(m.name)}</b>${hearts(m.alive?m.hearts:0)}<i class="bone" title="${m.bone}/120 bones to an extra heart"><i style="width:${Math.min(100,m.bone/1.2)}%"></i></i></div>`}).join('');
+  const h=PT.pos[st.turn],d=$('#ptDawg');
+  if(h){d.style.left=(50+(h.x-50)*.38)+'%';d.style.top=(50+(h.y-50)*.38)+'%'}
+  const watch=st.members.filter(m=>!m.playing);
+  $('#ptWatch').innerHTML=watch.length?`Watching: ${watch.map(m=>esc(m.name)).join(', ')} · they play next game`:'';
+  const me=meM(),mine=st.turn===st.me&&me&&me.alive,dock=$('#ptDock'),was=!dock.hidden;
+  dock.hidden=!mine;
+  if(mine&&!was){$('#ptAns').value='';setTimeout(()=>{const i=$('#ptAns');if(i&&!dock.hidden)i.focus()},60);tone(880,.08,{type:'triangle',vol:.12});tone(1320,.1,{type:'triangle',vol:.1,when:.08})}
+  pStatus();
+}
+function pStatus(msg,kind){
+  const st=PT.st,el=$('#ptStatus');if(!el)return;
+  if(msg){el.className='pstatus '+(kind||'');el.innerHTML=msg;clearTimeout(PT.stT);PT.stT=setTimeout(()=>{PT.stT=0;pStatus()},2200);return}
+  if(PT.stT)return;
+  const me=meM();el.className='pstatus';
+  el.innerHTML=!me||!me.playing?'You joined mid-game. You\'ll play the next one.':!me.alive?'💀 You\'re out. Watching the rest…':st.turn===st.me?'<b>You have the Dawg!</b> Name an answer to pass him.':`<b>${esc(st.turn||'')}</b> has the Dawg…`;
+}
+function partyTick(){
+  const st=PT.st;if(!st||st.status!=='playing'||!$('#ptDawg')){return}
+  const held=(pNow()-st.turn_started)/1000,d=$('#ptDawg'),c=$('#ptCount');
+  if(held<0){c.textContent=Math.ceil(-held);d.style.setProperty('--puff',0);d.classList.add('wait')}
+  else{c.textContent='';d.classList.remove('wait');d.style.setProperty('--puff',Math.min(1,held/22).toFixed(3))}
+  const inp=$('#ptAns');if(inp)inp.disabled=held<0;
+  PT.raf=requestAnimationFrame(partyTick);
+}
+async function partyAnswer(e){
+  e.preventDefault();const st=PT.st,inp=$('#ptAns'),raw=inp.value.trim();
+  if(!raw||PT.busy||!st||st.turn!==st.me)return;
+  if(pNow()<st.turn_started)return;
+  const P=findP(st.prompts[st.pidx%st.prompts.length]),r=P&&judge(P,raw);
+  const nope=t=>{SFX.bad();inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');pStatus(t,'bad');inp.select()};
+  if(!r)return nope(`<b>${esc(raw)}</b> isn't in the database. Keep trying!`);
+  const k=r.name.toLowerCase().trim();
+  if(st.said.some(s=>s.k===k))return nope(`<b>${esc(r.name)}</b> was already dug up this round`);
+  PT.busy=true;
+  try{const d=await rpc('party_answer',{p_token:ME.token,p_code:PT.code,p_pidx:st.pidx,p_name:r.name,p_ti:r.ti});
+    if(d.ok){inp.value='';PT.busy=false;applyState(d.state);return}
+    if(d.why==='dup')nope(`<b>${esc(r.name)}</b> was already dug up this round`);
+    else if(d.why==='late')pStatus('Too late!','bad');
+  }catch(x){pStatus(esc(x.message),'bad')}
+  PT.busy=false;
+}
+function fxAt(who,cls,html,ms=2200){
+  const p=PT.pos[who],L=$('#ptFx');if(!p||!L)return;
+  const el=document.createElement('div');el.className='pf '+cls;el.style.left=p.x+'%';el.style.top=p.y+'%';el.innerHTML=html;L.appendChild(el);setTimeout(()=>el.remove(),ms);
+}
+function partyEv(e){
+  if(!$('#pgParty').classList.contains('on'))return;
+  if(e.k==='pass'){fxAt(e.who,'bub',`<span style="--c:${TIERS[e.ti].c}">${esc(e.name)}</span><small>${TIERS[e.ti].n}</small>`);SFX.tier(e.ti);
+    if(e.heart){setTimeout(()=>{fxAt(e.who,'heart','+♥');[660,880,1175].forEach((f,i)=>tone(f,.14,{type:'triangle',vol:.12,when:i*.08}))},400)}}
+  else if(e.k==='pop'){fxAt(e.who,'bark','BARK!',1800);fxAt(e.who,'heart lose','−♥',1800);
+    tone(190,.22,{type:'sawtooth',vol:.22,slide:-80});tone(150,.25,{type:'square',vol:.15,when:.18,slide:-60});
+    const t=$('#ptTable');if(t){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}
+    if(e.out)setTimeout(()=>fxAt(e.who,'outst','OUT',2400),600)}
+  else if(e.k==='start'){pStatus(`Game on! <b>${esc(e.who)}</b> gets the Dawg first.`)}
+  else if(e.k==='join'&&PT.mode==='playing')pStatus(`${esc(e.who)} joined to watch`);
+  else if(e.k==='left'&&PT.mode==='playing')pStatus(`${esc(e.who)} left the game`);
+  else if(e.k==='win'){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.22,{type:'triangle',vol:.14,when:i*.1}));confettiBurst()}
+}
+function confettiBurst(){for(let i=0;i<80;i++){const c=document.createElement('div');c.className='confetti';c.style.cssText=`left:${Math.random()*100}vw;background:${['#ffc83d','#ff4fb0','#5ec8e8','#3bd16f','#ef7f45'][i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${1.8+Math.random()*1.4}s;transform:rotate(${Math.random()*360}deg)`;document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}}
+
+function drawDone(){
+  const st=PT.st,R=$('#pRoom'),host=isHost();
+  const pl=st.members.filter(m=>m.playing).sort((a,b)=>(b.out_order||0)-(a.out_order||0)),w=pl[0];
+  const place=i=>['🥇','🥈','🥉'][i]||`#${i+1}`;
+  R.innerHTML=`<div class="pwin">${w?charSVG(eqOf(w.equipped),'idle')+`<div><small>WINNER</small><h1>${esc(st.winner||w.name)}</h1><p>Last digger standing${w.best_name?` · rarest answer: <b style="color:${TIERS[w.best_ti].c}">${esc(w.best_name)}</b>`:''}</p></div>`:'<h1>Game over</h1>'}</div>
+   <div class="pstand">${pl.map((m,i)=>`<div class="prow ${m.name===st.me?'me':''}"><span class="pl">${place(i)}</span>${charSVG(eqOf(m.equipped))}<div><b>${esc(m.name)}</b><small>${m.answers} answers · ${fmt(m.points)} pts${m.best_name?` · rarest: <span style="color:${TIERS[m.best_ti].c}">${esc(m.best_name)}</span>`:''}</small></div></div>`).join('')}</div>
+   ${st.members.some(m=>!m.playing)?`<p class="dim center">Joined during the game: ${st.members.filter(m=>!m.playing).map(m=>esc(m.name)).join(', ')} · they're in next round</p>`:''}
+   ${host?`<button class="big" id="pStart" ${st.members.length<2?'disabled':''}>${st.members.length<2?'Need 2+ players':'↻ Run it back'}</button>`:`<p class="center pwait">Waiting for <b>${esc(st.host)}</b> to run it back…</p>`}
+   <div class="center"><button class="chipbtn" id="pLeave">Leave room</button></div>`;
+  $('#pLeave').onclick=()=>{SFX.click();partyLeave()};
+  const s=$('#pStart');if(s)s.onclick=hostStart;
+}
+
+/* ======================= LIVE: who's online + server-wide effects ======================= */
+let fxCur=null;
+const where=()=>$('#pgParty').classList.contains('on')?'party':(G&&$('#title').classList.contains('off')&&!$('#results').classList.contains('on'))?G.mode:'menu';
+async function ping(){if(!ONLINE||document.hidden)return;try{handleFx(await rpc('ping',{p_visitor:VID,p_token:ME?ME.token:null,p_place:where()}))}catch(e){}}
+setInterval(ping,15000);setTimeout(ping,1200);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping()});
+function handleFx(d){
+  if(!d)return;
+  if(d.effect&&FX[d.effect]){if(!fxCur||fxCur.n!==d.n){stopFx();const stop=FX[d.effect].go(d.msg);fxCur={n:d.n,stop,t:setTimeout(stopFx,Math.max(1000,d.ms_left))}}}
+  else if(fxCur)stopFx();
+}
+function stopFx(){if(!fxCur)return;clearTimeout(fxCur.t);try{fxCur.stop&&fxCur.stop()}catch(e){}fxCur=null}
+function fxBanner(html,cls=''){const b=document.createElement('div');b.className='fxban '+cls;b.innerHTML=html;document.body.appendChild(b);return()=>b.remove()}
+function fxRain(make,every){const iv=setInterval(()=>{const el=make();document.body.appendChild(el);setTimeout(()=>el.remove(),6000)},every);return()=>clearInterval(iv)}
+const fall=(html,cls)=>()=>{const e=document.createElement('div');e.className='fxfall '+(cls||'');e.innerHTML=html;e.style.cssText=`left:${Math.random()*100}vw;--s:${.6+Math.random()*.9};--r:${(Math.random()*720-360)|0}deg;animation-duration:${2.6+Math.random()*2.4}s`;return e};
+const bodyClass=c=>{document.body.classList.add(c);return()=>document.body.classList.remove(c)};
+const both=(...f)=>()=>f.forEach(x=>x&&x());
+function woof(){tone(330,.09,{type:'sawtooth',vol:.12,slide:-120});tone(300,.11,{type:'sawtooth',vol:.1,when:.13,slide:-120})}
+const FX={
+  dawgrain:{n:'Dawg rain',d:'WCHS logos fall from the sky',go:()=>{woof();return both(fxRain(fall('<img src="logo.png" alt="">','logo'),140),fxBanner('🐶 IT\'S RAINING DAWGS 🐶'))}},
+  australia:{n:'Australia mode',d:'the whole site flips upside down',go:()=>both(bodyClass('fx-aus'),fxBanner('🦘 G\'DAY MATE: AUSTRALIA MODE 🦘'))},
+  jake:{n:'Bulldog takeover',d:'every character turns into Jake',go:()=>{FXON.jake=1;drawDigger();rerenderPages();if(PT.st&&PT.mode==='playing')drawTable();woof();const s=fxBanner('🐶 BULLDOG TAKEOVER: EVERYONE IS JAKE 🐶');return()=>{s();FXON.jake=0;drawDigger();rerenderPages();if(PT.st&&PT.mode==='playing')drawTable()}}},
+  snow:{n:'Snow day',d:'snow falls and school is "closed"',go:()=>both(fxRain(fall('❄','snow'),90),fxBanner('❄️ SNOW DAY: MCPS IS CLOSED (not really) ❄️'))},
+  disco:{n:'Disco party',d:'everything cycles through colors',go:()=>both(bodyClass('fx-disco'),fxBanner('🪩 DISCO DIG 🪩'))},
+  quake:{n:'Earthquake',d:'the screen keeps shaking',go:()=>{SFX.rumble(2);const iv=setInterval(()=>SFX.rumble(1.2),3000);return both(bodyClass('fx-quake'),()=>clearInterval(iv),fxBanner('🌋 EARTHQUAKE 🌋'))}},
+  coins:{n:'Coin rain',d:'coins pour down (just for looks)',go:()=>both(fxRain(fall(COIN,'coinf'),110),fxBanner('💰 MAKE IT RAIN 💰'))},
+  firedrill:{n:'Fire drill',d:'red alarm lights + a few beeps',go:()=>{[0,.5,1,1.5].forEach(w=>tone(880,.25,{type:'square',vol:.06,when:w}));return both(bodyClass('fx-fire'),fxBanner('🚨 FIRE DRILL: walk, don\'t run 🚨','red'))}},
+  tiny:{n:'Shrink ray',d:'the whole site gets tiny',go:()=>both(bodyClass('fx-tiny'),fxBanner('🔬 SHRINK RAY 🔬'))},
+  comic:{n:'Comic Sans day',d:'every word in Comic Sans',go:()=>both(bodyClass('fx-comic'),fxBanner('✍️ COMIC SANS DAY ✍️'))},
+  spin:{n:'Spin cycle',d:'the site slowly spins around',go:()=>both(bodyClass('fx-spin'),fxBanner('🌀 SPIN CYCLE 🌀'))},
+  bark:{n:'Jake says hi',d:'Jake peeks in and barks at everyone',go:()=>{const j=document.createElement('div');j.className='fxjake';j.innerHTML=DAWG_SVG;document.body.appendChild(j);woof();const iv=setInterval(woof,2500);return both(()=>j.remove(),()=>clearInterval(iv),fxBanner('WOOF WOOF 🐶'))}},
+  announce:{n:'PA announcement',d:'your message in a banner on every screen',go:m=>{[784,659,523].forEach((f,i)=>tone(f,.35,{type:'sine',vol:.14,when:i*.3}));return fxBanner(`📢 <b>ANNOUNCEMENT</b> ${esc(m||'Please report to the front office.')}`,'pa')}},
+};
+
+/* ======================= SUGGESTIONS ======================= */
+function renderSuggest(msg=''){
+  const b=$('#sugBody');
+  if(!ME){b.innerHTML=`<h3>Suggest a question</h3><p>Got a prompt idea for the daily dig, Endless or Dawg Party? Make an account to send it in.</p><button class="big" data-signup>Make an account</button>`;b.querySelector('[data-signup]').onclick=()=>{closeM($('#mSuggest'));signUpNow()};return}
+  b.innerHTML=`<h3>Suggest a question</h3><p>Got an idea for a prompt (and some answers)? It goes straight to the Churchillion team.</p>
+   <form id="sugForm"><textarea id="sugText" maxlength="300" rows="4" placeholder="e.g. Name a teacher in the science department"></textarea>
+   <div class="sugcount"><span id="sugN">0</span>/300</div>
+   <p class="warnnote">⚠️ <b>No trolling or profanity.</b> Suggestions are tied to your username (<b>${esc(ME.username)}</b>), and trolls get banned.</p>
+   <div class="err" id="sugErr">${msg}</div><button class="big">Send suggestion</button></form>`;
+  $('#sugText').oninput=()=>{$('#sugN').textContent=$('#sugText').value.length};
+  $('#sugForm').onsubmit=async e=>{e.preventDefault();const t=$('#sugText').value.trim(),er=$('#sugErr');
+    if(t.length<5){er.textContent='Write a little more than that';return}
+    if(t.toLowerCase().split(/[^a-z0-9$@]+/).some(w=>w&&badName(w))){er.textContent='No profanity please.';return}
+    er.textContent='Sending…';
+    try{await rpc('suggest',{p_token:ME.token,p_body:t});SFX.tier(2);b.innerHTML=`<h3>Thanks, ${esc(ME.username)}! 🐶</h3><p>Your suggestion was sent. Good ones end up in the game.</p><button class="big" data-close>Done</button>`}
+    catch(x){er.textContent=x.missing?'Suggestions switch on once the server update is installed.':x.message}};
+}
+$('#sugBtn').onclick=()=>{SFX.click();renderSuggest();openM('mSuggest')};
+
+/* ======================= ADMIN PAGES: suggestions inbox + players ======================= */
+const ago=t=>{const s=(Date.now()-Date.parse(t))/1000;return s<60?'just now':s<3600?`${s/60|0}m ago`:s<86400?`${s/3600|0}h ago`:`${s/86400|0}d ago`};
+async function renderInbox(){
+  const B=$('#inboxBody');if(!ADMIN){closePages();return}
+  B.innerHTML='<p class="dim center">Loading…</p>';
+  let list;try{list=await rpc('admin_suggestions',{p_pw:ADMIN})}catch(e){B.innerHTML=`<p class="err center">${esc(e.missing?'Run supabase/5-party-admin.sql first.':e.message)}</p>`;return}
+  B.innerHTML=`<div class="phead"><div><h1>Suggestions</h1><p>${list.length} in the inbox · newest first</p></div></div>
+   ${list.length?list.map(s=>`<div class="sug"><div class="sugtop"><b>${esc(s.username)}</b>${s.banned?'<span class="pill bad">banned</span>':''}<small>${ago(s.created_at)}</small></div><p>${esc(s.body)}</p>
+     <div class="sugact"><button class="chipbtn" data-del="${s.id}">Delete</button>${s.banned?'':`<button class="chipbtn danger" data-ban="${esc(s.username)}">Ban ${esc(s.username)}</button>`}</div></div>`).join(''):'<p class="dim center">No suggestions yet.</p>'}`;
+  B.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await rpc('admin_suggestion_del',{p_pw:ADMIN,p_id:+b.dataset.del});renderInbox()}catch(e){b.textContent=e.message}});
+  B.querySelectorAll('[data-ban]').forEach(b=>b.onclick=async()=>{if(!confirm(`Ban ${b.dataset.ban}? They'll be signed out and blocked from everything.`))return;try{await rpc('admin_ban',{p_pw:ADMIN,p_name:b.dataset.ban,p_ban:true});renderInbox()}catch(e){b.textContent=e.message}});
+}
+let plQ='';
+async function renderPlayers(){
+  const B=$('#plBody');if(!ADMIN){closePages();return}
+  if(!$('#plForm')){B.innerHTML=`<div class="phead"><div><h1>Players</h1><p>Search accounts, ban trolls, pull scores off the leaderboard, fix coins.</p></div></div>
+    <form id="plForm" class="plsearch"><input id="plQ" placeholder="search usernames (blank = richest first)" autocapitalize="off" spellcheck="false"><button class="big sm">Search</button></form><div id="plList"></div>`;
+    $('#plForm').onsubmit=e=>{e.preventDefault();plQ=$('#plQ').value.trim();renderPlayers()}}
+  $('#plQ').value=plQ;const L=$('#plList');L.innerHTML='<p class="dim">Loading…</p>';
+  let list;try{list=await rpc('admin_players',{p_pw:ADMIN,p_q:plQ})}catch(e){L.innerHTML=`<p class="err">${esc(e.missing?'Run supabase/5-party-admin.sql first.':e.message)}</p>`;return}
+  L.innerHTML=list.length?list.map(p=>`<div class="plrow ${p.banned?'banned':''}"><div class="plinfo"><b>${esc(p.username)}</b>${p.banned?'<span class="pill bad">banned</span>':''}
+     <small>${COIN}${fmt(p.coins)} · earned ${fmt(p.earned)} · ${p.days} digs · joined ${String(p.created_at).slice(0,10)}${p.today!=null?` · <b>today ${p.today}</b>`:''}</small></div>
+     <div class="plact"><button class="chipbtn ${p.banned?'':'danger'}" data-ban="${esc(p.username)}" data-v="${p.banned?0:1}">${p.banned?'Unban':'Ban'}</button>
+     ${p.today!=null?`<button class="chipbtn" data-rm="${esc(p.username)}">Remove today's score</button>`:''}
+     <span class="setc"><input type="number" min="0" value="${p.coins}" aria-label="Coins for ${esc(p.username)}"><button class="chipbtn" data-set="${esc(p.username)}">Set coins</button></span></div></div>`).join(''):'<p class="dim">No players found.</p>';
+  L.querySelectorAll('[data-ban]').forEach(b=>b.onclick=async()=>{const on=b.dataset.v==='1';if(on&&!confirm(`Ban ${b.dataset.ban}? They'll be signed out, kicked from Dawg Party and hidden from leaderboards.`))return;try{await rpc('admin_ban',{p_pw:ADMIN,p_name:b.dataset.ban,p_ban:on});renderPlayers()}catch(e){b.textContent=e.message}});
+  L.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{if(!confirm(`Remove ${b.dataset.rm}'s score from today's leaderboard?`))return;try{await rpc('admin_remove_score',{p_pw:ADMIN,p_name:b.dataset.rm,p_day:null});renderPlayers()}catch(e){b.textContent=e.message}});
+  L.querySelectorAll('[data-set]').forEach(b=>b.onclick=async()=>{const v=parseInt(b.previousElementSibling.value,10);if(!(v>=0))return;try{await rpc('admin_set_coins',{p_pw:ADMIN,p_name:b.dataset.set,p_coins:v});b.textContent='Saved';if(ME&&b.dataset.set===ME.username)refreshProfile(true)}catch(e){b.textContent=e.message}});
+}
+Object.assign(PAGES,{pgParty:()=>renderParty(),pgInbox:()=>renderInbox(),pgPlayers:()=>renderPlayers()});
+$('#partyBtn').onclick=()=>openPage('pgParty');
+{const c0=closePages;closePages=function(){if(PT.code&&$('#pgParty').classList.contains('on'))partyLeave();clearTimeout(PT.pubT);PT.mode='';c0()}}
 
 acctUI();refreshProfile();
 }
