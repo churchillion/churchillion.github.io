@@ -15,6 +15,6 @@ Use `|` to list other spellings of the same answer.
 
 ## Backend (accounts, coins, shop, leaderboard)
 
-Runs on Supabase. In the SQL Editor, run `supabase/setup.sql`, then `supabase/2-shop-locker.sql`.
+Runs on Supabase. In the SQL Editor, run `supabase/setup.sql`, then `supabase/2-shop-locker.sql`, then `supabase/3-account-settings.sql`.
 The admin password is set separately with a one-line SQL snippet and is never stored in this repo.
 Shop items live in two places that must match: `ITEMS` in `index.html` and the `insert into public.items` list in `supabase/2-shop-locker.sql`.

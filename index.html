@@ -369,6 +369,19 @@ body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
 @keyframes quake{25%{transform:translate(-12px,6px) rotate(-1deg)}50%{transform:translate(10px,-8px)}75%{transform:translate(-8px,10px) rotate(1deg)}}
 .xray{margin-top:10px;padding:8px 10px;border-radius:8px;background:#3bd16f1a;border:1px dashed #3bd16f;color:#bff5cf;font:700 13px Outfit}
 .ring.frozen .fg{stroke:#5ec8e8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:12px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff14;text-align:center}
+.stat b{display:block;font:400 22px Bungee;color:var(--gold)}.stat span{font-size:13px;font-weight:700;color:var(--dim)}
+.setcard{margin:0 0 14px;padding:16px;border-radius:14px;background:#1d1218;border:1px solid #ffffff14}
+.setcard h3{margin:0 0 10px;font:400 15px Bungee;letter-spacing:.12em;color:#fff}
+.setcard p{margin:6px 0 10px}
+.setcard .field{display:block;margin-bottom:10px}
+.setrow{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.setrow .field{flex:1 1 200px;margin:0}
+.setrow .chipbtn{min-height:46px}
+.setcard .err.ok{color:#3bd16f}
+.toggle{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer}.toggle input{width:20px;height:20px;accent-color:var(--gold)}
+.setcard.danger{border-color:#ff5a4f55}.dangerbtn{border-color:#ff5a4f88!important;color:#ffb3a8!important}
 </style>
 </head>
 <body>
@@ -432,6 +445,7 @@ body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
 <form id="admForm"><input id="admPw" type="password" autocomplete="off" aria-label="Password" placeholder="••••••••"><div class="err" id="admErr"></div><button class="big">Enter</button></form></div></div>
 <section class="page" id="pgLb" aria-label="Leaderboard"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>LEADERBOARD</h2><span class="pcoins"></span></div><div class="pbody" id="lbBody"></div></section>
 <section class="page" id="pgShop" aria-label="Shop"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>SHOP</h2><span class="pcoins"></span></div><div class="pbody" id="shopBody"></div></section>
+<section class="page" id="pgSet" aria-label="Account settings"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>ACCOUNT</h2><span class="pcoins"></span></div><div class="pbody" id="setBody"></div></section>
 <section class="page" id="pgLocker" aria-label="Locker"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>LOCKER</h2><span class="pcoins"></span></div><div class="pbody" id="lockBody"></div></section>
 <div class="modal" id="mBuild"><div class="sheet"><div class="tape"></div><button class="x" data-close>×</button>
 <svg class="cone" viewBox="0 0 80 80" aria-hidden="true"><rect x="10" y="66" width="60" height="8" rx="2" fill="#3a2a22"/><path d="M33 8h14l15 58H18z" fill="#ff7a2a"/><path d="M29 24h22l3 12H26zM24 44h32l3 12H21z" fill="#fff4e0"/></svg>
@@ -1094,7 +1108,7 @@ function renderAcct(msg=''){
       setMe(d);SFX.tier(2);await refreshProfile();renderAcct();postScore();rerenderPages();setTimeout(()=>closeM($('#mAcct')),900)}
     catch(x){er.textContent=x.message}};
 }
-$('#acct').onclick=()=>{SFX.click();if(!ME)acctTab='up';renderAcct();openM('mAcct')};
+
 function rerenderPages(){document.querySelectorAll('.page.on').forEach(p=>PAGES[p.id]())}
 const guestCard=(what)=>`<div class="cta"><div><b>${what}</b><span>Make a free account to post your daily score, earn coins for the shop, and keep everything you unlock.</span></div><button class="big" data-signup>Make an account</button></div>`;
 function wireSignup(root){root.querySelectorAll('[data-signup]').forEach(b=>b.onclick=signUpNow)}
@@ -1283,6 +1297,62 @@ function showAdmin(){
 }
 function applyToys(){const v=$('#view');v.classList.toggle('disco',!!TOY.disco);v.classList.toggle('flip',!!TOY.flip);drawDigger();$('#xray')&&($('#xray').hidden=!TOY.xray);rerenderPages()}
 if(ADMIN)showAdmin();
+
+/* ---------- account settings page ---------- */
+let INFO=null,delArm=false;
+async function renderSettings(){
+  const B=$('#setBody');
+  if(!ME){closePages();signUpNow();return}
+  const eq=EQ(),since=INFO&&INFO.created_at?new Date(INFO.created_at).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'…';
+  const st=(n,l)=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`;
+  const soundOn=$('#waves').style.display!=='none';
+  B.innerHTML=`<div class="stage"><div class="spot"></div>${charSVG(eq,'idle')}<div class="stagetxt"><h1>${esc(ME.username)}</h1><p>Digging since ${since}</p><p class="bal">${COIN}<b>${fmt(PROF?PROF.coins:0)}</b></p></div></div>
+   <div class="stats">${st(INFO?fmt(INFO.days):'…','daily digs')}${st(INFO?fmt(INFO.best):'…','best score')}${st(INFO?fmt(INFO.total):'…','coins earned')}${st(fmt((PROF&&PROF.owned||[]).length),'items owned')}</div>
+   <div class="setcard"><h3>Profile</h3>
+    <form id="fName" class="setrow"><label class="field">Username<input id="sName" maxlength="16" value="${esc(ME.username)}" autocapitalize="off" spellcheck="false"></label><button class="chipbtn">Save</button></form>
+    <div class="err" id="eName"></div>
+    <div class="setrow"><button class="chipbtn" id="sLocker">Change your look in the locker →</button></div></div>
+   <div class="setcard"><h3>Password</h3>
+    <form id="fPass"><label class="field">Current password<input id="sOld" type="password" autocomplete="current-password"></label>
+    <label class="field">New password<input id="sNew" type="password" autocomplete="new-password"></label>
+    <label class="field">Type it again<input id="sNew2" type="password" autocomplete="new-password"></label>
+    <div class="err" id="ePass"></div><button class="chipbtn">Change password</button></form>
+    <p class="dim small">Changing your password signs you out on every other device.</p></div>
+   <div class="setcard"><h3>Game</h3>
+    <label class="toggle"><input type="checkbox" id="sSound" ${soundOn?'checked':''}><span>Sound effects and music</span></label></div>
+   <div class="setcard"><h3>Signed in</h3>
+    <p class="dim">${INFO?`Signed in on ${INFO.sessions} ${INFO.sessions===1?'device':'devices'}.`:''} Your coins, items and scores are saved to your account, so signing out loses nothing.</p>
+    <div class="setrow"><button class="big alt sm" id="sOut">Sign out</button><button class="chipbtn" id="sOutAll">Sign out everywhere</button></div></div>
+   <div class="setcard danger"><h3>Delete account</h3>
+    <p class="dim">Removes your account, scores, coins and items for good. This can't be undone.</p>
+    <form id="fDel"><label class="field">Password<input id="sDel" type="password" autocomplete="current-password"></label><div class="err" id="eDel"></div>
+    <button class="chipbtn dangerbtn">${delArm?'Tap again to delete forever':'Delete my account'}</button></form></div>`;
+  const ok=(el,t)=>{el.textContent=t;el.classList.add('ok')},bad=(el,t)=>{el.textContent=t;el.classList.remove('ok')};
+  $('#sLocker').onclick=()=>openPage('pgLocker');
+  $('#sSound').onchange=()=>$('#mute').click();
+  $('#fName').onsubmit=async e=>{e.preventDefault();const u=$('#sName').value.trim().toLowerCase(),er=$('#eName');
+    if(u===ME.username)return bad(er,"That's already your name.");
+    if(!/^[a-z0-9_]{3,16}$/.test(u))return bad(er,'Usernames are 3–16 letters, numbers or _');
+    if(badName(u))return bad(er,"That username isn't allowed. Pick another one.");
+    bad(er,'Saving…');try{const p=await rpc('rename',{p_token:ME.token,p_new:u});setMe({...ME,username:p.username});setProf(p);renderSettings();SFX.tier(1)}catch(x){bad(er,x.message)}};
+  $('#fPass').onsubmit=async e=>{e.preventDefault();const er=$('#ePass'),o=$('#sOld').value,n=$('#sNew').value;
+    if(n.length<6)return bad(er,'New password needs at least 6 characters');
+    if(n!==$('#sNew2').value)return bad(er,"The new passwords don't match");
+    bad(er,'Saving…');try{await rpc('change_password',{p_token:ME.token,p_old:o,p_new:n});['#sOld','#sNew','#sNew2'].forEach(i=>$(i).value='');ok(er,'Password changed. Other devices were signed out.');SFX.tier(1);if(INFO)INFO.sessions=1}catch(x){bad(er,x.message)}};
+  $('#sOut').onclick=async()=>{try{await rpc('sign_out',{p_token:ME.token})}catch(e){}setMe(null);INFO=null;closePages();SFX.click()};
+  $('#sOutAll').onclick=async()=>{try{await rpc('sign_out_all',{p_token:ME.token})}catch(e){}setMe(null);INFO=null;closePages();SFX.click()};
+  $('#fDel').onsubmit=async e=>{e.preventDefault();const er=$('#eDel'),pw=$('#sDel').value;
+    if(!pw)return bad(er,'Enter your password first');
+    if(!delArm){delArm=true;renderSettings();$('#sDel').value=pw;return}
+    delArm=false;bad(er,'Deleting…');
+    try{await rpc('delete_account',{p_token:ME.token,p_password:pw});setMe(null);INFO=null;closePages();hint('fix','<b>Account deleted</b><small>thanks for digging</small>',2600)}
+    catch(x){renderSettings();bad($('#eDel'),x.message)}};
+}
+async function loadInfo(){if(!ME)return;try{INFO=await rpc('account_info',{p_token:ME.token})}catch(e){INFO=null}if($('#pgSet').classList.contains('on'))renderSettings()}
+PAGES.pgSet=()=>{delArm=false;renderSettings();loadInfo()};
+$('#acct').onclick=()=>{if(ME)openPage('pgSet');else{SFX.click();acctTab='up';renderAcct();openM('mAcct')}};
+$('#mute').addEventListener('click',()=>store.set('churchillion:muted',$('#waves').style.display==='none'));
+if(store.get('churchillion:muted')&&$('#waves').style.display!=='none'){muted=true;$('#waves').style.display='none'}
 
 acctUI();refreshProfile();
 }
