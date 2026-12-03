@@ -382,6 +382,25 @@ body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
 .setcard .err.ok{color:#3bd16f}
 .toggle{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer}.toggle input{width:20px;height:20px;accent-color:var(--gold)}
 .setcard.danger{border-color:#ff5a4f55}.dangerbtn{border-color:#ff5a4f88!important;color:#ffb3a8!important}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 18px}
+.mini{margin:0;padding:12px 12px 8px;border-radius:12px;background:#1d1218;border:1px solid #ffffff14}
+.mini figcaption{font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}.mini figcaption span{font-weight:600;font-size:12px;color:var(--dim)}
+.plot{position:relative;height:120px;margin-left:34px;border-bottom:1px solid #ffffff33}
+.plot .gl{position:absolute;left:0;right:0;height:0;border-top:1px dashed #ffffff14}
+.plot .ymax,.plot .ymid{position:absolute;left:-34px;width:30px;text-align:right;font-size:11px;color:var(--dim);transform:translateY(-50%)}
+.plot .ymax{top:0}.plot .ymid{top:50%}
+.col{position:absolute;bottom:0;top:0;display:flex;align-items:flex-end;justify-content:center;outline:none}
+.col .bar{width:calc(100% - 2px);max-width:22px;min-height:0;background:var(--gold);border-radius:4px 4px 0 0}
+.col:hover .bar,.col:focus .bar{background:#ffe08a}
+.col .tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);padding:6px 8px;border-radius:8px;background:#000d;border:1px solid #ffffff30;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:2}
+.col:hover .tip,.col:focus .tip{opacity:1}
+.col.r .tip{left:auto;right:0;transform:none}.col.l .tip{left:0;transform:none}
+.xax{display:flex;justify-content:space-between;margin-left:34px;font-size:11px;color:var(--dim);padding-top:4px}
+.stat small{display:block;margin-top:4px;font-size:12px;font-weight:700}.stat small.up{color:#3bd16f}.stat small.down{color:#ffb3a8}
+.tbl{margin:0 0 16px}.tbl summary{cursor:pointer;font-weight:800;color:var(--gold);padding:8px 0}
+.tscroll{overflow-x:auto}.tscroll table{border-collapse:collapse;width:100%;font-size:13px}.tscroll th,.tscroll td{padding:7px 8px;border-bottom:1px solid #ffffff14;text-align:right;white-space:nowrap}.tscroll th:first-child,.tscroll td:first-child{text-align:left}
+.admrow button.hl{background:#3bd16f;color:#07100b;border-color:#3bd16f}
+.chips .more{background:transparent!important;border-style:dashed!important;color:var(--dim)!important}
 </style>
 </head>
 <body>
@@ -446,6 +465,7 @@ body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
 <section class="page" id="pgLb" aria-label="Leaderboard"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>LEADERBOARD</h2><span class="pcoins"></span></div><div class="pbody" id="lbBody"></div></section>
 <section class="page" id="pgShop" aria-label="Shop"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>SHOP</h2><span class="pcoins"></span></div><div class="pbody" id="shopBody"></div></section>
 <section class="page" id="pgSet" aria-label="Account settings"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>ACCOUNT</h2><span class="pcoins"></span></div><div class="pbody" id="setBody"></div></section>
+<section class="page" id="pgStats" aria-label="Stats"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>STATS</h2><span class="pcoins"></span></div><div class="pbody" id="statBody"></div></section>
 <section class="page" id="pgLocker" aria-label="Locker"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>LOCKER</h2><span class="pcoins"></span></div><div class="pbody" id="lockBody"></div></section>
 <div class="modal" id="mBuild"><div class="sheet"><div class="tape"></div><button class="x" data-close>×</button>
 <svg class="cone" viewBox="0 0 80 80" aria-hidden="true"><rect x="10" y="66" width="60" height="8" rx="2" fill="#3a2a22"/><path d="M33 8h14l15 58H18z" fill="#ff7a2a"/><path d="M29 24h22l3 12H26zM24 44h32l3 12H21z" fill="#fff4e0"/></svg>
@@ -453,6 +473,7 @@ body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
 <button class="big alt" id="buildEndless">Endless dig ∞</button></div></div>
 <section class="results" id="results"><div class="rin" id="rin"></div></section>
 
+<script src="answers.js"></script>
 <script>
 {
 /* ======================= PROMPTS =======================
@@ -597,12 +618,34 @@ function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(see
 
 /* ---------- answer matching ---------- */
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/['’`.]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/^(mr|ms|mrs|dr|miss|mx|mister|ap) /,'').replace(/^(the|a|an) /,'').replace(/ (club|team|high school|middle school|elementary school|elementary|middle|high|hs|ms|es)$/,'');
+if(window.EXTRA)[...POOL,...Object.values(DAILY).flat()].forEach(P=>{const x=EXTRA[P.p];if(x&&!P.merged){P.merged=1;P.t=P.t.map((row,i)=>x[i]&&x[i].length?row+','+x[i]:row)}});
 [...POOL,...Object.values(DAILY).flat()].forEach(P=>{if(P.map)return;P.map=new Map();P.list=P.t.map((row,ti)=>row.split(',').map(item=>{const names=item.split('|');names.forEach(n=>{const k=norm(n);if(k&&!P.map.has(k))P.map.set(k,{ti,name:names[0]})});return names[0]}))});
-function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+/* edit distance with swaps (Damerau/OSA), bails out early past `max` */
+function dl(a,b,max=9){
+  if(Math.abs(a.length-b.length)>max)return max+1;
+  let p2=null,p1=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){const c=[i];let lo=i;
+    for(let j=1;j<=b.length;j++){let v=Math.min(p1[j]+1,c[j-1]+1,p1[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);c[j]=v;if(v<lo)lo=v}
+    if(lo>max)return max+1;p2=p1;p1=c}
+  return p1[b.length];
+}
+const STOPW=new Set(['the','and','of','a','an','in','on','for','to','club','team','with','de','la','le','el','new','old','great','little','big','red','black','white','one','two']);
 function judge(P,raw){
   const n=norm(raw);if(!n)return null;
-  for(const k of [n,n.replace(/s$/,''),n+'s',n.replace(/es$/,'')])if(P.map.has(k))return {...P.map.get(k),exact:true};
-  let best=null,bd=9;for(const [k,v] of P.map){if(k.length<4)continue;const d=lev(n,k),lim=k.length>=9?2:1;if(d<=lim&&d<bd){bd=d;best=v}}
+  for(const k of [n,n.replace(/s$/,''),n+'s',n.replace(/es$/,''),n.replace(/ies$/,'y')])if(P.map.has(k))return {...P.map.get(k),exact:true};
+  if(!P.flat){P.flat=new Map();for(const [k,v] of P.map){const f=k.replace(/ /g,'');if(!P.flat.has(f))P.flat.set(f,{k,v})}}
+  const nf=n.replace(/ /g,'');
+  if(P.flat.has(nf))return {...P.flat.get(nf).v,exact:false};
+  const lim=nf.length>=11?3:nf.length>=7?2:nf.length>=4?1:0;
+  const words=n.split(' ').filter(w=>w.length>=4&&!STOPW.has(w));
+  let best=null,bc=Infinity;
+  const consider=(v,c)=>{c+=v.ti*.02;if(c<bc){bc=c;best=v}};
+  for(const [f,{k,v}] of P.flat){
+    if(lim){const d=dl(nf,f,lim);if(d<=lim)consider(v,d+(d&&nf[0]!==f[0]?.4:0))}
+    if(nf.length>=4&&f.startsWith(nf)&&nf.length>=f.length*.55)consider(v,.6+(f.length-nf.length)*.04);
+    if(words.length===1&&n.indexOf(' ')<0&&nf.length>=5){const ks=k.split(' ');if(ks.length>1&&ks.includes(nf))consider(v,.9+ks.length*.05)}
+  }
   return best?{...best,exact:false}:null;
 }
 
@@ -740,7 +783,7 @@ async function start(mode,list){
   SFX.click();ac();build();setCam(0);
   const prompts=list||(mode==='daily'?DAILY[TODAY]:pickEndless());
   G={mode,day:TODAY,prompts,i:0,depth:0,score:0,shownDepth:0,shownScore:0,log:[],caps:[],tainted:!!(TOY.rig||TOY.freeze||TOY.xray)};
-  saveDaily('playing');
+  saveDaily('playing');if(mode==='daily'||mode==='endless')track(mode);
   $('#hDepth').textContent='0m';$('#hScore').textContent='0';
   $('#title').classList.add('off');$('#results').classList.remove('on');ambient(true);setDark(0);
   SFX.rumble(1.4);await camTo(focusY(0),1400);
@@ -838,6 +881,7 @@ $('#next').onclick=async()=>{
   if(G.i<LEN)ask();else finish();
 };
 function finish(){
+  if(G.mode==='daily'||G.mode==='endless')track(G.mode+'_done');
   if(G.mode==='endless'){const e=store.get('churchillion:endless')||{runs:0,best:0};e.runs++;e.best=Math.max(e.best,G.score);store.set('churchillion:endless',e)}
   else saveDaily('done');
   results({mode:G.mode,day:G.day,prompts:G.prompts,log:G.log,score:G.score,depth:G.depth},true);
@@ -876,7 +920,7 @@ function results(R,fresh){
    <div class="sec">WHERE YOU LANDED</div>
    <div class="legend">${bands.map((b,i)=>`<div class="${i===ti?'me':''}">${ICON[i](TIERS[i].c)}<b style="color:${TIERS[i].c}">${b[0]}</b><span>${b[1]}</span></div>`).join('')}</div>
    <div class="sec">EVERY ANSWER YOU COULD HAVE DUG UP</div>
-   ${R.log.map((l,i)=>{const c=l.ti>=0?TIERS[l.ti].c:'#9a96a0';return `<details><summary><span class="n">${i+1}</span><span><span class="pq">${esc(l.P.p)}</span><span class="pa">${l.raw?esc(l.ti>=0?l.name:l.raw):'(no answer)'}</span></span><span class="pp" style="color:${c}">${l.ti>=0?ICON[l.ti](c).replace('<svg','<svg width="18" height="18"'):''}${l.pts}</span></summary><div class="all">${[4,3,2,1,0].map(t=>`<h4 style="color:${TIERS[t].c}">${ICON[t](TIERS[t].c)}${TIERS[t].n.toUpperCase()} · ${TIERS[t].pts}</h4><div class="chips" style="--c:${TIERS[t].c}">${l.P.list[t].map(n=>`<span class="${l.ti===t&&n===l.name?'mine':''}">${esc(n)}</span>`).join('')}</div>`).join('')}</div></details>`}).join('')}
+   ${R.log.map((l,i)=>{const c=l.ti>=0?TIERS[l.ti].c:'#9a96a0';return `<details><summary><span class="n">${i+1}</span><span><span class="pq">${esc(l.P.p)}</span><span class="pa">${l.raw?esc(l.ti>=0?l.name:l.raw):'(no answer)'}</span></span><span class="pp" style="color:${c}">${l.ti>=0?ICON[l.ti](c).replace('<svg','<svg width="18" height="18"'):''}${l.pts}</span></summary><div class="all">${[4,3,2,1,0].map(t=>`<h4 style="color:${TIERS[t].c}">${ICON[t](TIERS[t].c)}${TIERS[t].n.toUpperCase()} · ${TIERS[t].pts}</h4><div class="chips" style="--c:${TIERS[t].c}">${(arr=>{const a=arr.slice(0,48);if(l.ti===t&&!a.includes(l.name)&&arr.includes(l.name))a.unshift(l.name);return a.map(n=>`<span class="${l.ti===t&&n===l.name?'mine':''}">${esc(n)}</span>`).join('')+(arr.length>a.length?`<span class="more">+${fmt(arr.length-a.length)} more</span>`:'')})(l.P.list[t])}</div>`).join('')}</div></details>`}).join('')}
    <div class="rbtns"><button class="big" id="again">${daily?'Try endless dig ∞':'Dig again ∞'}</button><button class="chipbtn" id="copy">Copy result</button></div>
    <div style="margin-top:12px;text-align:center"><button class="chipbtn" id="surface">Back to the surface</button></div>`;
   $('#results').classList.add('on');$('#results').scrollTop=0;
@@ -1265,6 +1309,7 @@ function showAdmin(){
   a.hidden=false;
   a.innerHTML=`<div class="admbar" id="admDrag"><b>⚙ ADMIN</b><span>drag me</span><button id="admMin" aria-label="Collapse">–</button><button id="admX" aria-label="Close">×</button></div>
    <div class="admbody">
+    <div class="admrow"><button id="admStats" class="hl">📊 Open stats</button></div>
     <div class="admsec">Account · ${ME?`<b>${esc(ME.username)}</b> · ${COIN}<b id="admBal">${fmt(PROF?PROF.coins:0)}</b>`:'sign in to give yourself stuff'}</div>
     ${ME?`<div class="admrow"><input id="admAmt" type="number" value="1000" step="100" aria-label="Coins"><button data-c="1">Give</button><button data-c="-1">Take</button></div>
     <div class="admrow">${[100,1000,10000,100000].map(n=>`<button data-q="${n}">+${fmt(n)}</button>`).join('')}</div>
@@ -1288,6 +1333,7 @@ function showAdmin(){
   $('#tRain').onclick=()=>{for(let i=0;i<60;i++){const c=document.createElement('div');c.className='rcoin';c.innerHTML=COIN;c.style.cssText=`left:${Math.random()*100}vw;animation-delay:${Math.random()*1.2}s;animation-duration:${1.4+Math.random()}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}[988,1319,1568].forEach((f,i)=>tone(f,.12,{type:'square',vol:.05,when:i*.1}))};
   $('#tReset').onclick=()=>{try{localStorage.removeItem(DKEY())}catch(e){}titleState();msg("Today's dig reset on this device.")};
   $('#tPlay').onclick=()=>{if(G&&!$('#results').classList.contains('on'))return msg('Finish the current dig first.');closePages();$('#results').classList.remove('on');start('practice',DAILY[$('#tDay').value])};
+  $('#admStats').onclick=()=>openPage('pgStats');
   $('#admX').onclick=()=>{a.hidden=true};
   $('#admMin').onclick=()=>a.classList.toggle('min');
   $('#admOut').onclick=e=>{e.preventDefault();ADMIN='';sessionStorage.removeItem('churchillion:adm');a.hidden=true};
@@ -1353,6 +1399,44 @@ PAGES.pgSet=()=>{delArm=false;renderSettings();loadInfo()};
 $('#acct').onclick=()=>{if(ME)openPage('pgSet');else{SFX.click();acctTab='up';renderAcct();openM('mAcct')}};
 $('#mute').addEventListener('click',()=>store.set('churchillion:muted',$('#waves').style.display==='none'));
 if(store.get('churchillion:muted')&&$('#waves').style.display!=='none'){muted=true;$('#waves').style.display='none'}
+
+/* ======================= STATS: anonymous counts, readable only with the admin password ======================= */
+let VID=store.get('churchillion:vid');
+if(!VID||!/^[a-z0-9]{12,40}$/.test(VID)){VID=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');store.set('churchillion:vid',VID)}
+function track(ev){if(!ONLINE)return;rpc('track',{p_visitor:VID,p_event:ev}).catch(()=>{})}
+track('visit');
+let statDays=14;
+async function renderStats(){
+  const B=$('#statBody');
+  if(!ADMIN){closePages();return}
+  B.innerHTML='<p class="dim center">Loading stats…</p>';
+  let d;try{d=await rpc('admin_stats',{p_pw:ADMIN,p_days:statDays})}catch(e){B.innerHTML=`<p class="err center">${esc(e.message)}</p>`;return}
+  const days=d.days||[],T=d.totals||{},td=days[days.length-1]||{},yd=days[days.length-2]||{};
+  const delta=(a,b)=>{const x=(a||0)-(b||0);return x===0?'<small class="dim">same as yesterday</small>':`<small class="${x>0?'up':'down'}">${x>0?'▲':'▼'} ${fmt(Math.abs(x))} vs yesterday</small>`};
+  const tile=(n,l,k)=>`<div class="stat"><b>${fmt(n||0)}</b><span>${l}</span>${k?delta(td[k],yd[k]):''}</div>`;
+  const md=s=>{const [y,m,dd]=String(s).slice(0,10).split('-');return `${+m}/${+dd}`};
+  const chart=(key,label)=>{
+    const vals=days.map(x=>+x[key]||0),max=Math.max(1,...vals),W=100/vals.length;
+    const nice=Math.max(1,Math.ceil(max/Math.pow(10,Math.floor(Math.log10(max))))*Math.pow(10,Math.floor(Math.log10(max))));
+    return `<figure class="mini"><figcaption>${label}<span>${fmt(vals.reduce((a,b)=>a+b,0))} in ${vals.length} days</span></figcaption>
+     <div class="plot"><span class="ymax">${fmt(nice)}</span><span class="ymid">${fmt(nice/2)}</span><i class="gl" style="bottom:100%"></i><i class="gl" style="bottom:50%"></i>
+     ${vals.map((v,i)=>`<div class="col${i>vals.length-4?' r':i<3?' l':''}" style="left:${i*W}%;width:${W}%" tabindex="0"><div class="bar" style="height:${v/nice*100}%"></div><div class="tip"><b>${fmt(v)}</b> ${label.toLowerCase()}<br>${md(days[i].day)}</div></div>`).join('')}</div>
+     <div class="xax"><span>${md(days[0].day)}</span><span>${md(days[days.length-1].day)}</span></div></figure>`};
+  B.innerHTML=`<div class="phead"><div><h1>Stats</h1><p>Admin only · today is ${md(td.day||TODAY)} (Eastern) · ${statDays} days shown</p></div></div>
+   <div class="seg three">${[7,14,30].map(n=>`<button data-n="${n}" class="${statDays===n?'on':''}">${n} days</button>`).join('')}</div>
+   <h3 class="sec2">Today</h3>
+   <div class="stats">${tile(td.visitors,'visitors','visitors')}${tile(td.daily_started,'daily digs started','daily_started')}${tile(td.endless_started,'endless digs started','endless_started')}${tile(td.signups,'new accounts','signups')}</div>
+   <div class="stats">${tile(td.daily_finished,'daily digs finished')}${tile(td.daily_players,'daily players')}${tile(td.scores_posted,'scores posted')}${tile(td.avg_score,'avg posted score')}</div>
+   <h3 class="sec2">Last ${statDays} days</h3>
+   <div class="minis">${chart('visitors','Visitors')}${chart('daily_started','Daily digs')}${chart('endless_started','Endless digs')}</div>
+   <h3 class="sec2">All time</h3>
+   <div class="stats">${tile(T.visitors_ever,'unique visitors')}${tile(T.accounts,'accounts')}${tile(T.digs_ever,'digs started')}${tile(T.coins_in_circulation,'coins held')}</div>
+   <details class="tbl"><summary>Table view</summary><div class="tscroll"><table><thead><tr><th>Day</th><th>Visitors</th><th>Daily started</th><th>Daily finished</th><th>Endless started</th><th>Endless finished</th><th>New accounts</th><th>Scores</th><th>Avg</th><th>Top</th></tr></thead>
+    <tbody>${days.slice().reverse().map(x=>`<tr><td>${md(x.day)}</td><td>${x.visitors}</td><td>${x.daily_started}</td><td>${x.daily_finished}</td><td>${x.endless_started}</td><td>${x.endless_finished}</td><td>${x.signups}</td><td>${x.scores_posted}</td><td>${x.avg_score}</td><td>${x.top_score}</td></tr>`).join('')}</tbody></table></div></details>
+   <p class="dim small">A visitor is one browser per day. Counting started the day this went live, so earlier days show 0.</p>`;
+  B.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{statDays=+b.dataset.n;SFX.click();renderStats()});
+}
+PAGES.pgStats=()=>renderStats();
 
 acctUI();refreshProfile();
 }
