@@ -556,7 +556,7 @@ addEventListener('resize',()=>{if(!G){build();setCam(0)}});
 /* ======================= ONLINE: accounts + daily leaderboard =======================
    Fill these in from Supabase → Project Settings → API. The anon (publishable) key is meant to be public.
    Leave them empty and the game still works; accounts and live scores just show "coming soon". */
-const BACKEND={url:'',key:''};
+const BACKEND={url:'https://tnudqsqzsozvkkjemnnr.supabase.co',key:'sb_publishable_TLxHP9hn2qI9vaf42_GuNA_m60SzyaJ'};
 const ONLINE=!!(BACKEND.url&&BACKEND.key);
 async function rpc(fn,args){
   const r=await fetch(`${BACKEND.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:BACKEND.key,Authorization:'Bearer '+BACKEND.key},body:JSON.stringify(args)});
