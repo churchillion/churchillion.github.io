@@ -127,6 +127,34 @@ button{font:inherit;color:inherit;cursor:pointer}
 .big.alt{background:transparent;color:var(--gold);border:2px solid var(--gold);box-shadow:0 4px 0 #0006;min-height:54px;font-size:clamp(15px,2.4vw,19px)}
 .big:disabled{opacity:.55;cursor:default}
 .note2{margin-top:12px;max-width:560px;padding:8px 14px;border-radius:10px;background:#fff8ef9e;color:#4a2a18;font:600 14px/1.35 Outfit}
+.acct{position:fixed;z-index:8;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));height:42px;max-width:46vw;padding:0 14px;border-radius:10px;border:1px solid var(--edge);background:var(--panel);color:var(--gold);font:400 13px Bungee;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(10,5,10,.62);opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.on{opacity:1;pointer-events:auto}
+.sheet{position:relative;width:min(460px,100%);max-height:86vh;overflow:auto;background:#1d1218;border:1px solid var(--edge);border-radius:16px;padding:22px;transform:scale(.9);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.modal.on .sheet{transform:none}
+.sheet h3{margin:0 0 6px;font:400 26px Bungee;color:var(--gold)}
+.sheet p{margin:0 0 14px;color:var(--dim)}
+.x{z-index:2;position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:8px;border:0;background:#ffffff14;font-size:20px;line-height:1}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 14px}
+.tabs button{min-height:42px;border-radius:8px;border:1px solid #ffffff26;background:transparent;font:800 15px Outfit;color:var(--dim)}
+.tabs button.on{background:var(--gold);color:#3a1010;border-color:var(--gold)}
+.field{display:block;margin-bottom:10px;font:600 13px Outfit;color:var(--dim)}
+.field input{display:block;width:100%;margin-top:4px;height:48px;border-radius:10px;border:2px solid var(--edge);background:#140c12;color:#fff;font:600 17px Outfit;padding:0 14px}
+.field input:focus{outline:none;border-color:var(--gold)}
+.err{min-height:20px;margin:2px 0 10px;color:#ffb3a8;font-weight:600;font-size:14px}
+.sheet .big{width:100%}
+.tape{height:26px;margin:-22px -22px 18px;border-radius:16px 16px 0 0;background:repeating-linear-gradient(-45deg,#ffc83d 0 18px,#1b1414 18px 36px)}
+.cone{display:block;width:84px;height:84px;margin:0 auto 8px}
+.lb{list-style:none;margin:0;padding:0}
+.lb li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid #ffffff14}
+.lb li b{font:400 15px Bungee;color:var(--dim);text-align:center}
+.lb li:nth-child(1) b{color:var(--gold)}.lb li:nth-child(2) b{color:#d6dbe6}.lb li:nth-child(3) b{color:#d08a4e}
+.lb li span{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb li em{font:400 15px Bungee;font-style:normal;color:#fff;white-space:nowrap}
+.lb li.me{background:#ffc83d1c;border-radius:8px}
+.big.alt{background:#ffffff1f;color:#f3e4d2;box-shadow:0 6px 0 #0006}
+.tag{margin-left:6px;padding:1px 6px;border-radius:5px;background:#ffffff1a;font:600 11px Outfit;color:var(--dim);vertical-align:2px}
+.post{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#ffffff0d;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .daystat{font:600 14px Outfit;color:#e9d3b8;text-align:center}
 /* reveal */
 .reveal{position:fixed;z-index:4;left:50%;top:24%;width:min(560px,calc(100% - 32px));transform:translate(-50%,0) scale(.8);opacity:0;text-align:center;pointer-events:none;transition:.5s cubic-bezier(.3,1.5,.5,1)}
@@ -204,6 +232,7 @@ details[open] summary .pp::after{transform:rotate(180deg)}
   <div><div class="pips" id="pips"></div><div class="pipl" id="pipl">PROMPT 1 OF 7</div></div>
   <div class="gauge r"><small>SCORE</small><b id="hScore">0</b></div>
 </div>
+<button class="acct" id="acct">Sign in</button>
 <button class="iconbtn" id="mute" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12" stroke="#ffc83d" stroke-width="2" fill="none"/></svg></button>
 
 <div class="title" id="title">
@@ -218,6 +247,7 @@ details[open] summary .pp::after{transform:rotate(180deg)}
     <button class="big alt" id="rndBtn">Endless dig ∞</button>
     <div class="links">
       <button class="chipbtn" id="howBtn">How to play</button>
+      <button class="chipbtn" id="lbBtn">Leaderboard</button>
       <button class="chipbtn" id="sndBtn">Sound check</button>
     </div>
     <div class="howto" id="how" hidden><ol>
@@ -242,6 +272,12 @@ details[open] summary .pp::after{transform:rotate(180deg)}
 <div class="reveal" id="reveal"></div>
 <button class="big next" id="next">Dig deeper ▼</button>
 
+<div class="modal" id="mAcct"><div class="sheet"><button class="x" data-close>×</button><div id="acctBody"></div></div></div>
+<div class="modal" id="mLb"><div class="sheet"><button class="x" data-close>×</button><h3>Today's dig</h3><p id="lbSub"></p><ol class="lb" id="lbList"></ol></div></div>
+<div class="modal" id="mBuild"><div class="sheet"><div class="tape"></div><button class="x" data-close>×</button>
+<svg class="cone" viewBox="0 0 80 80" aria-hidden="true"><rect x="10" y="66" width="60" height="8" rx="2" fill="#3a2a22"/><path d="M33 8h14l15 58H18z" fill="#ff7a2a"/><path d="M29 24h22l3 12H26zM24 44h32l3 12H21z" fill="#fff4e0"/></svg>
+<h3 style="text-align:center">Still digging</h3><p style="text-align:center">Today's daily dig is under construction. Check back soon, or keep your shovel warm in Endless Dig.</p>
+<button class="big alt" id="buildEndless">Endless dig ∞</button></div></div>
 <section class="results" id="results"><div class="rin" id="rin"></div></section>
 
 <script>
@@ -256,22 +292,21 @@ const BOOKS={p:"Name a book commonly taught in high school English classes",t:[
   "To Kill a Mockingbird,The Great Gatsby|gatsby,Romeo and Juliet,Of Mice and Men,1984,Lord of the Flies,The Outsiders",
   "Hamlet,Macbeth,Fahrenheit 451,The Catcher in the Rye,Animal Farm,The Crucible,The Odyssey,A Raisin in the Sun,The Scarlet Letter,Othello,Julius Caesar,Brave New World,The Giver,Night,Things Fall Apart",
   "Their Eyes Were Watching God,Beloved,The Grapes of Wrath,A Separate Peace,Frankenstein,The Old Man and the Sea,Death of a Salesman,A Midsummer Night's Dream,The Color Purple,The Handmaid's Tale,Pride and Prejudice,Jane Eyre,The House on Mango Street,The Kite Runner,The Bluest Eye,Slaughterhouse-Five",
-  "The Stranger,Invisible Man,Beowulf,The Canterbury Tales,Heart of Darkness,A Tale of Two Cities,Great Expectations,Wuthering Heights,The Iliad,Oedipus Rex|oedipus,Antigone,The Metamorphosis,A Streetcar Named Desire,Our Town,The Awakening,Catch-22,One Flew Over the Cuckoo's Nest,King Lear,The Glass Menagerie,The Things They Carried,Persepolis,The Road",
-  "The Sound and the Fury,Moby-Dick,Paradise Lost,Ethan Frome,The Jungle,Siddhartha,A Doll's House,The Turn of the Screw"]};
+  "The Stranger,Invisible Man,Beowulf,The Canterbury Tales,Heart of Darkness,A Tale of Two Cities,Great Expectations,Wuthering Heights,The Iliad,Oedipus Rex|oedipus,Antigone,The Metamorphosis,A Streetcar Named Desire,Our Town,The Awakening,Catch-22,One Flew Over the Cuckoo's Nest,King Lear,The Glass Menagerie,The Things They Carried,Persepolis,The Road,Paradise Lost,Ethan Frome,The Jungle,Siddhartha,A Doll's House,The Turn of the Screw",
+  "The Sound and the Fury,Moby-Dick"]};
 const STATES={p:"Name a U.S. state",t:[
   "California,Texas,Florida,New York,Maryland,Virginia",
   "Washington,Ohio,Georgia,Illinois,Michigan,Colorado,Arizona,Nevada,Pennsylvania,New Jersey,Massachusetts,Oregon,Tennessee,North Carolina,Louisiana,Hawaii,Alaska",
   "Minnesota,Wisconsin,Utah,Kentucky,Alabama,South Carolina,Missouri,Indiana,Connecticut,Oklahoma,Kansas,Iowa,Mississippi,Arkansas,New Mexico,Maine,Delaware,West Virginia",
   "Idaho,Montana,Nebraska,Vermont,New Hampshire,Rhode Island,South Dakota",
   "North Dakota,Wyoming"]};
-const DAILY={
- "2026-12-02":[
+const DIG1=[
   {p:"Name an AP class",t:[
    "US History|apush|ush|american history|united states history,English Language|lang|english lang|english language and composition,Calculus AB|calc ab|calculus|calc,Biology|bio,Psychology|psych",
    "English Literature|lit|english lit|english literature and composition,World History|whap|world|world history modern,Government|gov|us government|us gov|government and politics|us government and politics,Statistics|stats,Chemistry|chem,Human Geography|hug|human geo|hum geo,Environmental Science|apes|enviro|environmental,Calculus BC|calc bc,Computer Science Principles|csp|comp sci principles,Macroeconomics|macro|macroecon,Physics 1|physics|physics one",
    "Computer Science A|csa|comp sci a|computer science|comp sci,Microeconomics|micro|microecon,Precalculus|precalc|pre calc,Spanish Language|spanish|spanish language and culture,European History|euro|apeuro|euro history,Physics C Mechanics|physics c|mechanics|physics c mech,Seminar|ap seminar,Art History,Comparative Government|comp gov|comparative government and politics",
-   "Physics 2|physics two,Physics C Electricity and Magnetism|e and m|physics c e and m|electricity and magnetism,Research|ap research,Music Theory,French Language|french,Chinese Language|chinese|mandarin,Spanish Literature|spanish lit,African American Studies,2-D Art and Design|2d art|2d art and design,Drawing",
-   "Latin,German Language|german,Japanese Language|japanese,Italian Language|italian,3-D Art and Design|3d art|3d art and design"]},
+   "Physics 2|physics two,Physics C Electricity and Magnetism|e and m|physics c e and m|electricity and magnetism,Research|ap research,Music Theory,French Language|french,Chinese Language|chinese|mandarin,Spanish Literature|spanish lit,African American Studies,2-D Art and Design|2d art|2d art and design,Drawing,Japanese Language|japanese,Italian Language|italian,3-D Art and Design|3d art|3d art and design",
+   "Latin,German Language|german"]},
   {p:"Name a teacher at Winston Churchill High School",t:[
   "Patricia Letourneau|Letourneau|Ms Letourneau|Patty Letourneau,Genevieve Bouquet|Bouquet|Ms Bouquet,Margo Hopkins|Hopkins|Miss Hopkins,Kristofer Sanz|Sanz|Mr Sanz,Matthew Wray|Wray|Mr Wray,Anne Beggs|Beggs|Dr Beggs,Darren Wilson|Wilson|Mr Wilson,Aileen Ruderman|Ruderman|Mrs Ruderman|Lori Ruderman,Ian Vickery|Vickery|Mr Vickery,Tracey Sachs|Sachs|Mrs Sachs,Gary Rogers|Rogers|Mr Rogers,Yuri Achille|Achille|Mr Achille,Amy Gilbert|Gilbert|Ms Gilbert,Bing Li|Li|Ms Li,Christopher Forney|Forney|Mr Forney|Chris Forney,Mei-lin Chu|Chu|Ms Chu,Thomas McAuliffe|McAuliffe|Mr McAuliffe,Il Kim|Kim|Mr Kim,Jacob Stidham|Stidham|Mr Stidham,Sylvia Granados-Maready|Granados-Maready|Mrs Granados-Maready|Granados Maready,Laura Zitnik|Zitnik|Ms Zitnik,Courtney Sizemore|Sizemore|Ms Sizemore,David Blumenthal|Blumenthal|Mr Blumenthal,Arath Perez Santos|Perez Santos|Mr Perez Santos,Dylan Antonucci|Antonucci|Mr Antonucci,Bryan Clark|Clark|Mr Clark,Naomi Kieval|Kieval|Ms Kieval,Jennifer Miller|Miller|Mrs Miller,Tiffany Carmi|Carmi|Mrs Carmi,Lynde Thai|Thai|Ms Thai,Joseph Rydzewski|Rydzewski|Mr Rydzewski,Jana Coffey|Coffey|Mrs Coffey,Katherine Pomeroy|Pomeroy|Ms Pomeroy,Fahima Mahjabin|Mahjabin|Mrs Mahjabin",
   "Rodney Van Tassell|Van Tassell|Mr Van Tassell,Purvi Algama|Algama|Mrs Algama,Adina Loeb|Loeb|Ms Loeb,Christopher Troy|Troy|Mr Troy,Davina Julot|Julot|Mrs Julot,Doris Koehler|Koehler|Mrs Koehler,Laura Flyte|Flyte|Ms Flyte,Kenneth Laurent|Laurent|Mr Laurent,Mahnoosh Farsaii|Farsaii|Ms Farsaii,Sandy Young|Young|Ms Young,Jonathan Baughn|Baughn|Mr Baughn,Angela Ramsden|Ramsden|Ms Ramsden,Linn Kanon|Kanon|Mr Kanon,Beth Meyers|Meyers|Ms Meyers,Diana Jenab|Jenab|Ms Jenab,Susan Lee|Lee|Ms Lee,Alison Deli|Deli|Mrs Deli,Dustin Showen|Showen|Ms Showen,Sheryl Raskin Dismuke|Raskin Dismuke|Ms Raskin Dismuke,Kellie Alagic|Alagic|Ms Alagic,Monica Tarzy|Tarzy|Ms Tarzy,Kevin Brown|Brown|Mr Brown,Timothy Lowe|Lowe|Mr Lowe|Tim Lowe,Wesley Russ|Russ|Dr Russ,Corinne Aghion|Aghion|Mrs Aghion,James Doffermyre|Doffermyre|Mr Doffermyre,Mal Zibrat|Zibrat|Mx Zibrat,Jillian Tebay|Tebay|Ms Tebay,James Fishman|Fishman|Mr Fishman,Lallitha John|John|Miss John,Edward Lowther|Lowther|Dr Lowther,Debra Feldman|Feldman|Ms Feldman,Jonathan Lee|Lee|Mr Lee,John Freundel|Freundel|Mr Freundel",
@@ -283,8 +318,8 @@ const DAILY={
    "Giant|giant food,McDonald's|mcdonalds,Starbucks,CVS|cvs pharmacy,Shake Shack,Cava,Chop't|chopt",
    "Dunkin|dunkin donuts|dunkin' donuts,California Tortilla|cal tort|cal tortilla,Playa Bowls,Bank of America|bofa,Chase|chase bank,Moby Dick House of Kabob|moby dick,Bluemercury|blue mercury,MyEyeDr|my eye dr|my eye doctor,Sisters Thai,Shell|shell gas station",
    "Capital One|capital one bank,PNC|pnc bank,Truist|truist bank,M&T Bank|m and t|m and t bank|mt bank,Gregorio's|gregorios|gregorio's italian restaurant,Boulangerie Christophe,Mykonos|mykonos restaurant,Colony Grill,Capo Italian Deli|capo|capo deli,Bethesda Bagels,Montgomery County Wine & Liquor|liquor store|abs|county liquor,Hall of Fame Cards,Scoop,YogaSix|yoga six,Hammer & Nails|hammer and nails,GlowBar|glow bar,The Shade Store|shade store",
-   "Puree Artisan Juice Bar|puree,Apricot Lane Boutique|apricot lane,Pvolve,Stretch Zone,My Gym|my gym children's fitness,Dulles Golf Center|dulles golf,East West Tae Kwon Do|east west taekwondo,Say Yes For Less,Shoe Train,Occasions Gift Store|occasions,Jurisdiction Clothing|jurisdiction,Hanna's Boutique|hannas boutique,Seven Locks Animal Hospital,Bethesda Pediatrics,Kema by Kenaki|kema,Grove,ReWild|rewild,Glossary Nail Spa|glossary,Potomac Massage Spa,Wellbranch,Lafayette Federal Credit Union|lafayette federal,Forbright Bank|forbright,Carpet & Vacuum Expo|carpet and vacuum expo",
-   "Georgetown Valet,Oxford Custom Tailors,International School of Music,Prep1on1|prep 1 on 1,STEM Preschool,Aspire PT & Wellness|aspire pt,Capital Integrative Health,Plover Pediatric Dentistry|plover,Shin Orthodontics,Sara Amini Zand DDS,David Munson Insurance,Tina Krafts Photography"]},
+   "Puree Artisan Juice Bar|puree,Apricot Lane Boutique|apricot lane,Pvolve,Stretch Zone,My Gym|my gym children's fitness,Dulles Golf Center|dulles golf,East West Tae Kwon Do|east west taekwondo,Say Yes For Less,Shoe Train,Occasions Gift Store|occasions,Jurisdiction Clothing|jurisdiction,Hanna's Boutique|hannas boutique,Seven Locks Animal Hospital,Bethesda Pediatrics,Kema by Kenaki|kema,Grove,ReWild|rewild,Glossary Nail Spa|glossary,Potomac Massage Spa,Wellbranch,Lafayette Federal Credit Union|lafayette federal,Forbright Bank|forbright,Carpet & Vacuum Expo|carpet and vacuum expo,International School of Music,Prep1on1|prep 1 on 1,STEM Preschool,Aspire PT & Wellness|aspire pt,Capital Integrative Health,Plover Pediatric Dentistry|plover,Shin Orthodontics,Sara Amini Zand DDS,David Munson Insurance,Tina Krafts Photography",
+   "Georgetown Valet,Oxford Custom Tailors"]},
   STATES,
   {p:"Name a WCHS alum who has played a sport professionally or above the college level",t:[
    "Dhani Jones|jones|dhani,Chris Hacopian|hacopian",
@@ -296,78 +331,81 @@ const DAILY={
    "Montgomery Blair|blair,Walter Johnson|wj|walter johnson high school,Northwest|northwest high school,Gaithersburg|gaithersburg high school|ghs,Richard Montgomery|rm|richard montgomery high school,Wheaton|wheaton high school",
    "Bethesda-Chevy Chase|bcc|b cc|bethesda chevy chase high school,Clarksburg|clarksburg high school,Seneca Valley|seneca,Quince Orchard|qo,Paint Branch,Walt Whitman|whitman|walt whitman high school,Albert Einstein|einstein",
    "Thomas S. Wootton|wootton|thomas wootton,Springbrook,John F. Kennedy|kennedy|jfk,James Hubert Blake|blake,Northwood,Sherwood",
-   "Col. Zadok Magruder|magruder|colonel zadok magruder,Watkins Mill,Rockville High School|rockville|rockville high,Damascus,Poolesville,Herbert Hoover Middle|hoover|herbert hoover|hoover middle,Cabin John Middle|cabin john middle school|cabin john ms,Thomas W. Pyle Middle|pyle|thomas pyle,Robert Frost Middle|frost|robert frost,North Bethesda Middle|north bethesda,Westland Middle|westland,Silver Creek Middle|silver creek,Tilden Middle|tilden,Julius West Middle|julius west,Earle B. Wood Middle|wood middle|earle b wood,Ridgeview Middle|ridgeview,Lakelands Park Middle|lakelands park,Kingsview Middle|kingsview,Roberto Clemente Middle|clemente,Rocky Hill Middle|rocky hill,Hallie Wells Middle|hallie wells,Neelsville Middle|neelsville,Forest Oak Middle|forest oak,Gaithersburg Middle,Montgomery Village Middle,Shady Grove Middle|shady grove,John Poole Middle|john poole,John T. Baker Middle|baker middle|john t baker,Redland Middle|redland,William H. Farquhar Middle|farquhar,Rosa Parks Middle|rosa parks,Argyle Middle|argyle,A. Mario Loiederman Middle|loiederman,Parkland Middle|parkland,Sligo Middle|sligo,Takoma Park Middle|takoma park,Eastern Middle|eastern,Silver Spring International|ssims|silver spring international middle,Newport Mill Middle|newport mill,Odessa Shannon Middle|odessa shannon,White Oak Middle|white oak,Briggs Chaney Middle|briggs chaney,Benjamin Banneker Middle|banneker,Francis Scott Key Middle|francis scott key,Martin Luther King Jr. Middle|mlk middle|martin luther king middle",
-   "Thomas Edison High School of Technology|edison|thomas edison,Bells Mill Elementary|bells mill,Seven Locks Elementary|seven locks,Potomac Elementary,Beverly Farms Elementary|beverly farms,Wayside Elementary|wayside,Carderock Springs Elementary|carderock springs|carderock,Cold Spring Elementary|cold spring,Stone Mill Elementary|stone mill,Bannockburn Elementary|bannockburn,Wood Acres Elementary|wood acres"]},
-  BOOKS],
+   "Col. Zadok Magruder|magruder|colonel zadok magruder,Watkins Mill,Rockville High School|rockville|rockville high,Damascus,Poolesville,Herbert Hoover Middle|hoover|herbert hoover|hoover middle,Cabin John Middle|cabin john middle school|cabin john ms,Thomas W. Pyle Middle|pyle|thomas pyle,Robert Frost Middle|frost|robert frost,North Bethesda Middle|north bethesda,Westland Middle|westland,Silver Creek Middle|silver creek,Tilden Middle|tilden,Julius West Middle|julius west,Earle B. Wood Middle|wood middle|earle b wood,Ridgeview Middle|ridgeview,Lakelands Park Middle|lakelands park,Kingsview Middle|kingsview,Roberto Clemente Middle|clemente,Rocky Hill Middle|rocky hill,Hallie Wells Middle|hallie wells,Neelsville Middle|neelsville,Forest Oak Middle|forest oak,Gaithersburg Middle,Montgomery Village Middle,Shady Grove Middle|shady grove,John Poole Middle|john poole,John T. Baker Middle|baker middle|john t baker,Redland Middle|redland,William H. Farquhar Middle|farquhar,Rosa Parks Middle|rosa parks,Argyle Middle|argyle,A. Mario Loiederman Middle|loiederman,Parkland Middle|parkland,Sligo Middle|sligo,Takoma Park Middle|takoma park,Eastern Middle|eastern,Silver Spring International|ssims|silver spring international middle,Newport Mill Middle|newport mill,Odessa Shannon Middle|odessa shannon,White Oak Middle|white oak,Briggs Chaney Middle|briggs chaney,Benjamin Banneker Middle|banneker,Francis Scott Key Middle|francis scott key,Martin Luther King Jr. Middle|mlk middle|martin luther king middle,Seven Locks Elementary|seven locks,Potomac Elementary,Beverly Farms Elementary|beverly farms,Wayside Elementary|wayside,Carderock Springs Elementary|carderock springs|carderock,Cold Spring Elementary|cold spring,Stone Mill Elementary|stone mill,Bannockburn Elementary|bannockburn,Wood Acres Elementary|wood acres",
+   "Thomas Edison High School of Technology|edison|thomas edison,Bells Mill Elementary|bells mill"]},
+  BOOKS];
+const DAILY={
+ "2026-12-02":DIG1,
+ "2026-12-03":DIG1,
 };
 const POOL=[
  {p:"Name a class you can take in high school",t:[
   "Math|mathematics,English,Science,History,PE|gym|physical education,Art,Spanish",
   "Biology|bio,Chemistry|chem,Algebra,Geometry,French,Health,Music,Band,Choir|chorus,Calculus|calc,Physics,Economics|econ,Government|gov,US History|american history|apush,World History,Computer Science|cs|coding|programming,Drama|theater|theatre,Psychology|psych,German",
   "Statistics|stats,Precalculus|precalc|pre calc|trigonometry|trig,Sociology,Anatomy,Environmental Science|apes,Photography,Ceramics|pottery,Journalism,Yearbook,Orchestra,Latin,Chinese|mandarin,Japanese,Italian,Astronomy,Creative Writing,Debate,Culinary Arts|culinary|cooking|foods,Woodshop|shop|wood shop,Accounting,Marketing,Personal Finance,Forensic Science|forensics,Geology,Robotics,Film Studies|film,Philosophy",
-  "AP Seminar,AP Research,Auto Shop|automotive,Welding,Agriculture|ag,Horticulture,Marine Biology,Anthropology,Architecture,Drafting,Engineering,Metal Shop|metalwork,Sign Language|asl|american sign language,Russian,Arabic,Korean,Guitar,Jazz Band,Dance,Poetry,Criminal Justice,Zoology,Botany,Oceanography,Meteorology",
-  "Multivariable Calculus|multivariable calc,Linear Algebra,Ancient Greek|greek,Music Theory,Home Economics|home ec"]},
+  "AP Seminar,AP Research,Auto Shop|automotive,Welding,Agriculture|ag,Horticulture,Marine Biology,Anthropology,Architecture,Drafting,Engineering,Metal Shop|metalwork,Sign Language|asl|american sign language,Russian,Arabic,Korean,Guitar,Jazz Band,Dance,Poetry,Criminal Justice,Zoology,Botany,Oceanography,Meteorology,Ancient Greek|greek,Music Theory,Home Economics|home ec",
+  "Multivariable Calculus|multivariable calc,Linear Algebra"]},
  {p:"Name something you'd find in a student's backpack",t:[
   "Pencil,Pen,Notebook,Laptop,Textbook|book,Phone,Binder,Water Bottle|water,Folder",
   "Calculator,Eraser,Highlighter,Charger,Headphones|earbuds|airpods,Snacks|snack,Gum,Lunch,Chromebook,Ruler,Planner,Paper,Keys,Wallet,Hoodie|sweatshirt|jacket,Deodorant,Pencil Case|pencil pouch,Sharpie|marker",
   "Glue Stick|glue,Scissors,Stapler,Protractor,Compass,Index Cards|flash cards|flashcards,Sticky Notes|post it|post its|post it notes,Tissues|kleenex,Hand Sanitizer,Chapstick|lip balm,Mints,Umbrella,Granola Bar,Hall Pass,Student ID|id|id card,Gym Clothes|gym bag,Tape,White Out|whiteout",
-  "Graph Paper,Pencil Lead|lead,Colored Pencils,Band-Aid|bandaid|band aid,Permission Slip,Old Homework,Report Card,Retainer,Sunscreen,Batteries,Rubber Band|rubber bands,Paper Clip|paperclip,Detention Slip",
-  "Moldy Sandwich,Overdue Library Book|library book,Stress Ball,Rubik's Cube|rubiks cube,Slide Rule"]},
+  "Graph Paper,Pencil Lead|lead,Colored Pencils,Band-Aid|bandaid|band aid,Permission Slip,Old Homework,Report Card,Retainer,Sunscreen,Batteries,Rubber Band|rubber bands,Paper Clip|paperclip,Detention Slip,Stress Ball,Rubik's Cube|rubiks cube,Slide Rule",
+  "Moldy Sandwich,Overdue Library Book|library book"]},
  {p:"Name a high school sport",t:[
   "Football,Basketball,Soccer,Baseball,Volleyball,Track|track and field",
   "Softball,Tennis,Swimming|swim,Wrestling,Cross Country|xc,Golf,Lacrosse|lax,Cheer|cheerleading,Hockey|ice hockey",
   "Field Hockey,Water Polo,Gymnastics,Bowling,Badminton,Rugby,Skiing|ski,Dance|dance team,Diving,Rowing|crew",
-  "Fencing,Archery,Ultimate Frisbee|ultimate,Table Tennis|ping pong,Esports|e sports,Sailing,Equestrian|horseback riding,Snowboarding,Figure Skating,Riflery|rifle,Squash",
-  "Curling,Bocce|unified bocce,Cricket,Handball,Judo"]},
+  "Fencing,Archery,Ultimate Frisbee|ultimate,Table Tennis|ping pong,Esports|e sports,Sailing,Equestrian|horseback riding,Snowboarding,Figure Skating,Riflery|rifle,Squash,Cricket,Handball,Judo",
+  "Curling,Bocce|unified bocce"]},
  {p:"Name a school club or activity",t:[
   "Student Council|student government,Drama|theater|theatre,Band,Choir,Yearbook,Debate",
   "Key Club|key,Chess,Robotics,Model UN|mun|model united nations,School Newspaper|newspaper,Art,Math|mathletes,National Honor Society|nhs,FBLA,DECA,Book,Anime,GSA,Environmental|green,Film",
   "Quiz Bowl|scholastic bowl|academic team,Science Olympiad,Mock Trial,HOSA,FFA,JROTC|rotc,Interact,Photography,Coding,Spanish|french,Improv,Step|step team,Poetry,Literary Magazine|lit mag",
-  "Knitting,Ping Pong,Rubik's Cube|rubiks cube,Astronomy,Dungeons and Dragons|d and d|dnd,Beekeeping,Fishing,Ukulele,Investment|stock,Cooking,Origami",
-  "Unicycle,Cheese,Bagpipe,Juggling"]},
+  "Knitting,Ping Pong,Rubik's Cube|rubiks cube,Astronomy,Dungeons and Dragons|d and d|dnd,Beekeeping,Fishing,Ukulele,Investment|stock,Cooking,Origami,Bagpipe,Juggling",
+  "Unicycle,Cheese"]},
  {p:"Name a food you might find in a school cafeteria",t:[
   "Pizza,Chicken Nuggets|nuggets,Burger|hamburger|cheeseburger,Fries|french fries,Salad,Sandwich,Milk,Apple",
   "Tacos|taco,Hot Dog,Mac and Cheese|mac n cheese,Spaghetti|pasta,Chicken Sandwich,Burrito,Nachos,Grilled Cheese,Cookie|cookies,Chocolate Milk,Orange|oranges,Banana,Yogurt,Cereal,Corn Dog,Chicken Tenders|tenders,Tater Tots|tots,Breadsticks,PB and J|pbj|peanut butter and jelly",
   "Sloppy Joe|sloppy joes,Fish Sticks,Lasagna,Meatloaf,Salisbury Steak,Pudding,Jello|jell o,Corn,Green Beans,Rice,Quesadilla,Chili,Mashed Potatoes,Soft Pretzel|pretzel,Square Pizza|rectangle pizza,Applesauce,Fruit Cup,Juice Box|juice",
-  "Walking Taco,Uncrustables|uncrustable,Chicken Patty,Fish Tacos,Orange Chicken,Pancakes on a Stick|pancake on a stick,Egg Rolls|egg roll,Creamed Corn,Pickles|pickle,Teriyaki Chicken,Cinnamon Roll,Frito Pie,Tamales",
-  "Mystery Meat,Beef Stroganoff|stroganoff,Succotash,Liver and Onions,Tuna Casserole"]},
+  "Walking Taco,Uncrustables|uncrustable,Chicken Patty,Fish Tacos,Orange Chicken,Pancakes on a Stick|pancake on a stick,Egg Rolls|egg roll,Creamed Corn,Pickles|pickle,Teriyaki Chicken,Cinnamon Roll,Frito Pie,Tamales,Succotash,Liver and Onions,Tuna Casserole",
+  "Mystery Meat,Beef Stroganoff|stroganoff"]},
  {p:"Name a chemical element",t:[
   "Oxygen,Hydrogen,Carbon,Gold,Iron,Nitrogen,Helium,Sodium",
   "Silver,Copper,Calcium,Chlorine,Neon,Lithium,Potassium,Aluminum|aluminium,Uranium,Lead,Zinc,Sulfur|sulphur,Magnesium,Mercury,Platinum,Silicon,Phosphorus,Tin,Nickel,Titanium,Plutonium,Fluorine,Argon",
   "Cobalt,Chromium,Tungsten,Iodine,Bromine,Radium,Radon,Krypton,Xenon,Boron,Beryllium,Manganese,Arsenic,Barium,Cesium|caesium,Strontium,Cadmium,Bismuth,Palladium,Gallium,Germanium,Selenium,Polonium,Francium,Americium,Einsteinium",
-  "Scandium,Vanadium,Rubidium,Yttrium,Zirconium,Niobium,Molybdenum,Technetium,Ruthenium,Rhodium,Indium,Antimony,Tellurium,Lanthanum,Cerium,Neodymium,Iridium,Osmium,Tantalum,Hafnium,Thallium,Astatine,Actinium,Thorium,Protactinium,Neptunium,Curium,Berkelium,Californium,Fermium,Mendelevium,Nobelium,Lawrencium,Rutherfordium,Gadolinium,Europium,Promethium,Samarium,Terbium,Dysprosium,Holmium,Erbium,Thulium,Ytterbium,Lutetium,Praseodymium,Rhenium",
-  "Dubnium,Seaborgium,Bohrium,Hassium,Meitnerium,Darmstadtium,Roentgenium,Copernicium,Nihonium,Flerovium,Moscovium,Livermorium,Tennessine,Oganesson"]},
+  "Scandium,Vanadium,Rubidium,Yttrium,Zirconium,Niobium,Molybdenum,Technetium,Ruthenium,Rhodium,Indium,Antimony,Tellurium,Lanthanum,Cerium,Neodymium,Iridium,Osmium,Tantalum,Hafnium,Thallium,Astatine,Actinium,Thorium,Protactinium,Neptunium,Curium,Berkelium,Californium,Fermium,Mendelevium,Nobelium,Lawrencium,Rutherfordium,Gadolinium,Europium,Promethium,Samarium,Terbium,Dysprosium,Holmium,Erbium,Thulium,Ytterbium,Lutetium,Praseodymium,Rhenium,Bohrium,Hassium,Meitnerium,Darmstadtium,Roentgenium,Copernicium,Nihonium,Flerovium,Moscovium,Livermorium,Tennessine,Oganesson",
+  "Dubnium,Seaborgium"]},
  BOOKS,STATES,
  {p:"Name a Shakespeare play",t:[
   "Romeo and Juliet,Hamlet,Macbeth",
   "Othello,King Lear,A Midsummer Night's Dream|midsummer,Julius Caesar,The Tempest",
   "Twelfth Night,Much Ado About Nothing,The Merchant of Venice,Richard III,The Taming of the Shrew,As You Like It",
-  "Henry V,Antony and Cleopatra,Henry IV,Richard II,Coriolanus,Titus Andronicus,The Winter's Tale,Measure for Measure,All's Well That Ends Well,The Comedy of Errors,The Merry Wives of Windsor,The Two Gentlemen of Verona",
-  "Pericles,Cymbeline,Timon of Athens,Troilus and Cressida,Henry VI,Henry VIII,King John,Love's Labour's Lost|loves labors lost,The Two Noble Kinsmen"]},
+  "Henry V,Antony and Cleopatra,Henry IV,Richard II,Coriolanus,Titus Andronicus,The Winter's Tale,Measure for Measure,All's Well That Ends Well,The Comedy of Errors,The Merry Wives of Windsor,The Two Gentlemen of Verona,Timon of Athens,Troilus and Cressida,Henry VI,Henry VIII,King John,Love's Labour's Lost|loves labors lost,The Two Noble Kinsmen",
+  "Pericles,Cymbeline"]},
  {p:"Name a U.S. president",t:[
   "Abraham Lincoln|lincoln,George Washington|washington,Barack Obama|obama,Donald Trump|trump,Joe Biden|biden,John F. Kennedy|jfk|kennedy",
   "Franklin D. Roosevelt|fdr|franklin roosevelt,Theodore Roosevelt|teddy roosevelt|roosevelt,Thomas Jefferson|jefferson,Ronald Reagan|reagan,George W. Bush|bush,Bill Clinton|clinton,Richard Nixon|nixon",
   "John Adams|adams,Harry Truman|truman,Dwight Eisenhower|eisenhower|ike,Jimmy Carter|carter,George H. W. Bush|hw bush|bush sr,Lyndon B. Johnson|lbj|johnson,James Madison|madison,Andrew Jackson|jackson,James Monroe|monroe,Ulysses S. Grant|grant,Woodrow Wilson|wilson",
-  "John Quincy Adams|jqa,James K. Polk|polk,William Howard Taft|taft,Herbert Hoover|hoover,Calvin Coolidge|coolidge,Gerald Ford|ford,William McKinley|mckinley,Andrew Johnson,Warren Harding|harding,Grover Cleveland|cleveland,Martin Van Buren|van buren,James Garfield|garfield",
-  "William Henry Harrison|harrison,Benjamin Harrison,John Tyler|tyler,Zachary Taylor|taylor,Millard Fillmore|fillmore,Franklin Pierce|pierce,James Buchanan|buchanan,Rutherford B. Hayes|hayes,Chester A. Arthur|chester arthur|arthur"]},
+  "John Quincy Adams|jqa,James K. Polk|polk,William Howard Taft|taft,Herbert Hoover|hoover,Calvin Coolidge|coolidge,Gerald Ford|ford,William McKinley|mckinley,Andrew Johnson,Warren Harding|harding,Grover Cleveland|cleveland,Martin Van Buren|van buren,James Garfield|garfield,John Tyler|tyler,Zachary Taylor|taylor,Millard Fillmore|fillmore,Franklin Pierce|pierce,James Buchanan|buchanan,Rutherford B. Hayes|hayes,Chester A. Arthur|chester arthur|arthur",
+  "William Henry Harrison|harrison,Benjamin Harrison"]},
  {p:"Name a Greek god or goddess",t:[
   "Zeus,Poseidon,Hades,Athena,Aphrodite,Apollo",
   "Ares,Hermes,Hera,Artemis,Dionysus,Hephaestus,Demeter",
   "Persephone,Eros,Nike,Hestia,Kronos|cronus,Gaia|gaea,Pan,Helios,Hecate",
-  "Nyx,Hypnos,Thanatos,Nemesis,Iris,Selene,Eos,Morpheus,Tyche,Asclepius,Rhea,Hebe",
-  "Eileithyia,Hemera,Erebus,Aether,Pontus,Tartarus,Nereus,Triton,Harmonia,Hygieia"]},
+  "Nyx,Hypnos,Thanatos,Nemesis,Iris,Selene,Eos,Morpheus,Tyche,Asclepius,Rhea,Hebe,Erebus,Aether,Pontus,Tartarus,Nereus,Triton,Harmonia,Hygieia",
+  "Eileithyia,Hemera"]},
  {p:"Name a musical instrument",t:[
   "Piano,Guitar,Drums,Violin,Flute,Trumpet",
   "Saxophone|sax,Clarinet,Cello,Bass Guitar|bass,Trombone,Ukulele,Harp,Keyboard",
   "Viola,Oboe,Tuba,French Horn|horn,Xylophone,Harmonica,Banjo,Double Bass|upright bass,Piccolo,Organ,Accordion,Tambourine,Triangle,Bassoon",
-  "Mandolin,Marimba,Glockenspiel,Timpani,Euphonium,Cymbals,Snare Drum,Bagpipes,Sitar,Recorder,Vibraphone,Synthesizer,Cajon,Bongos,Congas",
-  "Theremin,Didgeridoo,Hurdy-Gurdy,Celesta,Contrabassoon,Sousaphone,Ocarina,Shamisen,Erhu,Kalimba,Lute,Harpsichord"]},
+  "Mandolin,Marimba,Glockenspiel,Timpani,Euphonium,Cymbals,Snare Drum,Bagpipes,Sitar,Recorder,Vibraphone,Synthesizer,Cajon,Bongos,Congas,Hurdy-Gurdy,Celesta,Contrabassoon,Sousaphone,Ocarina,Shamisen,Erhu,Kalimba,Lute,Harpsichord",
+  "Theremin,Didgeridoo"]},
  {p:"Name something in our solar system",t:[
   "Sun,Earth,Mars,Moon,Jupiter,Saturn",
   "Venus,Mercury,Neptune,Uranus,Pluto",
   "Asteroid Belt,Ceres,Titan,Europa,Io,Ganymede,Halley's Comet|comet",
-  "Callisto,Enceladus,Triton,Phobos,Deimos,Kuiper Belt,Oort Cloud,Eris,Makemake,Haumea",
-  "Charon,Miranda,Titania,Oberon,Mimas,Iapetus,Sedna,Vesta,Pallas,Hyperion"]},
+  "Callisto,Enceladus,Triton,Phobos,Deimos,Kuiper Belt,Oort Cloud,Eris,Makemake,Haumea,Titania,Oberon,Mimas,Iapetus,Sedna,Vesta,Pallas,Hyperion",
+  "Charon,Miranda"]},
 ];
 const TIERS=[
  {n:"Topsoil",pts:10,c:"#c9b08a",f:"Everyone digs here first."},
@@ -493,7 +531,7 @@ function untilReset(){const p=etParts(),left=86400-(+p.hour*3600+ +p.minute*60+ 
 function titleState(){
   if(todayKey()!==TODAY)TODAY=todayKey();
   const s=store.get(DKEY()),has=!!DAILY[TODAY],go=$('#go');
-  if(!has){go.textContent='Daily dig not posted yet';go.disabled=true}
+  if(!has){go.textContent='Daily dig · under construction';go.disabled=false}
   else if(s&&s.state==='done'){go.textContent=`Today's dig done · ${s.score} pts · view`;go.disabled=false}
   else{go.textContent=`▼ Daily dig #${DAYNUM(TODAY)} ▼`;go.disabled=false}
   const e=store.get('churchillion:endless')||{runs:0,best:0};
@@ -515,15 +553,101 @@ $('#sounds').onclick=e=>{const b=e.target.closest('[data-t]');if(b)TESTS[b.datas
 $('#sndBtn').onclick=()=>{SFX.click();$('#sounds').hidden=!$('#sounds').hidden};
 addEventListener('resize',()=>{if(!G){build();setCam(0)}});
 
+/* ======================= ONLINE: accounts + daily leaderboard =======================
+   Fill these in from Supabase → Project Settings → API. The anon (publishable) key is meant to be public.
+   Leave them empty and the game still works; accounts and live scores just show "coming soon". */
+const BACKEND={url:'',key:''};
+const ONLINE=!!(BACKEND.url&&BACKEND.key);
+async function rpc(fn,args){
+  const r=await fetch(`${BACKEND.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:BACKEND.key,Authorization:'Bearer '+BACKEND.key},body:JSON.stringify(args)});
+  const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok)throw new Error((d&&(d.message||d.hint))||'Network trouble. Try again.');
+  return d;
+}
+let ME=store.get('churchillion:me');
+function setMe(m){ME=m;store.set('churchillion:me',m);$('#acct').textContent=m?m.username:'Sign in'}
+setMe(ME);
+
+/* same username filter as the server (supabase/setup.sql) */
+const BAD_ANY=['fuck','fuk','shit','bitch','cunt','nigg','nigga','faggot','fagg','penis','vagina','porn','whore','slut','nazi','hitler','retard','tranny','kike','wetback','twat','wank','jizz','asshole','dickhead','pussy','milf','horny','molest','pedophile','rapist','dildo','blowjob','handjob','boner','cumshot','skank','killyourself','heil','swastika','negro','chink','gook','beaner','spick','raghead','towelhead','kys'];
+const BAD_WHOLE=['ass','cum','sex','tit','tits','dick','cock','anal','rape','hoe','fag','coon','spic','dyke','pedo','nude','boob','boobs','kkk','fap','thot','piss','arse','prick'];
+function badName(u){
+  const tr={'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','$':'s','@':'a'};
+  const n=u.toLowerCase().replace(/[013457$@]/g,c=>tr[c]),flat=n.replace(/_/g,'');
+  if(BAD_ANY.some(w=>flat.includes(w)))return true;
+  return BAD_WHOLE.some(w=>new RegExp(`(^|_|[0-9])${w}($|_|[0-9])`).test(n)||flat===w);
+}
+
+function openM(id){$('#'+id).classList.add('on')}
+function closeM(el){el.classList.remove('on')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeM(m)}));
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.on').forEach(closeM)});
+$('#buildEndless').onclick=()=>{closeM($('#mBuild'));start('endless')};
+
+let acctTab='up';
+function renderAcct(msg=''){
+  const b=$('#acctBody');
+  if(ME){b.innerHTML=`<h3>${esc(ME.username)}</h3><p>You're signed in. Your daily dig score posts to the leaderboard when you finish.</p><button class="big alt" id="signOut">Sign out</button>`;
+    $('#signOut').onclick=async()=>{try{if(ONLINE)await rpc('sign_out',{p_token:ME.token})}catch(e){}setMe(null);renderAcct()};return}
+  if(!ONLINE){b.innerHTML=`<h3>Accounts</h3><p>Accounts open as soon as the Churchillion server is switched on. Check back soon.</p>`;return}
+  b.innerHTML=`<h3>${acctTab==='up'?'Make an account':'Welcome back'}</h3><p>Post your daily dig score to the leaderboard.</p>
+   <div class="tabs"><button type="button" data-tab="up" class="${acctTab==='up'?'on':''}">Sign up</button><button type="button" data-tab="in" class="${acctTab==='in'?'on':''}">Log in</button></div>
+   <form id="acctForm"><label class="field">Username<input id="uName" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+   <label class="field">Password<input id="uPass" type="password" autocomplete="${acctTab==='up'?'new-password':'current-password'}"></label>
+   <div class="err" id="uErr">${esc(msg)}</div><button class="big">${acctTab==='up'?'Create account':'Log in'}</button></form>
+   <p style="margin:12px 0 0;font-size:13px">Usernames are 3–16 letters, numbers or _. Inappropriate names are blocked.</p>`;
+  b.querySelectorAll('[data-tab]').forEach(t=>t.onclick=()=>{acctTab=t.dataset.tab;renderAcct()});
+  $('#acctForm').onsubmit=async e=>{e.preventDefault();
+    const u=$('#uName').value.trim().toLowerCase(),p=$('#uPass').value,er=$('#uErr');
+    if(!/^[a-z0-9_]{3,16}$/.test(u))return er.textContent='Usernames are 3–16 letters, numbers or _';
+    if(acctTab==='up'&&badName(u))return er.textContent="That username isn't allowed. Pick another one.";
+    if(p.length<6)return er.textContent='Passwords need at least 6 characters';
+    er.textContent='One sec…';
+    try{const d=await rpc(acctTab==='up'?'sign_up':'sign_in',{p_username:u,p_password:p});setMe(d);SFX.tier(2);renderAcct();postScore();setTimeout(()=>closeM($('#mAcct')),900)}
+    catch(x){er.textContent=x.message}};
+}
+$('#acct').onclick=()=>{SFX.click();renderAcct();openM('mAcct')};
+
+/* practice bots: a few labelled bot scores each day so the board isn't empty */
+const BOTNAMES=['bulldog_bryce','seven_locks_sam','potomac_pam','tuckerman_tia','quizzard22','apush_survivor','gainsborough_g','cjv_regular','fossil_hunter','bedrock_ben','calc_bc_kid','lunchline_leo'];
+function botsFor(day){
+  const r=rng(DAYNUM(day)*7919+3),names=[...BOTNAMES];
+  for(let i=names.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[names[i],names[j]]=[names[j],names[i]]}
+  return names.slice(0,6).map(n=>{let s=0;for(let i=0;i<7;i++){const x=r();s+=x<.36?10:x<.66?30:x<.87?60:x<.97?85:100}return {username:n,score:s,bot:true}});
+}
+async function openLb(){
+  SFX.click();openM('mLb');const L=$('#lbList'),sub=$('#lbSub');
+  if(!DAILY[TODAY]){sub.textContent="Today's daily dig is still under construction. Scores show up here once it opens.";L.innerHTML='';return}
+  sub.textContent=`Daily dig #${DAYNUM(TODAY)} · resets in ${untilReset()}`;L.innerHTML='<li><span>Loading…</span></li>';
+  let real=[],note='';
+  if(ONLINE){try{real=await rpc('get_leaderboard',{p_day:TODAY})||[]}catch(e){note="Couldn't reach the leaderboard right now."}}else note='Live player scores switch on soon.';
+  const rows=[...real,...botsFor(TODAY)].sort((a,b)=>b.score-a.score);
+  L.innerHTML=rows.map((r,i)=>`<li class="${ME&&!r.bot&&r.username===ME.username?'me':''}"><b>${i+1}</b><span>${esc(r.username)}${r.bot?'<i class="tag">bot</i>':''}</span><em>${r.score}</em></li>`).join('')+(note?`<li><span style="grid-column:1/-1;color:var(--dim);font-weight:600">${note}</span></li>`:'');
+}
+$('#lbBtn').onclick=openLb;
+
+async function postScore(){
+  const box=$('#postBox'),s=store.get(DKEY());
+  const show=h=>{if(!box)return;box.innerHTML=h;const a=$('#pLb');if(a)a.onclick=openLb;const c=$('#pIn');if(c)c.onclick=()=>{renderAcct();openM('mAcct')}};
+  if(!s||s.state!=='done')return;
+  if(!ONLINE)return show('<span>The live leaderboard switches on soon.</span><button class="chipbtn" id="pLb">Leaderboard</button>');
+  if(!ME)return show("<span>Sign in to post this score to today's leaderboard.</span><button class=\"chipbtn\" id=\"pIn\">Sign in</button>");
+  if(!s.posted){
+    try{const d=await rpc('submit_score',{p_token:ME.token,p_day:TODAY,p_score:s.score,p_depth:s.depth});s.posted=true;s.dup=!(d&&d.posted);store.set(DKEY(),s)}
+    catch(e){if(/sign in/i.test(e.message))setMe(null);return show(`<span>${esc(e.message)}</span>`)}
+  }
+  show(`<span>${s.dup?'Only your first dig of the day counts on the leaderboard.':`Posted to today's leaderboard as <b>${esc(ME.username)}</b>`}</span><button class="chipbtn" id="pLb">See leaderboard</button>`);
+}
+
 /* ======================= GAME ======================= */
 let G=null;
 function pickEndless(){const r=rng(Date.now()),a=POOL.map((p,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,LEN).map(i=>POOL[i])}
-$('#go').onclick=()=>{titleState();const s=store.get(DKEY());if(s&&s.state==='done')return showSaved(s);if(DAILY[TODAY])start('daily')};
+$('#go').onclick=()=>{titleState();const s=store.get(DKEY());if(s&&s.state==='done')return showSaved(s);if(DAILY[TODAY])start('daily');else{SFX.click();openM('mBuild')}};
 $('#rndBtn').onclick=()=>start('endless');
 function pips(){$('#pips').innerHTML=G.prompts.map((_,i)=>{const r=G.log[i];return `<i class="${i===G.i&&!r?'cur':''}" style="${r?`background:${r.ti>=0?TIERS[r.ti].c:'#5a5560'};border-color:transparent`:''}"></i>`}).join('');$('#pipl').textContent=`PROMPT ${Math.min(G.i+1,LEN)} OF ${LEN}`}
 function hud(){countTo($('#hDepth'),G.shownDepth,G.depth,'m');countTo($('#hScore'),G.shownScore,G.score,'');G.shownDepth=G.depth;G.shownScore=G.score}
 function countTo(el,a,b,suf,ms=900){const t0=performance.now();const f=n=>{const k=clamp((n-t0)/ms,0,1),e=1-(1-k)**3;el.textContent=fmt(a+(b-a)*e)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-function saveDaily(state){if(G.mode!=='daily')return;store.set('churchillion:daily:'+G.day,{state,score:G.score,depth:G.depth,log:G.log.map(l=>({raw:l.raw,ti:l.ti,pts:l.pts,name:l.name}))})}
+function saveDaily(state){if(G.mode!=='daily')return;const old=store.get('churchillion:daily:'+G.day)||{};store.set('churchillion:daily:'+G.day,{posted:old.posted,state,score:G.score,depth:G.depth,log:G.log.map(l=>({raw:l.raw,ti:l.ti,pts:l.pts,name:l.name}))})}
 
 async function start(mode){
   SFX.click();ac();build();setCam(0);
@@ -657,7 +781,7 @@ function results(R,fresh){
    <div class="bell"><svg viewBox="0 0 700 150" preserveAspectRatio="none"><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8e8" stop-opacity=".55"/><stop offset="1" stop-color="#5ec8e8" stop-opacity=".05"/></linearGradient></defs><path d="${path}L700 150L0 150Z" fill="#ffffff0c"/>${upTo?`<path d="${upTo}L${Math.min(s,700)} 150L0 150Z" fill="url(#bg1)"/>`:''}<path d="${path}" fill="none" stroke="#5ec8e8" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="you" style="left:${clamp(s/700*100,0,100)}%"></div></div>
    <div class="axis">${[0,100,200,300,400,500,600,700].map(v=>`<span>${v}</span>`).join('')}</div>
    <div class="pct">BETTER THAN ${pc}% OF DIGGERS</div>
-   <p class="note">${daily?`You've played today's dig. A new one unlocks in ${untilReset()}.`:'Endless digs deal 7 random prompts each time.'}</p>
+   <p class="note">${daily?`You've played today's dig. A new one unlocks in ${untilReset()}.`:'Endless digs deal 7 random prompts each time.'}</p>${daily?'<div class="post" id="postBox"></div>':''}
    <div class="sec">CORE SAMPLES · DEEPER = RARER</div>
    <div class="cores">${R.log.map((l,i)=>{const c=l.ti>=0?TIERS[l.ti].c:'#5a5560';return `<div class="core"><div class="tube"><div class="fill" data-h="${l.pts}" style="background:linear-gradient(#6e4a2a,${c})">${l.ti>=0?ICON[l.ti](c):''}</div></div><small>${i+1}</small><b style="color:${c}">${l.pts}</b></div>`}).join('')}</div>
    <div class="sec">WHERE YOU LANDED</div>
@@ -669,6 +793,7 @@ function results(R,fresh){
   $('#results').classList.add('on');$('#results').scrollTop=0;
   setTimeout(()=>{if(fresh){countTo($('#fScore'),0,s,'',1400);let k=0;const iv=setInterval(()=>{SFX.count();if(++k>18)clearInterval(iv)},70)}
     document.querySelectorAll('.fill').forEach((f,i)=>setTimeout(()=>f.style.height=f.dataset.h+'%',200+i*120))},400);
+  if(daily)postScore();
   $('#again').onclick=()=>start('endless');
   $('#surface').onclick=async()=>{SFX.click();$('#results').classList.remove('on');ambient(false);setDark(0);SFX.rumble(1.6);await camTo(0,1600);G=null;titleState();$('#title').classList.remove('off')};
   $('#copy').onclick=async()=>{const sym=['▫','▪','◆','◉','★'];const txt=`Churchillion ${daily?'Daily #'+DAYNUM(R.day):'Endless'}: ${s} pts, −${fmt(R.depth)}m\n${R.log.map(l=>l.ti>=0?sym[l.ti]:'✕').join(' ')}`;try{await navigator.clipboard.writeText(txt);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Copy blocked'}};
