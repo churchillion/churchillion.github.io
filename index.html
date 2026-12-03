@@ -428,7 +428,7 @@ body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
 .pslot.empty{justify-content:center;border-style:dashed;color:var(--dim);font-weight:600;font-size:13px}
 .pslot .kick{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:1px solid #ffffff33;background:#0006;color:#ffb3a8;font:700 16px/1 Outfit}
 .pwait{color:#f3e4d2;font-weight:600}
-.pt{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding-bottom:84px}
+.pt{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding-bottom:20px}
 .ptop{width:100%;text-align:center;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--edge)}
 .ptop small{font:800 11px Outfit;letter-spacing:.16em;color:var(--dim)}.ptop h2{margin:4px 0 6px;font:400 clamp(18px,4.4vw,26px) Bungee;line-height:1.2}
 .ptop h2.new{animation:dig .6s cubic-bezier(.2,1.4,.4,1)}
@@ -467,8 +467,11 @@ body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
 .pf.outst{font:400 26px Bungee;color:#fff;background:#d6453a;padding:2px 12px;border-radius:8px;transform:translate(-50%,-50%) rotate(-12deg);animation:stamp 2.4s forwards}
 @keyframes stamp{0%{transform:translate(-50%,-50%) rotate(-12deg) scale(3);opacity:0}15%{transform:translate(-50%,-50%) rotate(-12deg) scale(1);opacity:1}85%{opacity:1}100%{opacity:0}}
 .pstatus{min-height:26px;text-align:center;font-weight:600;color:#f3e4d2;padding:0 10px}.pstatus b{color:var(--gold)}.pstatus.bad{color:#ffb3a8}.pstatus.bad b{color:#fff}
-.pdock{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;display:flex;gap:8px;width:min(560px,calc(100% - 24px));padding:8px;border-radius:16px;background:#1a0f16f2;border:2px solid #ff4fb0;box-shadow:0 0 30px #ff4fb066,0 10px 30px #000a;animation:dig .4s}
-.pdock input{flex:1;height:52px;border-radius:10px;border:0;background:#fff;color:#1a1016;font:700 19px Outfit;padding:0 14px}
+.pline{width:100%;min-height:58px;display:flex;align-items:center;justify-content:center;transition:filter .2s}
+.pdock{display:flex;gap:8px;width:100%;padding:6px;border-radius:14px;background:#1a0f16;border:2px solid #ff4fb0;box-shadow:0 0 24px #ff4fb055;animation:dig .35s}
+.pline.hot .pdock{border-color:#ff3b3b;box-shadow:0 0 0 3px #ff3b3b55,0 0 34px #ff3b3b99;animation:hotpulse .5s ease-in-out infinite alternate}
+@keyframes hotpulse{to{box-shadow:0 0 0 6px #ff3b3b33,0 0 50px #ff3b3bcc}}
+.pdock input{flex:1;min-width:0;height:46px;border-radius:10px;border:0;background:#fff;color:#1a1016;font:700 19px Outfit;padding:0 14px}
 .pdock input:disabled{opacity:.5}.pdock input.shake{animation:nope .3s}
 .pdock .drop{min-width:92px;border:0;border-radius:10px;background:#ff4fb0;color:#2a0b1c;font:400 17px Bungee;letter-spacing:.06em}
 .pwatch{color:var(--dim);font-size:13px;text-align:center}
@@ -513,6 +516,56 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 @media (prefers-reduced-motion:reduce){body.fx-spin,body.fx-quake,body.fx-disco{animation:none}}
 @media (max-height:900px){.tbot{gap:9px;padding-top:12px}.tbot .big{min-height:54px}.tbot .big.party{min-height:50px}.tbot .navt{min-height:52px}}
 @media (max-height:620px){.tbot{gap:7px;padding-top:8px}.tbot .big{min-height:46px}.tbot .big.party{min-height:44px}.tbot .navt{min-height:46px}}
+
+/* Dawg Party v2 */
+.ptop{position:relative;z-index:1}
+#ptSaid{max-height:56px;overflow:hidden}
+.ptop .barks{color:#ff8a7a}
+.ptype{display:flex;align-items:center;gap:8px;width:100%;min-height:58px;padding:8px 14px;border-radius:14px;background:#ffffff0b;border:1px dashed #ffffff2a;font:700 19px Outfit;overflow:hidden}
+.ptype b{flex:none;padding:2px 9px;border-radius:99px;background:#ff4fb0;color:#2a0b1c;font:800 13px Outfit}
+.ptype .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptype .dim{font-weight:600;font-size:15px}
+.pline.hot .ptype{border:2px solid #ff3b3b;background:#ff3b3b1a}
+.caret{display:inline-block;width:2px;height:22px;background:var(--gold);margin-left:-5px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.dots i{animation:blink 1.2s infinite;font-style:normal}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+.pstatus{min-height:24px;font-size:15px}
+.pstatus.hot{color:#ff8a7a;animation:nope .35s infinite}
+.ptable{aspect-ratio:1/0.9;margin:10px 0 4px}
+.pring{inset:12% 11%;transition:box-shadow .3s}
+.ptable.hot .pring{box-shadow:inset 0 0 0 6px #ff3b3b88,inset 0 10px 30px #0008,0 0 60px #ff3b3b88;animation:hotring .45s ease-in-out infinite alternate}
+@keyframes hotring{to{box-shadow:inset 0 0 0 8px #ff3b3bcc,inset 0 10px 30px #0008,0 0 90px #ff3b3bcc}}
+.pseat{transform:translate(-50%,-50%);width:92px;gap:2px}
+.pseat .ch{width:clamp(42px,10.5vw,60px)}
+.pseat .hrts{line-height:1}.pseat .hrts.out{font-size:10px}
+.pseat .bone{width:50px;height:4px}
+.pseat.vic b{box-shadow:0 0 0 2px #ff8a7a}
+.pseat.hold .ch{animation:holdbob .5s ease-in-out infinite alternate}
+@keyframes holdbob{to{transform:translateY(-4px)}}
+.pdawg{width:clamp(58px,14vw,88px);transform:translate(-50%,-50%) scale(calc(1 + var(--puff,0) * .35));transition:left .4s cubic-bezier(.3,1.4,.5,1),top .4s cubic-bezier(.3,1.4,.5,1),transform .3s}
+.pdawg.hot .dawgsvg{animation:hotshake .09s linear infinite}
+.pdawg.hot{filter:drop-shadow(0 0 14px #ff3b3b) drop-shadow(0 8px 10px #0009)}
+.pdawg.hot .puff{opacity:.7}
+@keyframes hotshake{0%{transform:translate(-2px,1px) rotate(-4deg)}50%{transform:translate(2px,-1px) rotate(4deg)}100%{transform:translate(-1px,-1px) rotate(-2deg)}}
+.pf.tag{animation:tagup 1.5s ease-out forwards}
+.pf.tag span{display:block;font:800 13px Outfit;padding:3px 9px;border-radius:99px;background:#fff;color:#1a1016;border:2px solid var(--c);box-shadow:0 3px 0 #0006}
+@keyframes tagup{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}15%{transform:translate(-50%,-110%) scale(1);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-150%);opacity:0}}
+.pbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pmgr{width:100%;padding:12px 14px;border-radius:14px;background:#ffffff0b;border:1px solid #ffffff1c}
+.pmrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff10}
+.small{font-size:13px}
+.pset{margin:0 0 16px;padding:12px 14px 4px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff14}
+.pset .sec2{margin:0 0 10px}
+.psrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:10px;margin:0 0 10px}
+.psrow label{font-weight:800;font-size:15px}.psrow label small{display:block;font-weight:600;font-size:12px;color:var(--dim)}
+.psrow .seg{margin:0}.seg.five{grid-template-columns:repeat(5,1fr)}.psrow .seg button{min-height:36px;font-size:14px;padding:0}
+.pset.ro{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px}
+.pset.ro span{font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px;background:#ffffff10}
+@media (max-width:520px){.psrow{grid-template-columns:1fr}.pseat{width:80px}.pseat b{max-width:80px}.ptop h2{font-size:18px}}
+.prules summary{display:block;padding:2px 0}.prules summary::after{content:" ▾";color:var(--dim)}.prules[open] summary::after{content:" ▴"}
+.pmenu .pjoin .big{width:auto;flex:none;min-height:54px;padding:0 22px}
+#ptSaid:empty{display:none}
+.pdone .center,.plobby>.center{margin-top:14px}
 </style>
 </head>
 <body>
@@ -1606,13 +1659,24 @@ const PT={code:'',st:null,ver:0,off:0,lastEv:0,timer:null,pubT:null,busy:false,m
 const pNow=()=>Date.now()+PT.off;
 function eqOf(e){const o={...DEF_EQ};for(const k in DEF_EQ){const v=e&&e[k];if(v&&ITEMS[v]&&ITEMS[v].k===k)o[k]=v}if(FXON.jake)o.skin='jake';return o}
 const hearts=(n)=>n>0?'<span class="hrts">'+'♥'.repeat(Math.min(5,n))+'</span>':'<span class="hrts out">OUT</span>';
-function partyRules(){return `<details class="prules" open><summary>How Dawg Party works</summary><ol>
- <li>Everyone gets the same prompt. Whoever is holding <b>the Dawg</b> types an answer.</li>
- <li>A real answer nobody has said yet this round passes the Dawg to the next player. Repeats and made-up answers don't count, so keep guessing.</li>
- <li>The Dawg has a <b>hidden fuse</b> (10–30 seconds). It keeps burning while he's passed around. Get him with under 8 seconds left and you're topped up to 8.</li>
- <li>When the fuse runs out, the Dawg <b>barks</b> at whoever is holding him. They lose a heart and a new prompt starts.</li>
- <li>You start with <b>2 hearts</b> (max 5). Rare answers fill your bone meter: Topsoil 10 · Clay 30 · Bedrock 60 · Fossil 85 · Churchillion 100. Every 120 bones = an extra heart.</li>
- <li>Last digger standing wins. 2 to 6 players, everyone plays with their account.</li></ol></details>`}
+function partyRules(){return `<details class="prules"><summary>How Dawg Party works</summary><ol>
+ <li>Everyone gets the same prompt. Whoever holds <b>the Dawg</b> types an answer, and everyone can watch them type.</li>
+ <li>A real answer nobody has said yet passes the Dawg to the next player. Repeats and made-up answers don't count, so keep guessing.</li>
+ <li>The Dawg has a <b>hidden timer</b> that keeps running while he's passed around. When he turns red and starts shaking, he's about to bark!</li>
+ <li>When he <b>barks</b>, whoever is holding him loses a heart and the Dawg moves on to the next player.</li>
+ <li>The prompt changes after 2 barks, when the Dawg gets back around to whoever got barked at, or after a long run with no barks.</li>
+ <li>If the host turns it on, rare answers (Bedrock and deeper) fill your bone meter toward an extra heart. Each extra heart costs more.</li>
+ <li>Lose all your hearts and you're out. You can watch the rest and you're back in next game. Last digger standing wins.</li></ol></details>`}
+const FUSE_TXT={short:'Short: 6 to 15 seconds',normal:'Normal: 10 to 30 seconds',long:'Long: 20 to 45 seconds'};
+const cfgOf=st=>Object.assign({lives:2,earn:true,fuse:'normal'},st&&st.cfg);
+function setHTML(st,host){const c=cfgOf(st);
+  if(!host)return `<div class="pset ro"><span>❤️ ${c.lives} ${c.lives>1?'lives':'life'}</span><span>${c.earn?'💗 Hearts can be earned':'🚫 No extra hearts'}</span><span>⏱️ ${FUSE_TXT[c.fuse].split(':')[0]} timer</span></div>`;
+  return `<div class="pset"><h3 class="sec2">Room settings</h3>
+   <div class="psrow"><label>Starting lives</label><div class="seg five">${[1,2,3,4,5].map(n=>`<button data-set="lives" data-v="${n}" class="${c.lives===n?'on':''}">${n}</button>`).join('')}</div></div>
+   <div class="psrow"><label>Earn extra hearts<small>Rare answers fill a bone meter</small></label><div class="seg"><button data-set="earn" data-v="1" class="${c.earn?'on':''}">On</button><button data-set="earn" data-v="0" class="${c.earn?'':'on'}">Off</button></div></div>
+   <div class="psrow"><label>Dawg timer<small>${FUSE_TXT[c.fuse]}</small></label><div class="seg three">${['short','normal','long'].map(f=>`<button data-set="fuse" data-v="${f}" class="${c.fuse===f?'on':''}">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}</div></div></div>`}
+function wireSet(R){R.querySelectorAll('[data-set]').forEach(b=>b.onclick=async()=>{SFX.click();const k=b.dataset.set,v=b.dataset.v;
+  try{applyState(await rpc('party_settings',{p_token:ME.token,p_code:PT.code,p_cfg:{[k]:k==='lives'?+v:k==='earn'?v==='1':v}}))}catch(e){}})}
 const partyHero=()=>`<div class="phero">${DAWG_SVG}<div><h1>DAWG PARTY</h1><p>Hot potato with Churchillion prompts. Don't be holding the Dawg when he barks.</p></div></div>`;
 
 function renderParty(){
@@ -1650,21 +1714,21 @@ async function enterRoom(fn,args){
   try{const st=await rpc(fn,args);PT.code=st.code;PT.ver=0;PT.st=null;PT.lastEv=Math.max(0,...(st.ev||[]).map(e=>e.n));applyState(st);startPoll()}
   catch(e){if(/sign in|banned/i.test(e.message))setMe(null);PT.msg=e.missing?'Dawg Party switches on once the server update is installed.':e.message;renderParty()}
 }
-function startPoll(){clearInterval(PT.timer);PT.timer=setInterval(poll,900)}
+function startPoll(){clearInterval(PT.timer);PT.timer=setInterval(poll,650)}
 async function poll(){
   if(!PT.code||PT.busy||!ME)return;
   try{const d=await rpc('party_state',{p_token:ME.token,p_code:PT.code,p_ver:PT.ver});
     if(!PT.code)return;
-    if(d.same){PT.off=d.now-Date.now();return}
+    if(d.same){PT.off=d.now-Date.now();liveBits(d);return}
     applyState(d)}
-  catch(e){if(/not in that room|closed|sign in|banned/i.test(e.message)){const m=/banned/i.test(e.message)?e.message:'You left the room (or it closed).';partyReset(m);if(/sign in|banned/i.test(e.message))setMe(null)}}
+  catch(e){if(/not in that room|closed|sign in|banned|removed/i.test(e.message)){const m=/banned|removed/i.test(e.message)?e.message:'You left the room (or it closed).';partyReset(m);if(/sign in|banned/i.test(e.message))setMe(null)}}
 }
 function partyReset(msg){clearInterval(PT.timer);cancelAnimationFrame(PT.raf);Object.assign(PT,{code:'',st:null,ver:0,lastEv:0,mode:'',msg:msg||''});if($('#pgParty').classList.contains('on'))renderParty()}
 function partyLeave(){if(PT.code&&ME)rpc('party_leave',{p_token:ME.token,p_code:PT.code}).catch(()=>{});partyReset()}
 addEventListener('pagehide',()=>{if(PT.code&&ME)try{fetch(`${BACKEND.url}/rest/v1/rpc/party_leave`,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:BACKEND.key,Authorization:'Bearer '+BACKEND.key},body:JSON.stringify({p_token:ME.token,p_code:PT.code})})}catch(e){}});
 
 function applyState(st){
-  const prev=PT.st;PT.st=st;PT.ver=st.ver;PT.off=st.now-Date.now();
+  const prev=PT.st;PT.st=st;PT.ver=st.ver;PT.off=st.now-Date.now();liveBits(st,true);
   if(!$('#pgParty').classList.contains('on'))return;
   drawRoom(prev);
   const evs=(st.ev||[]).filter(e=>e.n>PT.lastEv).sort((a,b)=>a.n-b.n);
@@ -1678,14 +1742,20 @@ function drawRoom(prev){
   const st=PT.st,B=$('#partyBody');
   if(PT.mode!==st.status){PT.mode=st.status;
     if(st.status==='lobby')B.innerHTML=`<div class="plobby" id="pRoom"></div>`;
-    else if(st.status==='playing'){B.innerHTML=`<div class="pt">
+    else if(st.status==='playing'){B.innerHTML=`<div class="pt" id="ptWrap">
       <div class="ptop"><small id="ptMeta"></small><h2 id="ptPrompt"></h2><div class="said" id="ptSaid"></div></div>
-      <div class="ptable" id="ptTable"><div class="pring"></div><div id="ptSeats"></div><div class="pdawg" id="ptDawg">${DAWG_SVG}<span class="pcount" id="ptCount"></span></div><div class="pfx" id="ptFx"></div></div>
+      <div class="pline" id="ptLine">
+        <form class="pdock" id="ptDock" autocomplete="off" hidden><input id="ptAns" maxlength="40" placeholder="Type an answer…" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Your answer"><button class="drop">PASS</button></form>
+        <div class="ptype" id="ptType"></div>
+      </div>
       <div class="pstatus" id="ptStatus"></div>
-      <form class="pdock" id="ptDock" autocomplete="off" hidden><input id="ptAns" maxlength="40" placeholder="name an answer…" spellcheck="false" aria-label="Your answer"><button class="drop">PASS</button></form>
+      <div class="ptable" id="ptTable"><div class="pring"></div><div id="ptSeats"></div><div class="pdawg" id="ptDawg">${DAWG_SVG}<span class="pcount" id="ptCount"></span></div><div class="pfx" id="ptFx"></div></div>
       <div class="pwatch" id="ptWatch"></div>
-      <button class="chipbtn pleave" id="ptLeave">Leave game</button></div>`;
-      $('#ptDock').onsubmit=partyAnswer;$('#ptLeave').onclick=()=>{if(confirm('Leave the game? You\'ll be knocked out.')){partyLeave()}};
+      <div class="pbtns"><button class="chipbtn" id="ptLeave">Leave game</button><button class="chipbtn" id="ptMgrBtn" hidden>👑 Manage players</button></div>
+      <div class="pmgr" id="ptMgr" hidden></div></div>`;
+      $('#ptDock').onsubmit=partyAnswer;$('#ptAns').oninput=sendTyping;
+      $('#ptLeave').onclick=()=>{if(confirm('Leave the game? You\'ll be knocked out.')){partyLeave()}};
+      $('#ptMgrBtn').onclick=()=>{const m=$('#ptMgr');m.hidden=!m.hidden;drawMgr()};
       cancelAnimationFrame(PT.raf);PT.raf=requestAnimationFrame(partyTick)}
     else B.innerHTML=`<div class="pdone" id="pRoom"></div>`;
   }
@@ -1696,6 +1766,7 @@ function drawLobby(){
   const st=PT.st,R=$('#pRoom'),host=isHost(),n=st.members.length;
   R.innerHTML=`<div class="pcode"><small>ROOM CODE</small><b>${esc(st.code)}</b><button class="chipbtn" id="pCopy">Copy code</button></div>
    ${host?`<div class="seg"><button data-pub="0" class="${st.public?'':'on'}">🔒 Private</button><button data-pub="1" class="${st.public?'on':''}">🌎 Public</button></div>`:`<p class="dim center">${st.public?'Public room: anyone can join from the room list.':'Private room: friends join with the code.'}</p>`}
+   ${setHTML(st,host)}
    <div class="pslots">${Array.from({length:6},(_,i)=>{const m=st.members[i];return m?`<div class="pslot ${m.name===st.me?'me':''}">${charSVG(eqOf(m.equipped))}<b>${m.host?'👑 ':''}${esc(m.name)}</b>${host&&!m.host?`<button class="kick" data-kick="${esc(m.name)}" aria-label="Kick ${esc(m.name)}">×</button>`:''}</div>`:`<div class="pslot empty"><span>open seat</span></div>`}).join('')}</div>
    ${host?`<button class="big" id="pStart" ${n<2?'disabled':''}>${n<2?'Need 2+ players':'Start game'} (${n}/6)</button>`:`<p class="center pwait">Waiting for <b>${esc(st.host)}</b> to start… (${n}/6)</p>`}
    <div class="center"><button class="chipbtn" id="pLeave">Leave room</button></div>${partyRules()}`;
@@ -1703,6 +1774,7 @@ function drawLobby(){
   $('#pLeave').onclick=()=>{SFX.click();partyLeave()};
   R.querySelectorAll('[data-pub]').forEach(b=>b.onclick=async()=>{try{applyState(await rpc('party_set_public',{p_token:ME.token,p_code:PT.code,p_public:b.dataset.pub==='1'}))}catch(e){}});
   R.querySelectorAll('[data-kick]').forEach(b=>b.onclick=async()=>{try{applyState(await rpc('party_kick',{p_token:ME.token,p_code:PT.code,p_name:b.dataset.kick}))}catch(e){}});
+  wireSet(R);
   const s=$('#pStart');if(s)s.onclick=hostStart;
 }
 async function hostStart(){
@@ -1714,37 +1786,71 @@ async function hostStart(){
 
 function seatPos(){
   const st=PT.st,pl=st.members.filter(m=>m.playing).sort((a,b)=>a.seat-b.seat),n=pl.length,mi=Math.max(0,pl.findIndex(m=>m.name===st.me));PT.pos={};
-  pl.forEach((m,i)=>{const a=Math.PI/2+(i-mi)*2*Math.PI/n;PT.pos[m.name]={x:50+40*Math.cos(a),y:52+34*Math.sin(a)}});
+  pl.forEach((m,i)=>{const a=Math.PI/2+(i-mi)*2*Math.PI/n;PT.pos[m.name]={x:50+38*Math.cos(a),y:50+35*Math.sin(a)}});
   return pl;
 }
+const cleanTx=t=>String(t||'').replace(/\S+/g,w=>{const b=w.replace(/[^a-z0-9_$@]/gi,'');return b.length>1&&badName(b)?'•'.repeat(w.length):w});
+function liveBits(d,full){
+  const was=PT.hot;PT.hot=!!d.hot;PT.typing=d.typing||'';
+  const st=PT.st;if(!st||st.status!=='playing')return;
+  const me=meM();
+  if(PT.hot&&!was&&st.turn===st.me&&me&&me.alive){try{navigator.vibrate&&navigator.vibrate([90,60,90])}catch(e){}}
+  drawType();if(!full)pStatus();
+}
+function drawType(){
+  const st=PT.st,el=$('#ptType');if(!el||!st)return;
+  if(st.turn===st.me&&meM()&&meM().alive){el.hidden=true;return}
+  el.hidden=false;
+  const t=cleanTx(PT.typing),w=st.turn||'';
+  el.innerHTML=`<b>${esc(w)}</b>${t?`<span class="tx">${esc(t)}</span><i class="caret"></i>`:`<span class="dim">is thinking<i class="dots"><i>.</i><i>.</i><i>.</i></i></span>`}`;
+}
+function sendTyping(){
+  const st=PT.st;if(!st||st.turn!==st.me)return;
+  if(PT.typeT)return;
+  PT.typeT=setTimeout(()=>{PT.typeT=0;const i=$('#ptAns');if(!i||!PT.code)return;rpc('party_type',{p_token:ME.token,p_code:PT.code,p_text:i.value.slice(0,40)}).catch(()=>{})},220);
+}
+function drawMgr(){
+  const st=PT.st,M=$('#ptMgr');if(!M||M.hidden||!st)return;
+  M.innerHTML='<h3 class="sec2">Players in this room</h3>'+st.members.filter(m=>m.name!==st.me).map(m=>`<div class="pmrow"><span>${esc(m.name)} <small class="dim">${!m.playing?'watching':m.alive?'playing':'out'}</small></span><button class="chipbtn danger" data-kick="${esc(m.name)}">Kick</button></div>`).join('')+'<p class="dim small">Kicked players can\'t come back to this room.</p>';
+  M.querySelectorAll('[data-kick]').forEach(b=>b.onclick=async()=>{if(!confirm(`Kick ${b.dataset.kick}? They can't rejoin this room.`))return;try{applyState(await rpc('party_kick',{p_token:ME.token,p_code:PT.code,p_name:b.dataset.kick}))}catch(e){pStatus(esc(e.message),'bad')}});
+}
 function drawTable(prev){
-  const st=PT.st,pl=seatPos(),P=st.prompts[st.pidx%Math.max(1,st.prompts.length)]||'';
-  $('#ptMeta').textContent=`ROOM ${st.code} · PROMPT ${st.pidx+1}`;
+  const st=PT.st,pl=seatPos(),P=st.prompts[st.pidx%Math.max(1,st.prompts.length)]||'',c=cfgOf(st);
+  $('#ptMeta').innerHTML=`ROOM ${esc(st.code)} · PROMPT ${st.pidx+1}${st.p_pops?` · <span class="barks">🐶 ${st.p_pops}/2 barks</span>`:''}`;
   if($('#ptPrompt').textContent!==P){$('#ptPrompt').textContent=P;const pr=$('#ptPrompt');pr.classList.remove('new');void pr.offsetWidth;pr.classList.add('new')}
-  $('#ptSaid').innerHTML=st.said.slice().reverse().slice(0,14).map(s=>`<span style="--c:${TIERS[s.ti].c}">${esc(s.name)}</span>`).join('')+(st.said.length>14?`<span class="more">+${st.said.length-14}</span>`:'');
-  $('#ptSeats').innerHTML=pl.map(m=>{const p=PT.pos[m.name];return `<div class="pseat ${m.alive?'':'dead'} ${m.name===st.turn?'hold':''} ${m.name===st.me?'me':''}" style="left:${p.x}%;top:${p.y}%" data-who="${esc(m.name)}">
-     ${charSVG(eqOf(m.equipped),'idle')}<b>${esc(m.name)}</b>${hearts(m.alive?m.hearts:0)}<i class="bone" title="${m.bone}/120 bones to an extra heart"><i style="width:${Math.min(100,m.bone/1.2)}%"></i></i></div>`}).join('');
+  $('#ptSaid').innerHTML=st.said.slice().reverse().slice(0,10).map(s=>`<span style="--c:${TIERS[s.ti].c}">${esc(s.name)}</span>`).join('')+(st.said.length>10?`<span class="more">+${st.said.length-10}</span>`:'');
+  $('#ptSeats').innerHTML=pl.map(m=>{const p=PT.pos[m.name];return `<div class="pseat ${m.alive?'':'dead'} ${m.name===st.turn?'hold':''} ${m.name===st.me?'me':''} ${m.name===st.victim?'vic':''}" style="left:${p.x}%;top:${p.y}%" data-who="${esc(m.name)}">
+     ${charSVG(eqOf(m.equipped),'idle')}<b>${m.alive?'':'👻 '}${esc(m.name)}</b>${m.alive?hearts(m.hearts):'<span class="hrts out">spectating</span>'}${c.earn&&m.alive?`<i class="bone" title="${m.bone}/${m.need||100} bones to an extra heart"><i style="width:${Math.min(100,100*m.bone/(m.need||100))}%"></i></i>`:''}</div>`}).join('');
   const h=PT.pos[st.turn],d=$('#ptDawg');
-  if(h){d.style.left=(50+(h.x-50)*.38)+'%';d.style.top=(50+(h.y-50)*.38)+'%'}
+  if(h){d.style.left=(50+(h.x-50)*.22)+'%';d.style.top=(50+(h.y-50)*.22)+'%'}
   const watch=st.members.filter(m=>!m.playing);
-  $('#ptWatch').innerHTML=watch.length?`Watching: ${watch.map(m=>esc(m.name)).join(', ')} · they play next game`:'';
+  $('#ptWatch').innerHTML=watch.length?`👀 Watching: ${watch.map(m=>esc(m.name)).join(', ')} · they play next game`:'';
+  $('#ptMgrBtn').hidden=!isHost();drawMgr();
   const me=meM(),mine=st.turn===st.me&&me&&me.alive,dock=$('#ptDock'),was=!dock.hidden;
   dock.hidden=!mine;
-  if(mine&&!was){$('#ptAns').value='';setTimeout(()=>{const i=$('#ptAns');if(i&&!dock.hidden)i.focus()},60);tone(880,.08,{type:'triangle',vol:.12});tone(1320,.1,{type:'triangle',vol:.1,when:.08})}
-  pStatus();
+  if(mine&&!was){$('#ptAns').value='';setTimeout(()=>{const i=$('#ptAns');if(i&&!dock.hidden)i.focus({preventScroll:true})},60);tone(880,.08,{type:'triangle',vol:.12});tone(1320,.1,{type:'triangle',vol:.1,when:.08})}
+  drawType();pStatus();
 }
 function pStatus(msg,kind){
-  const st=PT.st,el=$('#ptStatus');if(!el)return;
-  if(msg){el.className='pstatus '+(kind||'');el.innerHTML=msg;clearTimeout(PT.stT);PT.stT=setTimeout(()=>{PT.stT=0;pStatus()},2200);return}
+  const st=PT.st,el=$('#ptStatus');if(!el||!st)return;
+  if(msg){el.className='pstatus '+(kind||'');el.innerHTML=msg;clearTimeout(PT.stT);PT.stT=setTimeout(()=>{PT.stT=0;pStatus()},2400);return}
   if(PT.stT)return;
-  const me=meM();el.className='pstatus';
-  el.innerHTML=!me||!me.playing?'You joined mid-game. You\'ll play the next one.':!me.alive?'💀 You\'re out. Watching the rest…':st.turn===st.me?'<b>You have the Dawg!</b> Name an answer to pass him.':`<b>${esc(st.turn||'')}</b> has the Dawg…`;
+  const me=meM(),held=(pNow()-st.turn_started)/1000,mine=st.turn===st.me&&me&&me.alive;
+  el.className='pstatus'+(PT.hot&&held>=0?' hot':'');
+  el.innerHTML=!me||!me.playing?'👀 You joined mid-game. You\'ll play the next one.'
+    :held<0?`Get ready… <b>${esc(st.turn||'')}</b> goes first`
+    :PT.hot?(mine?'⚠️ <b>He\'s about to bark!</b> Pass him, quick!':`⚠️ <b>${esc(st.turn||'')}</b>'s Dawg is about to bark!`)
+    :!me.alive?'👻 You\'re out, spectating. You\'re back in next game.'
+    :mine?'<b>You have the Dawg!</b> Name an answer to pass him.':`<b>${esc(st.turn||'')}</b> has the Dawg…`;
 }
 function partyTick(){
   const st=PT.st;if(!st||st.status!=='playing'||!$('#ptDawg')){return}
-  const held=(pNow()-st.turn_started)/1000,d=$('#ptDawg'),c=$('#ptCount');
+  const held=(pNow()-st.turn_started)/1000,d=$('#ptDawg'),c=$('#ptCount'),hot=PT.hot&&held>=0;
   if(held<0){c.textContent=Math.ceil(-held);d.style.setProperty('--puff',0);d.classList.add('wait')}
-  else{c.textContent='';d.classList.remove('wait');d.style.setProperty('--puff',Math.min(1,held/22).toFixed(3))}
+  else{c.textContent='';d.classList.remove('wait');d.style.setProperty('--puff',hot?1:Math.min(.75,held/24).toFixed(3))}
+  d.classList.toggle('hot',hot);$('#ptTable').classList.toggle('hot',hot);$('#ptLine').classList.toggle('hot',hot);
+  if(hot&&!document.hidden){const now=performance.now();if(!PT.tickAt||now-PT.tickAt>420){PT.tickAt=now;tone(1250,.035,{type:'square',vol:.05})}}
+  if(PT.lastHeld>=0!==held>=0)pStatus();PT.lastHeld=held;
   const inp=$('#ptAns');if(inp)inp.disabled=held<0;
   PT.raf=requestAnimationFrame(partyTick);
 }
@@ -1756,11 +1862,11 @@ async function partyAnswer(e){
   const nope=t=>{SFX.bad();inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');pStatus(t,'bad');inp.select()};
   if(!r)return nope(`<b>${esc(raw)}</b> isn't in the database. Keep trying!`);
   const k=r.name.toLowerCase().trim();
-  if(st.said.some(s=>s.k===k))return nope(`<b>${esc(r.name)}</b> was already dug up this round`);
-  PT.busy=true;
+  if(st.said.some(s=>s.k===k))return nope(`<b>${esc(r.name)}</b> was already said this prompt`);
+  PT.busy=true;clearTimeout(PT.typeT);PT.typeT=0;
   try{const d=await rpc('party_answer',{p_token:ME.token,p_code:PT.code,p_pidx:st.pidx,p_name:r.name,p_ti:r.ti});
     if(d.ok){inp.value='';PT.busy=false;applyState(d.state);return}
-    if(d.why==='dup')nope(`<b>${esc(r.name)}</b> was already dug up this round`);
+    if(d.why==='dup')nope(`<b>${esc(r.name)}</b> was already said this prompt`);
     else if(d.why==='late')pStatus('Too late!','bad');
   }catch(x){pStatus(esc(x.message),'bad')}
   PT.busy=false;
@@ -1771,15 +1877,19 @@ function fxAt(who,cls,html,ms=2200){
 }
 function partyEv(e){
   if(!$('#pgParty').classList.contains('on'))return;
-  if(e.k==='pass'){fxAt(e.who,'bub',`<span style="--c:${TIERS[e.ti].c}">${esc(e.name)}</span><small>${TIERS[e.ti].n}</small>`);SFX.tier(e.ti);
-    if(e.heart){setTimeout(()=>{fxAt(e.who,'heart','+♥');[660,880,1175].forEach((f,i)=>tone(f,.14,{type:'triangle',vol:.12,when:i*.08}))},400)}}
-  else if(e.k==='pop'){fxAt(e.who,'bark','BARK!',1800);fxAt(e.who,'heart lose','−♥',1800);
+  if(e.k==='pass'){fxAt(e.who,'tag',`<span style="--c:${TIERS[e.ti].c}">${esc(e.name)}</span>`,1500);SFX.tier(e.ti);
+    if(e.heart){setTimeout(()=>{fxAt(e.who,'heart','+♥');pStatus(`💗 <b>${esc(e.who)}</b> earned an extra heart!`);[660,880,1175].forEach((f,i)=>tone(f,.14,{type:'triangle',vol:.12,when:i*.08}))},400)}}
+  else if(e.k==='pop'){fxAt(e.who,'bark','BARK!',1800);setTimeout(()=>fxAt(e.who,'heart lose','−♥',1600),250);
     tone(190,.22,{type:'sawtooth',vol:.22,slide:-80});tone(150,.25,{type:'square',vol:.15,when:.18,slide:-60});
+    try{if(e.who===PT.st.me)navigator.vibrate&&navigator.vibrate(300)}catch(x){}
     const t=$('#ptTable');if(t){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}
+    pStatus(e.out?`💥 <b>${esc(e.who)}</b> is out!`:`💥 The Dawg barked at <b>${esc(e.who)}</b>!${e.newp?' New prompt.':''}`,'bad');
     if(e.out)setTimeout(()=>fxAt(e.who,'outst','OUT',2400),600)}
+  else if(e.k==='newp'){pStatus(e.why==='around'?`🔄 Back around to <b>${esc(e.who)}</b>. New prompt!`:'🔥 Long rally! New prompt.')}
   else if(e.k==='start'){pStatus(`Game on! <b>${esc(e.who)}</b> gets the Dawg first.`)}
   else if(e.k==='join'&&PT.mode==='playing')pStatus(`${esc(e.who)} joined to watch`);
   else if(e.k==='left'&&PT.mode==='playing')pStatus(`${esc(e.who)} left the game`);
+  else if(e.k==='kick'&&PT.mode==='playing')pStatus(`${esc(e.who)} was removed by the host`);
   else if(e.k==='win'){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.22,{type:'triangle',vol:.14,when:i*.1}));confettiBurst()}
 }
 function confettiBurst(){for(let i=0;i<80;i++){const c=document.createElement('div');c.className='confetti';c.style.cssText=`left:${Math.random()*100}vw;background:${['#ffc83d','#ff4fb0','#5ec8e8','#3bd16f','#ef7f45'][i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${1.8+Math.random()*1.4}s;transform:rotate(${Math.random()*360}deg)`;document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}}
@@ -1789,11 +1899,13 @@ function drawDone(){
   const pl=st.members.filter(m=>m.playing).sort((a,b)=>(b.out_order||0)-(a.out_order||0)),w=pl[0];
   const place=i=>['🥇','🥈','🥉'][i]||`#${i+1}`;
   R.innerHTML=`<div class="pwin">${w?charSVG(eqOf(w.equipped),'idle')+`<div><small>WINNER</small><h1>${esc(st.winner||w.name)}</h1><p>Last digger standing${w.best_name?` · rarest answer: <b style="color:${TIERS[w.best_ti].c}">${esc(w.best_name)}</b>`:''}</p></div>`:'<h1>Game over</h1>'}</div>
-   <div class="pstand">${pl.map((m,i)=>`<div class="prow ${m.name===st.me?'me':''}"><span class="pl">${place(i)}</span>${charSVG(eqOf(m.equipped))}<div><b>${esc(m.name)}</b><small>${m.answers} answers · ${fmt(m.points)} pts${m.best_name?` · rarest: <span style="color:${TIERS[m.best_ti].c}">${esc(m.best_name)}</span>`:''}</small></div></div>`).join('')}</div>
+   <div class="pstand">${pl.map((m,i)=>`<div class="prow ${m.name===st.me?'me':''}"><span class="pl">${place(i)}</span>${charSVG(eqOf(m.equipped))}<div><b>${esc(m.name)}</b><small>${m.answers} answer${m.answers===1?'':'s'} · ${fmt(m.points)} pts${m.best_name?` · rarest: <span style="color:${TIERS[m.best_ti].c}">${esc(m.best_name)}</span>`:''}</small></div></div>`).join('')}</div>
    ${st.members.some(m=>!m.playing)?`<p class="dim center">Joined during the game: ${st.members.filter(m=>!m.playing).map(m=>esc(m.name)).join(', ')} · they're in next round</p>`:''}
+   ${setHTML(st,host)}
    ${host?`<button class="big" id="pStart" ${st.members.length<2?'disabled':''}>${st.members.length<2?'Need 2+ players':'↻ Run it back'}</button>`:`<p class="center pwait">Waiting for <b>${esc(st.host)}</b> to run it back…</p>`}
    <div class="center"><button class="chipbtn" id="pLeave">Leave room</button></div>`;
   $('#pLeave').onclick=()=>{SFX.click();partyLeave()};
+  wireSet(R);
   const s=$('#pStart');if(s)s.onclick=hostStart;
 }
 
