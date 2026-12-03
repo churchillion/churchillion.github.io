@@ -511,6 +511,8 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 @keyframes fxpeek{from{transform:translate(-50%,70%)}to{transform:translate(-50%,10%) rotate(4deg)}}
 @media (max-width:520px){.pslots{grid-template-columns:repeat(2,1fr)}.pseat{width:84px}.pseat b{max-width:84px;font-size:12px}.phero .dawgsvg{width:72px;height:72px}}
 @media (prefers-reduced-motion:reduce){body.fx-spin,body.fx-quake,body.fx-disco{animation:none}}
+@media (max-height:900px){.tbot{gap:9px;padding-top:12px}.tbot .big{min-height:54px}.tbot .big.party{min-height:50px}.tbot .navt{min-height:52px}}
+@media (max-height:620px){.tbot{gap:7px;padding-top:8px}.tbot .big{min-height:46px}.tbot .big.party{min-height:44px}.tbot .navt{min-height:46px}}
 </style>
 </head>
 <body>
@@ -818,7 +820,10 @@ let SURF,K,VH,camY=0;const MAXM=7800;
 const yAt=m=>SURF+m*K;
 const world=$('#world');
 function build(){
-  VH=innerHeight;SURF=Math.round(Math.max(360,VH*.6));K=clamp(VH*.6/1000,.3,.62);
+  VH=innerHeight;
+  const tb=document.querySelector('.tbot');let need=0;
+  if(tb){const cs=getComputedStyle(tb),kids=[...tb.children].filter(c=>c.offsetHeight>0);need=kids.reduce((h,c)=>h+c.offsetHeight,0)+(kids.length-1)*(parseFloat(cs.rowGap)||0)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+8}
+  SURF=Math.round(Math.max(Math.min(300,VH*.6),Math.min(Math.max(360,VH*.6),VH-need)));K=clamp(VH*.6/1000,.3,.62);
   document.documentElement.style.setProperty('--sk',SURF+'px');
   const H=SURF+MAXM*K+VH,r=rng(77);let h='';
   h+=`<div class="sky" style="height:${SURF}px"><div class="sun"></div>`;
