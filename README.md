@@ -12,3 +12,9 @@ Play: https://charcharlie0990.github.io/churchillion/
 Open `index.html`, find `const DAILY={` near the top of the script, and add an entry keyed by date (`"YYYY-MM-DD"`, Eastern time).
 Each prompt has 5 comma-separated answer tiers, most common first: Topsoil 10, Clay 30, Bedrock 60, Fossil 85, One in a Churchillion 100.
 Use `|` to list other spellings of the same answer.
+
+## Backend (accounts, coins, shop, leaderboard)
+
+Runs on Supabase. In the SQL Editor, run `supabase/setup.sql`, then `supabase/2-shop-locker.sql`.
+The admin password is set separately with a one-line SQL snippet and is never stored in this repo.
+Shop items live in two places that must match: `ITEMS` in `index.html` and the `insert into public.items` list in `supabase/2-shop-locker.sql`.
