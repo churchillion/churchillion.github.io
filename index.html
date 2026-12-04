@@ -510,7 +510,7 @@ button.pod.sel .step{box-shadow:0 0 0 3px #fff8,0 0 18px #ffffff55}
 .sug{padding:12px 14px;margin:0 0 10px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff14}
 .sugtop{display:flex;align-items:center;gap:6px}.sugtop small{margin-left:auto;color:var(--dim)}.sug p{margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .sugact{display:flex;gap:8px;flex-wrap:wrap}.chipbtn.danger{border-color:#ff5a4f88;color:#ffb3a8}
-.plsearch{display:flex;gap:8px;margin:0 0 14px}.plsearch input{flex:1;height:48px;border-radius:10px;border:2px solid var(--edge);background:#140c12;color:#fff;font:600 16px Outfit;padding:0 12px}
+.plsearch{display:flex;gap:8px;margin:0 0 10px}#plSort{margin:0 0 8px}#plSum{margin:0 0 10px}#plMore{display:block;margin:6px auto 0}#plMore[hidden]{display:none}.plsearch input{flex:1;height:48px;border-radius:10px;border:2px solid var(--edge);background:#140c12;color:#fff;font:600 16px Outfit;padding:0 12px}
 .plrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;margin:0 0 8px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff14}.plrow.banned{border-color:#ff5a4f55;background:#ff5a4f0d}
 .plrow .ch{width:36px;height:auto;aspect-ratio:80/112;flex:none}.plinfo{flex:1 1 180px}.plinfo small{display:block;color:var(--dim);font-weight:600}.plinfo .coin{width:12px;height:12px;vertical-align:-1px}
 .plact{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.setc{display:flex;gap:4px}.setc input{width:100px;height:36px;border-radius:8px;border:1px solid #ffffff33;background:#140c12;color:#fff;padding:0 8px;font:600 14px Outfit}
@@ -2143,14 +2143,23 @@ async function renderInbox(){
   B.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await rpc('admin_suggestion_del',{p_pw:ADMIN,p_id:+b.dataset.del});renderInbox()}catch(e){b.textContent=e.message}});
   B.querySelectorAll('[data-ban]').forEach(b=>b.onclick=async()=>{if(!confirm(`Ban ${b.dataset.ban}? They'll be signed out and blocked from everything.`))return;try{await rpc('admin_ban',{p_pw:ADMIN,p_name:b.dataset.ban,p_ban:true});renderInbox()}catch(e){b.textContent=e.message}});
 }
-let plQ='';
-async function renderPlayers(){
+let plQ='',plSort='new',plRows=[],plSeq=0;
+async function renderPlayers(more){
   const B=$('#plBody');if(!ADMIN){closePages();return}
   if(!$('#plForm')){B.innerHTML=`<div class="phead"><div><h1>Players</h1><p>Search accounts, ban trolls, pull scores off the leaderboard, fix coins.</p></div></div>
-    <form id="plForm" class="plsearch"><input id="plQ" placeholder="search usernames (blank = richest first)" autocapitalize="off" spellcheck="false"><button class="big sm">Search</button></form><div id="plList"></div>`;
-    $('#plForm').onsubmit=e=>{e.preventDefault();plQ=$('#plQ').value.trim();renderPlayers()}}
-  $('#plQ').value=plQ;const L=$('#plList');L.innerHTML='<p class="dim">Loading…</p>';
-  let list;try{list=await rpc('admin_players',{p_pw:ADMIN,p_q:plQ})}catch(e){L.innerHTML=`<p class="err">${esc(e.missing?'Run supabase/5-party-admin.sql first.':e.message)}</p>`;return}
+    <form id="plForm" class="plsearch"><input id="plQ" placeholder="search usernames (blank = everyone)" autocapitalize="off" spellcheck="false"><button class="big sm">Search</button></form>
+    <div class="seg three" id="plSort">${[['new','Newest'],['coins','Richest'],['name','A–Z']].map(([k,n])=>`<button type="button" data-s="${k}">${n}</button>`).join('')}</div>
+    <p class="dim small" id="plSum"></p><div id="plList"></div><button type="button" class="chipbtn" id="plMore" hidden>Load more</button>`;
+    $('#plForm').onsubmit=e=>{e.preventDefault();plQ=$('#plQ').value.trim();renderPlayers()};
+    $('#plSort').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{plSort=b.dataset.s;SFX.click();renderPlayers()});
+    $('#plMore').onclick=()=>renderPlayers(true)}
+  $('#plSort').querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===plSort));
+  if(document.activeElement!==$('#plQ'))$('#plQ').value=plQ;const L=$('#plList'),M=$('#plMore'),seq=++plSeq;if(!more&&!plRows.length)L.innerHTML='<p class="dim">Loading…</p>';
+  let d;try{d=await rpc('admin_players2',{p_pw:ADMIN,p_q:plQ,p_sort:plSort,p_off:more?plRows.length:0})}catch(e){L.innerHTML=`<p class="err">${esc(e.missing?'Run supabase/11-admin-players-all.sql first.':e.message)}</p>`;return}
+  if(seq!==plSeq)return;
+  plRows=more?plRows.concat(d.rows):d.rows;const list=plRows;
+  $('#plSum').textContent=`${fmt(d.total)} account${d.total===1?'':'s'} total · ${fmt(d.today)} new today${plQ?` · ${fmt(d.matches)} match "${plQ}"`:''} · showing ${fmt(list.length)}`;
+  M.hidden=list.length>=d.matches;
   L.innerHTML=list.length?list.map(p=>`<div class="plrow ${p.banned?'banned':''}">${charSVG(safeEq(p.equipped))}<div class="plinfo"><b>${esc(p.username)}</b>${p.banned?'<span class="pill bad">banned</span>':''}
      <small>${COIN}${fmt(p.coins)} · earned ${fmt(p.earned)} · ${p.days} digs · joined ${String(p.created_at).slice(0,10)}${p.today!=null?` · <b>today ${p.today}</b>`:''}</small></div>
      <div class="plact"><button class="chipbtn ${p.banned?'':'danger'}" data-ban="${esc(p.username)}" data-v="${p.banned?0:1}">${p.banned?'Unban':'Ban'}</button>
@@ -2162,7 +2171,9 @@ async function renderPlayers(){
   L.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{if(!confirm(`Remove ${b.dataset.rm}'s score from today's leaderboard?`))return;try{await rpc('admin_remove_score',{p_pw:ADMIN,p_name:b.dataset.rm,p_day:null});renderPlayers()}catch(e){b.textContent=e.message}});
   L.querySelectorAll('[data-set]').forEach(b=>b.onclick=async()=>{const v=parseInt(b.previousElementSibling.value,10);if(!(v>=0))return;try{await rpc('admin_set_coins',{p_pw:ADMIN,p_name:b.dataset.set,p_coins:v});b.textContent='Saved';if(ME&&b.dataset.set===ME.username)refreshProfile(true)}catch(e){b.textContent=e.message}});
 }
-Object.assign(PAGES,{pgParty:()=>renderParty(),pgInbox:()=>renderInbox(),pgPlayers:()=>renderPlayers()});
+Object.assign(PAGES,{pgParty:()=>renderParty(),pgInbox:()=>renderInbox(),pgPlayers:()=>{plRows=[];renderPlayers()}});
+/* keep the player list live: refresh every 15s while it's open (skipped while typing or after loading extra pages) */
+setInterval(()=>{const pg=$('#pgPlayers');if(!ADMIN||!pg||!pg.classList.contains('on')||plRows.length>50||document.hidden)return;const a=document.activeElement;if(a&&pg.contains(a)&&a.tagName==='INPUT')return;renderPlayers()},15000);
 $('#partyBtn').onclick=()=>openPage('pgParty');
 {const c0=closePages;closePages=function(){if(PT.code&&$('#pgParty').classList.contains('on'))partyLeave();clearTimeout(PT.pubT);PT.mode='';c0()}}
 
