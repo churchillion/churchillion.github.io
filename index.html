@@ -1609,6 +1609,7 @@ async function postScore(){
   if(s.tainted)return show('<span>Admin toys were on during this dig, so the score stayed off the leaderboard.</span>');
   if(!ONLINE)return show('<span>The live leaderboard switches on soon.</span><button class="chipbtn" id="pLb">Leaderboard</button>');
   if(!ME)return show(`<span><b>Don't lose this score.</b> Make a free account to post it to today's leaderboard and bank ${s.score} coins.</span><button class="big sm" data-signup>Make an account</button>`);
+  if(!s.claimed)rpc('claim_run',{p_visitor:VID,p_token:ME.token,p_day:TODAY}).then(()=>{const t=store.get(DKEY());if(t){t.claimed=true;store.set(DKEY(),t)}}).catch(()=>{});
   if(!s.posted){
     try{const d=await rpc('submit_score',{p_token:ME.token,p_day:TODAY,p_score:s.score,p_depth:s.depth});s.posted=true;s.dup=!(d&&d.posted);store.set(DKEY(),s);if(!s.dup){s.earned=s.score;store.set(DKEY(),s);refreshProfile(true)}}
     catch(e){if(/sign in/i.test(e.message))setMe(null);return show(`<span>${esc(e.message)}</span>`)}
@@ -2166,6 +2167,7 @@ $('#partyBtn').onclick=()=>openPage('pgParty');
 {const c0=closePages;closePages=function(){if(PT.code&&$('#pgParty').classList.contains('on'))partyLeave();clearTimeout(PT.pubT);PT.mode='';c0()}}
 
 loadToday();loadArchive();
+if(ME)setTimeout(postScore,1500);
 acctUI();refreshProfile();
 }
 </script>
