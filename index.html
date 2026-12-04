@@ -300,6 +300,18 @@ body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
 .pod .step{width:100%;margin-top:6px;border-radius:10px 10px 4px 4px;display:grid;place-items:center;font:400 28px Bungee;color:#3a1010}
 .pod.p1 .step{height:92px;background:linear-gradient(#ffd75e,#e0a520)}.pod.p2 .step{height:66px;background:linear-gradient(#e6eaf1,#aab2c0)}.pod.p3 .step{height:50px;background:linear-gradient(#e7a06a,#b0673a)}
 .pod.me b{color:var(--gold)}
+button.pod{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:default}
+button.pod.peek{cursor:pointer}button.pod.peek:hover .ch,button.pod.sel .ch{transform:translateY(-4px)}button.pod .ch{transition:transform .15s}
+button.pod.sel .step{box-shadow:0 0 0 3px #fff8,0 0 18px #ffffff55}
+.tophint{margin:0 0 8px}
+.topans{border:1px solid #ffffff1f;border-radius:14px;background:#ffffff08;padding:10px 12px;margin:0 0 14px;animation:taopen .18s ease-out}
+@keyframes taopen{from{opacity:0;transform:translateY(-6px)}}
+.tah{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid #ffffff14;margin-bottom:4px}
+.tah .ch{width:38px;height:auto;flex:none}.tah>div{flex:1;min-width:0}.tah b{font-weight:800;font-size:16px}.tah small{display:block;color:var(--dim);font-weight:600}
+.tax{background:#ffffff14;border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;flex:none}
+.tar{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid #ffffff0d}.tar:last-child{border:0}
+.tar .n{font:400 13px Bungee;color:var(--dim)}.tq{display:block;font-size:12px;color:var(--dim)}.ta{display:block;font:800 16px Outfit;overflow-wrap:anywhere}
+.tp{font:400 14px Bungee;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .lb{list-style:none;margin:0;padding:0}
 .lb li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 8px;border-bottom:1px solid #ffffff14}
 /* ---- shop + locker ---- */
@@ -480,7 +492,14 @@ body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
 .pwin .ch{width:90px;height:auto;aspect-ratio:80/112}.pwin small{font:800 12px Outfit;letter-spacing:.2em;color:var(--gold)}.pwin h1{margin:0;font:400 clamp(24px,6vw,36px) Bungee}.pwin p{margin:2px 0 0;color:#f3e4d2;font-weight:600}
 .pstand{display:grid;gap:8px;margin:0 0 18px}
 .prow{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff14}.prow.me{border-color:var(--gold)}
-.prow .pl{width:34px;font:400 18px Bungee;text-align:center}.prow .ch{width:36px;height:auto;aspect-ratio:80/112}.prow b{display:block}.prow small{color:var(--dim);font-weight:600}
+.prow .pl{width:34px;font:400 18px Bungee;text-align:center}.prow .ch{width:36px;height:auto;aspect-ratio:80/112}
+.ch .rgbw{animation:rgbc 2.4s linear infinite;filter:drop-shadow(0 0 2.5px currentColor)}
+.ch .aura{opacity:.16;transform-box:fill-box;transform-origin:center;animation:aura 2.4s ease-in-out infinite}
+.ch .sp{transform-box:fill-box;transform-origin:center;animation:twk 1.6s ease-in-out infinite}
+@keyframes rgbc{0%,100%{color:#ff3b5c}17%{color:#ff9f1c}33%{color:#ffe03d}50%{color:#3ddc6a}67%{color:#2fb8ff}83%{color:#a46bff}}
+@keyframes aura{50%{transform:scale(1.12);opacity:.3}}
+@keyframes twk{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(90deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.ch .rgbw,.ch .aura,.ch .sp{animation:none}.ch .sp{opacity:.8}}.prow b{display:block}.prow small{color:var(--dim);font-weight:600}
 .confetti{position:fixed;top:-12px;z-index:60;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:rain linear forwards}
 .cta.gift .pv{width:74px;flex:0 0 74px}.cta.gift .pv .ch{width:100%;height:auto}
 /* suggestions */
@@ -1234,6 +1253,7 @@ function results(R,fresh){
 const ITEMS={
  digger:{k:'skin',n:'Digger',p:0,g:-2},
  jake:{k:'skin',n:'Jake the Bulldog',p:5000,g:-1},
+ rgbdawg:{k:'skin',n:'RGB Dawg',p:99999,g:-4},
  fan:{k:'skin',n:'Bulldog Fan',p:900,g:0},
  skeleton:{k:'skin',n:'Fossil',p:1600,g:0},
  gym:{k:'skin',n:'Gym Class',p:700,g:1},
@@ -1281,6 +1301,7 @@ const SKINS={
  astro:{shirt:'#eef2f6',pants:'#eef2f6',shoes:'#9aa3ad',skin:'#f1c27d',hair:'#5a3420',helmet:1,patch:1},
  skeleton:{shirt:'#1a1a1f',pants:'#1a1a1f',shoes:'#1a1a1f',skin:'#f2efe6',head:'skull',bones:1},
  robot:{shirt:'#9aa3ad',pants:'#6e7680',shoes:'#3a3f46',skin:'#b6bec7',head:'robot',bolts:1},
+ rgbdawg:{shirt:'currentColor',logo:3,pants:'#17151f',shoes:'#f4f4f0',skin:'#c9c6c0',head:'dog',shorts:1,leg:'#c9c6c0',rgb:1,eye:'currentColor'},
  jake:{shirt:'#2433b5',logo:2,pants:'#2433b5',shoes:'#2fa84f',skin:'#b3b0aa',head:'dog',shorts:1,leg:'#b3b0aa'},
 };
 const HATS={
@@ -1315,10 +1336,10 @@ const TOOLS={
 
 function charSVG(eq,cls=''){
   const S=SKINS[eq.skin]||SKINS.digger,hd=S.head||'human';let s='';
-  s+=`<ellipse cx="40" cy="107" rx="19" ry="3.5" fill="#0006"/>`;
+  s+=S.rgb?`<circle class="aura" cx="40" cy="58" r="36" fill="currentColor"/><ellipse cx="40" cy="107" rx="21" ry="4" fill="currentColor" opacity=".55"/>`:`<ellipse cx="40" cy="107" rx="19" ry="3.5" fill="#0006"/>`;
   const legc=S.shorts?(S.leg||S.skin):S.pants;
   s+=`<rect x="30" y="76" width="9" height="27" rx="3" fill="${legc}"/><rect x="42" y="76" width="9" height="27" rx="3" fill="${legc}"/>`;
-  if(S.shorts)s+=`<rect x="28.5" y="73" width="24" height="13" rx="3" fill="${S.pants}"/>${S.logo===2?'<rect x="28.5" y="83" width="24" height="2" fill="#3bd16f"/>':''}`;
+  if(S.shorts)s+=`<rect x="28.5" y="73" width="24" height="13" rx="3" fill="${S.pants}"/>${S.logo===2?'<rect x="28.5" y="83" width="24" height="2" fill="#3bd16f"/>':S.rgb?'<rect x="28.5" y="82.5" width="24" height="2.5" fill="currentColor"/>':''}`;
   if(S.bones)s+=`<path d="M34.5 80v20M46.5 80v20" stroke="#f2efe6" stroke-width="2" stroke-linecap="round"/>`;
   s+=`<rect x="27" y="99" width="13" height="7" rx="3.5" fill="${S.shoes}"/><rect x="41" y="99" width="15" height="7" rx="3.5" fill="${S.shoes}"/>`;
   s+=`<path d="M31 56L24 70" stroke="${S.shirt}" stroke-width="7" stroke-linecap="round"/><circle cx="24" cy="71" r="3.6" fill="${S.skin}"/>`;
@@ -1329,6 +1350,7 @@ function charSVG(eq,cls=''){
   if(S.apron)s+=`<path d="M31 58H50V79Q40.5 82 31 79Z" fill="${S.apron}"/><path d="M33 58Q40.5 52 48 58" stroke="${S.apron}" stroke-width="1.5" fill="none"/>`;
   if(S.logo===1)s+=`<text x="40.5" y="70" font-family="Bungee,sans-serif" font-size="10" fill="#2fa84f" text-anchor="middle">WC</text>`;
   if(S.logo===2)s+=`<text x="40.5" y="72" font-family="Bungee,sans-serif" font-size="12" fill="#1a2690" stroke="#3bd16f" stroke-width=".9" text-anchor="middle">WC</text><rect x="26" y="77" width="29" height="2.5" fill="#3bd16f"/>`;
+  if(S.logo===3)s+=`<text x="40.5" y="72" font-family="Bungee,sans-serif" font-size="12" fill="#fff" stroke="#0005" stroke-width=".8" text-anchor="middle">WC</text><rect x="26" y="77" width="29" height="2.5" fill="#fff" opacity=".85"/>`;
   if(S.bones)s+=`<path d="M33 56h15M32 61h17M33 66h15M40.5 52v22" stroke="#f2efe6" stroke-width="2" stroke-linecap="round"/>`;
   if(S.patch)s+=`<circle cx="33" cy="57" r="3" fill="#d6453a"/><rect x="44" y="55" width="7" height="5" rx="1" fill="#1f3fa8"/>`;
   if(S.bolts)s+=`<rect x="32" y="56" width="17" height="12" rx="2" fill="#6e7680"/><circle cx="36" cy="62" r="2" fill="#ff4fb0"/><circle cx="40.5" cy="62" r="2" fill="#5ec8e8"/><circle cx="45" cy="62" r="2" fill="#ffc83d"/>`;
@@ -1347,14 +1369,15 @@ function charSVG(eq,cls=''){
   }else if(hd==='dog'){
     s+=`<path d="M25 25Q13 22 16 36Q20 31 27 32Z" fill="#8e8b85"/><path d="M52 19Q65 14 64 29Q59 24 51 26Z" fill="#8e8b85"/>`;
     s+=`<ellipse cx="40" cy="33" rx="17" ry="16" fill="#b3b0aa"/><path d="M33 20.5q6-3 12 0M35.5 23.5q5-2 8.5 0" stroke="#8e8b85" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
-    s+=`<circle cx="41" cy="29" r="4.4" fill="#fff"/><circle cx="51.5" cy="29" r="4.1" fill="#fff"/><circle cx="42" cy="29.5" r="2.6" fill="#2fa84f"/><circle cx="52.4" cy="29.5" r="2.4" fill="#2fa84f"/><circle cx="42.4" cy="29.6" r="1.25" fill="#111"/><circle cx="52.7" cy="29.6" r="1.15" fill="#111"/>`;
+    s+=`<circle cx="41" cy="29" r="4.4" fill="#fff"/><circle cx="51.5" cy="29" r="4.1" fill="#fff"/><circle cx="42" cy="29.5" r="2.6" fill="${S.eye||'#2fa84f'}"/><circle cx="52.4" cy="29.5" r="2.4" fill="${S.eye||'#2fa84f'}"/><circle cx="42.4" cy="29.6" r="1.25" fill="#111"/><circle cx="52.7" cy="29.6" r="1.15" fill="#111"/>`;
     s+=`<ellipse cx="47" cy="40" rx="11.5" ry="8.5" fill="#d4d1cb"/><ellipse cx="48.5" cy="35" rx="4.2" ry="2.9" fill="#1b1216"/>`;
     s+=`<path d="M37.5 41Q47 53 57 41Q47 45 37.5 41Z" fill="#5a0f16"/><path d="M42 44.5Q47 50 52 44.5Q47 46.5 42 44.5Z" fill="#e05a5a"/><path d="M39.5 41.5l2 4 1.6-3.4ZM55 41.5l-2 4-1.6-3.4Z" fill="#fff"/>`;
-    s+=`<circle cx="40.5" cy="51" r="3.7" fill="#fff" stroke="#1a2690" stroke-width="1"/>`;top=19;
+    s+=`<circle cx="40.5" cy="51" r="3.7" fill="#fff" stroke="${S.rgb?'currentColor':'#1a2690'}" stroke-width="${S.rgb?1.6:1}"/>`;top=19;
   }
   s+=`<g class="ctool"><g transform="translate(58 64)">${TOOLS[eq.tool]||''}</g></g>`;
   s+=`<path d="M47 55L58 64" stroke="${S.shirt}" stroke-width="7" stroke-linecap="round"/><circle cx="58" cy="64" r="3.8" fill="${S.skin}"/>`;
   if(HATS[eq.hat])s+=`<g transform="translate(40 ${top})">${HATS[eq.hat]}</g>`;
+  if(S.rgb){s=`<g class="rgbw">${s}${[[13,28,0],[67,20,.5],[69,80,1],[11,84,1.3],[40,6,.8]].map(([x,y,d])=>`<g transform="translate(${x} ${y})"><path class="sp" style="animation-delay:-${d}s" d="M0-5L1.3-1.3 5 0 1.3 1.3 0 5-1.3 1.3-5 0-1.3-1.3Z" fill="#fff"/></g>`).join('')}</g>`}
   return `<svg class="ch ${cls}" viewBox="0 0 80 112" aria-hidden="true">${s}</svg>`;
 }
 const COIN='<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#ffc83d" stroke="#b8860b" stroke-width="1.6"/><path d="M12.9 7.2A4 4 0 1 0 12.9 12.8" stroke="#8a5a0b" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
@@ -1459,12 +1482,12 @@ function wireSignup(root){root.querySelectorAll('[data-signup]').forEach(b=>b.on
 
 /* ---------- leaderboard page ---------- */
 const BOTNAMES=['bulldog_bryce','seven_locks_sam','potomac_pam','tuckerman_tia','quizzard22','apush_survivor','gainsborough_g','cjv_regular','fossil_hunter','bedrock_ben','calc_bc_kid','lunchline_leo'];
-const byKind=k=>Object.keys(ITEMS).filter(id=>ITEMS[id].k===k&&id!=='jake');
+const byKind=k=>Object.keys(ITEMS).filter(id=>ITEMS[id].k===k&&id!=='jake'&&ITEMS[id].g!==-4);
 function botsFor(day){
   const r=rng(DAYNUM(day)*7919+3),names=[...BOTNAMES],pick=a=>a[Math.floor(r()*a.length)];
   for(let i=names.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[names[i],names[j]]=[names[j],names[i]]}
-  return names.slice(0,6).map(n=>{let s=0;for(let i=0;i<7;i++){const x=r();s+=x<.36?10:x<.66?30:x<.87?60:x<.97?85:100}
-    return {username:n,score:s,bot:true,equipped:{skin:pick(byKind('skin')),hat:pick(byKind('hat')),tool:pick(byKind('tool'))}}});
+  return names.slice(0,6).map(n=>{let s=0;const tiers=[];for(let i=0;i<7;i++){const x=r(),t=x<.36?0:x<.66?1:x<.87?2:x<.97?3:4;tiers.push(t);s+=TIERS[t].pts}
+    return {username:n,score:s,bot:true,tiers,equipped:{skin:pick(byKind('skin')),hat:pick(byKind('hat')),tool:pick(byKind('tool'))}}});
 }
 const dayShift=(k,d)=>{const [y,m,dd]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd+d)).toISOString().slice(0,10)};
 let lbDay='today';
@@ -1481,12 +1504,43 @@ async function renderLb(){
   if(ONLINE){try{real=await rpc('get_leaderboard',{p_day:day})||[]}catch(e){note="Couldn't reach the leaderboard right now."}}
   if(day!==(lbDay==='today'?TODAY:dayShift(TODAY,-1)))return;
   const rows=[...real,...botsFor(day)].sort((a,b)=>b.score-a.score),isMe=r=>ME&&!r.bot&&r.username===ME.username;
-  const podium=[1,0,2].map(i=>{const r=rows[i];if(!r)return '<div></div>';return `<div class="pod p${i+1} ${isMe(r)?'me':''}">${charSVG(isMe(r)?EQ():safeEq(r.equipped))}<b>${esc(r.username)}</b>${r.bot?'<i class="tag">bot</i>':''}<em>${r.score}</em><div class="step"><span>${i+1}</span></div></div>`}).join('');
+  const peek=lbDay!=='today'||doneToday();
+  const podium=[1,0,2].map(i=>{const r=rows[i];if(!r)return '<div></div>';return `<button type="button" class="pod p${i+1} ${isMe(r)?'me':''} ${peek?'peek':''}" data-top="${i}" ${peek?`aria-label="See ${esc(r.username)}'s answers"`:'disabled'}>${charSVG(isMe(r)?EQ():safeEq(r.equipped))}<b>${esc(r.username)}</b>${r.bot?'<i class="tag">bot</i>':''}<em>${r.score}</em><div class="step"><span>${i+1}</span></div></button>`}).join('');
   const myIdx=rows.findIndex(isMe);
   $('#lbMain').innerHTML=`<div class="podium">${podium}</div>
+   <p class="dim center small tophint">${rows.length?peek?'Tap someone on the podium to see their answers':"Finish today's dig to see the top 3's answers":''}</p><div id="topAns"></div>
    <ol class="lb" start="4">${rows.slice(3).map((r,i)=>`<li class="${isMe(r)?'me':''}"><b>${i+4}</b><span>${esc(r.username)}${r.bot?'<i class="tag">bot</i>':''}</span><em>${r.score}</em></li>`).join('')}</ol>
    ${ME&&myIdx<0&&lbDay==='today'?`<p class="dim center">Finish today's daily dig and your score lands here automatically.</p>`:''}
    <p class="dim center small">${real.length} real ${real.length===1?'player':'players'} · bot accounts are labeled${note?' · '+note:''}</p>`;
+  if(peek)$('#lbMain').querySelectorAll('[data-top]').forEach(b=>b.onclick=()=>showTop(day,rows[+b.dataset.top],+b.dataset.top,isMe(rows[+b.dataset.top])));
+}
+/* top 3 answer breakdowns */
+const doneToday=()=>{try{const d=JSON.parse(localStorage.getItem(DKEY())||'null');return !!d&&d.state==='done'}catch(e){return false}};
+const TOPC={};let topOpen=null;
+function botAnswers(day,r){
+  let h=DAYNUM(day)*131;for(const ch of r.username)h=(h*31+ch.charCodeAt(0))>>>0;const rr=rng(h);
+  return DAILY[day].map((P,i)=>{const L=prepP(P).list[r.tiers[i]]||[];return L.length?L[Math.floor(rr()*L.length)]:null});
+}
+async function showTop(day,r,rank,me){
+  const box=$('#topAns');if(!box||!r)return;SFX.click();
+  const key=day+'|'+r.username;
+  document.querySelectorAll('.pod.sel').forEach(p=>p.classList.remove('sel'));
+  if(topOpen===key){topOpen=null;box.innerHTML='';return}
+  topOpen=key;document.querySelector(`.pod[data-top="${rank}"]`)?.classList.add('sel');
+  let ans,err='';
+  if(r.bot)ans=botAnswers(day,r);
+  else{
+    box.innerHTML='<p class="dim center">Loading answers…</p>';
+    try{if(!TOPC[day])TOPC[day]=rpc('top_runs',{p_day:day,p_visitor:VID,p_token:ME?ME.token:null});const list=await TOPC[day];const hit=(list||[]).find(x=>x.username===r.username);ans=hit?hit.answers:null;if(!ans)err="Their answers weren't saved for this dig.";}
+    catch(e){delete TOPC[day];err=e.missing?'Answer breakdowns are still being set up.':e.message}
+    if(topOpen!==key)return;
+  }
+  const ps=DAILY[day].map(prepP);
+  box.innerHTML=`<div class="topans"><div class="tah">${charSVG(me?EQ():safeEq(r.equipped))}<div><b>${esc(r.username)}</b>${r.bot?'<i class="tag">bot</i>':''}<small>#${rank+1} · ${r.score} pts</small></div><button type="button" class="tax" aria-label="Close">×</button></div>
+   ${err?`<p class="dim center">${esc(err)}</p>`:ps.map((P,i)=>{const a=ans[i],hit=a?P.map.get(norm(a)):null,t=hit?hit.ti:-1,c=t>=0?TIERS[t].c:'#9a96a0';
+     return `<div class="tar"><span class="n">${i+1}</span><span><span class="tq">${esc(P.p)}</span><span class="ta" style="color:${a?c:'var(--dim)'}">${a?esc(a):'(missed)'}</span></span><span class="tp" style="color:${c}">${t>=0?ICON[t](c).replace('<svg','<svg width="16" height="16"')+TIERS[t].pts:a?'':'0'}</span></div>`}).join('')}</div>`;
+  box.querySelector('.tax').onclick=()=>showTop(day,r,rank,me);
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 /* ---------- shop ---------- */
@@ -1535,7 +1589,7 @@ async function equip(id,quiet){
 function renderLocker(){
   const B=$('#lockBody'),eq=EQ();
   const list=Object.keys(ITEMS).filter(id=>ITEMS[id].k===lockTab&&(owns(id)||TOY.wardrobe));
-  const missing=Object.keys(ITEMS).filter(id=>ITEMS[id].k===lockTab&&!owns(id)).length;
+  const missing=Object.keys(ITEMS).filter(id=>ITEMS[id].k===lockTab&&!owns(id)&&ITEMS[id].g!==-4).length;
   B.innerHTML=`<div class="stage"><div class="spot"></div>${charSVG(eq,'idle')}<div class="stagetxt"><h1>${ME?esc(ME.username):'Your locker'}</h1><p>${ITEMS[eq.skin].n} · ${ITEMS[eq.hat].n} · ${ITEMS[eq.tool].n}</p>${ME?`<p class="bal">${COIN}<b>${fmt(PROF?PROF.coins:0)}</b></p>`:''}</div></div>
    ${ME?'':`<div class="cta gift"><div class="pv">${charSVG({...eq,hat:'dawgears'},'idle')}</div><div><b>🎁 Free hat: Dawg Ears</b><span>Earn this hat for free by signing up for an account. Your locker, coins and unlocks get saved too.</span></div><button class="big" data-signup>Sign up free</button></div>`}
    <div class="seg three">${['skin','hat','tool'].map(k=>`<button data-k="${k}" class="${lockTab===k?'on':''}">${{skin:'Characters',hat:'Hats',tool:'Dig tools'}[k]}</button>`).join('')}</div>
@@ -2099,9 +2153,11 @@ async function renderPlayers(){
   L.innerHTML=list.length?list.map(p=>`<div class="plrow ${p.banned?'banned':''}">${charSVG(safeEq(p.equipped))}<div class="plinfo"><b>${esc(p.username)}</b>${p.banned?'<span class="pill bad">banned</span>':''}
      <small>${COIN}${fmt(p.coins)} · earned ${fmt(p.earned)} · ${p.days} digs · joined ${String(p.created_at).slice(0,10)}${p.today!=null?` · <b>today ${p.today}</b>`:''}</small></div>
      <div class="plact"><button class="chipbtn ${p.banned?'':'danger'}" data-ban="${esc(p.username)}" data-v="${p.banned?0:1}">${p.banned?'Unban':'Ban'}</button>
+     <button class="chipbtn" data-rgb="${esc(p.username)}" data-v="${p.rgb?1:0}">${p.rgb?'Take RGB Dawg':'🌈 Give RGB Dawg'}</button>
      ${p.today!=null?`<button class="chipbtn" data-rm="${esc(p.username)}">Remove today's score</button>`:''}
      <span class="setc"><input type="number" min="0" value="${p.coins}" aria-label="Coins for ${esc(p.username)}"><button class="chipbtn" data-set="${esc(p.username)}">Set coins</button></span></div></div>`).join(''):'<p class="dim">No players found.</p>';
   L.querySelectorAll('[data-ban]').forEach(b=>b.onclick=async()=>{const on=b.dataset.v==='1';if(on&&!confirm(`Ban ${b.dataset.ban}? They'll be signed out, kicked from Dawg Party and hidden from leaderboards.`))return;try{await rpc('admin_ban',{p_pw:ADMIN,p_name:b.dataset.ban,p_ban:on});renderPlayers()}catch(e){b.textContent=e.message}});
+  L.querySelectorAll('[data-rgb]').forEach(b=>b.onclick=async()=>{const take=b.dataset.v==='1';try{await rpc('admin_give',{p_pw:ADMIN,p_name:b.dataset.rgb,p_item:'rgbdawg',p_take:take});if(ME&&b.dataset.rgb===ME.username)await refreshProfile(true);renderPlayers()}catch(e){b.textContent=e.missing?'Run 9-top-answers-rgb.sql first':e.message}});
   L.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{if(!confirm(`Remove ${b.dataset.rm}'s score from today's leaderboard?`))return;try{await rpc('admin_remove_score',{p_pw:ADMIN,p_name:b.dataset.rm,p_day:null});renderPlayers()}catch(e){b.textContent=e.message}});
   L.querySelectorAll('[data-set]').forEach(b=>b.onclick=async()=>{const v=parseInt(b.previousElementSibling.value,10);if(!(v>=0))return;try{await rpc('admin_set_coins',{p_pw:ADMIN,p_name:b.dataset.set,p_coins:v});b.textContent='Saved';if(ME&&b.dataset.set===ME.username)refreshProfile(true)}catch(e){b.textContent=e.message}});
 }
