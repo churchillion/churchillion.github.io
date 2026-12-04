@@ -493,7 +493,7 @@ body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
 .sugact{display:flex;gap:8px;flex-wrap:wrap}.chipbtn.danger{border-color:#ff5a4f88;color:#ffb3a8}
 .plsearch{display:flex;gap:8px;margin:0 0 14px}.plsearch input{flex:1;height:48px;border-radius:10px;border:2px solid var(--edge);background:#140c12;color:#fff;font:600 16px Outfit;padding:0 12px}
 .plrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;margin:0 0 8px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff14}.plrow.banned{border-color:#ff5a4f55;background:#ff5a4f0d}
-.plinfo{flex:1 1 220px}.plinfo small{display:block;color:var(--dim);font-weight:600}.plinfo .coin{width:12px;height:12px;vertical-align:-1px}
+.plrow .ch{width:36px;height:auto;aspect-ratio:80/112;flex:none}.plinfo{flex:1 1 180px}.plinfo small{display:block;color:var(--dim);font-weight:600}.plinfo .coin{width:12px;height:12px;vertical-align:-1px}
 .plact{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.setc{display:flex;gap:4px}.setc input{width:100px;height:36px;border-radius:8px;border:1px solid #ffffff33;background:#140c12;color:#fff;padding:0 8px;font:600 14px Outfit}
 /* server-wide effects */
 .fxban{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:80;max-width:calc(100vw - 24px);padding:10px 18px;border-radius:12px;background:#ffc83d;color:#2a0b1c;font:400 clamp(13px,2.6vw,17px) Bungee;letter-spacing:.04em;text-align:center;box-shadow:0 8px 30px #000a;animation:dig .5s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
@@ -2096,7 +2096,7 @@ async function renderPlayers(){
     $('#plForm').onsubmit=e=>{e.preventDefault();plQ=$('#plQ').value.trim();renderPlayers()}}
   $('#plQ').value=plQ;const L=$('#plList');L.innerHTML='<p class="dim">Loading…</p>';
   let list;try{list=await rpc('admin_players',{p_pw:ADMIN,p_q:plQ})}catch(e){L.innerHTML=`<p class="err">${esc(e.missing?'Run supabase/5-party-admin.sql first.':e.message)}</p>`;return}
-  L.innerHTML=list.length?list.map(p=>`<div class="plrow ${p.banned?'banned':''}"><div class="plinfo"><b>${esc(p.username)}</b>${p.banned?'<span class="pill bad">banned</span>':''}
+  L.innerHTML=list.length?list.map(p=>`<div class="plrow ${p.banned?'banned':''}">${charSVG(safeEq(p.equipped))}<div class="plinfo"><b>${esc(p.username)}</b>${p.banned?'<span class="pill bad">banned</span>':''}
      <small>${COIN}${fmt(p.coins)} · earned ${fmt(p.earned)} · ${p.days} digs · joined ${String(p.created_at).slice(0,10)}${p.today!=null?` · <b>today ${p.today}</b>`:''}</small></div>
      <div class="plact"><button class="chipbtn ${p.banned?'':'danger'}" data-ban="${esc(p.username)}" data-v="${p.banned?0:1}">${p.banned?'Unban':'Ban'}</button>
      ${p.today!=null?`<button class="chipbtn" data-rm="${esc(p.username)}">Remove today's score</button>`:''}
