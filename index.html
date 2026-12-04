@@ -1160,7 +1160,7 @@ function paintCounts(){
   el.innerHTML=allAnsHTML(RES);el.querySelectorAll('details').forEach((d,i)=>{if(open[i])d.open=true});
 }
 const cntOf=(R,i)=>{const c=R&&COUNTS[R.day];return c&&c.counts&&c.counts[i]||null};
-function chip(n,cls,cn){return `<span class="${cls}">${esc(n)}${cn?`<i class="cnt" title="${cn} ${cn===1?'person':'people'} said this">#${cn}</i>`:''}</span>`}
+function chip(n,cls,cn){return `<span class="${cls}">${esc(n)}${cn?`<i class="cnt" title="${cn} ${cn===1?'person':'people'} said this">x${cn}</i>`:''}</span>`}
 function allAnsHTML(R){
   const C=R.mode==='endless'?null:COUNTS[R.day],runs=C?C.runs:0;
   return (runs?`<p class="cntnote">#N = how many people said that answer · ${fmt(runs)} dig${runs===1?'':'s'} so far</p>`:'')+R.log.map((l,i)=>{const c=l.ti>=0?TIERS[l.ti].c:'#9a96a0',cc=cntOf(R,i)||{},mine=l.ti>=0?cc[l.name.toLowerCase()]:0;
