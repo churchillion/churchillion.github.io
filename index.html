@@ -700,9 +700,53 @@ const DIG1=[
    "Col. Zadok Magruder|magruder|colonel zadok magruder,Watkins Mill,Rockville High School|rockville|rockville high,Damascus,Poolesville,Herbert Hoover Middle|hoover|herbert hoover|hoover middle,Cabin John Middle|cabin john middle school|cabin john ms,Thomas W. Pyle Middle|pyle|thomas pyle,Robert Frost Middle|frost|robert frost,North Bethesda Middle|north bethesda,Westland Middle|westland,Silver Creek Middle|silver creek,Tilden Middle|tilden,Julius West Middle|julius west,Earle B. Wood Middle|wood middle|earle b wood,Ridgeview Middle|ridgeview,Lakelands Park Middle|lakelands park,Kingsview Middle|kingsview,Roberto Clemente Middle|clemente,Rocky Hill Middle|rocky hill,Hallie Wells Middle|hallie wells,Neelsville Middle|neelsville,Forest Oak Middle|forest oak,Gaithersburg Middle,Montgomery Village Middle,Shady Grove Middle|shady grove,John Poole Middle|john poole,John T. Baker Middle|baker middle|john t baker,Redland Middle|redland,William H. Farquhar Middle|farquhar,Rosa Parks Middle|rosa parks,Argyle Middle|argyle,A. Mario Loiederman Middle|loiederman,Parkland Middle|parkland,Sligo Middle|sligo,Takoma Park Middle|takoma park,Eastern Middle|eastern,Silver Spring International|ssims|silver spring international middle,Newport Mill Middle|newport mill,Odessa Shannon Middle|odessa shannon,White Oak Middle|white oak,Briggs Chaney Middle|briggs chaney,Benjamin Banneker Middle|banneker,Francis Scott Key Middle|francis scott key,Martin Luther King Jr. Middle|mlk middle|martin luther king middle,Seven Locks Elementary|seven locks,Potomac Elementary,Beverly Farms Elementary|beverly farms,Wayside Elementary|wayside,Carderock Springs Elementary|carderock springs|carderock,Cold Spring Elementary|cold spring,Stone Mill Elementary|stone mill,Bannockburn Elementary|bannockburn,Wood Acres Elementary|wood acres",
    "Thomas Edison High School of Technology|edison|thomas edison,Bells Mill Elementary|bells mill"]},
   BOOKS];
+const DIG2=[
+  {p:"Name a type of AP Exam question (ex. MCQ or DBQ)",t:[
+   "Multiple Choice|mcq|mc|mcqs|multiple choice question|multiple choice questions,Free Response|frq|frqs|free response question|free response questions,DBQ|document based question|document-based question|dbqs,SAQ|short answer|short answer question|saqs,LEQ|long essay|long essay question|leqs",
+   "Essay|essays|essay question,Synthesis Essay|synthesis,Rhetorical Analysis|rhetorical analysis essay|rhet analysis,Argument Essay|argumentative essay|argument|argumentative,Poetry Analysis|poetry essay|poetry,Prose Analysis|prose fiction analysis|prose|prose essay,Literary Argument|open question|literary argument essay,Long Free Response|long frq,Short Free Response|short frq",
+   "Experimental Design|lab design|design an experiment|experiment design,Quantitative Analysis,Concept Application,SCOTUS Comparison|scotus|scotus comparison question|supreme court comparison,Article Analysis Question|aaq,Evidence-Based Question|ebq|evidence based question,Investigative Task,Create Task|create performance task|cpt|written response,Email Reply|email,Conversation|interpersonal speaking,Cultural Comparison,Listening Comprehension|listening|audio,Reading Comprehension|reading,Translation|latin translation,Data Analysis|analyze data|data analysis question,Mathematical Routines,Translation Between Representations,Qualitative/Quantitative Translation|qqt|qualitative quantitative translation,Paragraph Argument|paragraph length argument",
+   "Visual Analysis,Contextual Analysis,Attribution,Continuity and Change,Comparative Analysis,Conceptual Analysis,Methods and Control Structures,Class Design,Array and ArrayList|arraylist|array,2D Array|2d arrays,Melodic Dictation,Part Writing|figured bass|roman numeral realization,Harmonization,Story Narration,Cultural Presentation,Text Analysis,Individual Research Report|irr,Individual Written Argument|iwa,Team Multimedia Presentation|tmp,Sustained Investigation,Selected Works,Academic Paper",
+   "Harmonic Dictation,Sight-Singing|sight singing"]},
+  {p:"Name a reason for a day off from school",t:[
+   "Snow Day|snow|blizzard|snowstorm,Holiday|holidays,Weekend|saturday|sunday,Sick Day|sick|illness|being sick|flu|cold,Winter Break|christmas break|christmas|holiday break|winter vacation,Summer Break|summer|summer vacation",
+   "Thanksgiving|thanksgiving break,Spring Break,Teacher Work Day|teacher planning day|professional day|pd day|staff development|professional development|teacher day|teacher workday|teacher work days,Ice Day|ice|icy roads|freezing rain,Doctor's Appointment|doctor|dentist|doctors appointment|appointment|orthodontist,Labor Day,Memorial Day,MLK Day|martin luther king day|martin luther king jr day|mlk,Presidents Day|presidents' day,Vacation|family vacation|trip,Mental Health Day|mental health,Religious Holiday|religious",
+   "Rosh Hashanah|rosh hashana,Yom Kippur,Eid al-Fitr|eid|eid ul fitr,Eid al-Adha|eid ul adha,Lunar New Year|chinese new year,Diwali,Juneteenth,Easter Monday|easter|good friday,Election Day|primary election|election,Parent-Teacher Conferences|parent teacher conferences|conferences,Power Outage|power out|no power|blackout,Funeral,College Visit|college visits|college tour,Inclement Weather|bad weather|weather,Grading Day|end of quarter|quarter break|end of marking period,Indigenous Peoples Day|columbus day,Veterans Day",
+   "Water Main Break|no water|water outage,Hurricane,Flood|flooding,Heat Day|heat|too hot|heat wave,Senior Skip Day|skip day,Suspension|suspended,Pandemic|covid|virtual learning,Emergency Closing|emergency closure|emergency,No Heat|heating broke|broken heater,Graduation|graduation day,Wedding|family wedding,Jury Duty,Court Date|court",
+   "Solar Eclipse|eclipse,Earthquake"]},
+  {p:"Name a school department (ex. Mathematics Department)",t:[
+   "Math Department|math|mathematics|mathematics department,English Department|english,Science Department|science,Social Studies Department|social studies|history|history department,World Languages Department|world languages|foreign language|foreign languages|languages|language department,Physical Education Department|pe|physical education|pe department|health and pe|health and physical education",
+   "Art Department|art|visual art|visual arts,Music Department|music|band|choir|orchestra,Special Education Department|special education|special ed|sped,Counseling Department|counseling|guidance|student services|counselors,Theater Department|theater|theatre|drama|performing arts,Career and Technology Education|cte|career and technology|technology|tech ed,Health Department|health",
+   "Media Center|library|media|library media|media center department,ESOL Department|esol|esl|english language development|eld,Athletics Department|athletics|sports,Main Office|administration|admin|front office,Business Department|business|business education,Computer Science Department|computer science|cs,Engineering Department|engineering,Family and Consumer Sciences|fcs|home ec|culinary",
+   "Registrar|registrar's office|registrars office,Attendance Office|attendance,Health Room|nurse|school nurse|nursing,Building Services|custodial|custodians|maintenance,Food Services|cafeteria|dining,Security|school security,Career Center|college and career center,Journalism|newspaper|publications,Dance Department|dance,Reading Department|reading,School Psychologist|psychologist,Speech and Language|speech|speech pathology",
+   "Pupil Personnel|ppw|pupil personnel worker,Alternative Programs|alternative education|alt ed"]},
+  {p:"Name a school Churchill beat in varsity football this year",t:[
+   "Wootton|thomas s. wootton|thomas wootton|thomas s wootton|wootton high school,Whitman|walt whitman|whitman high school",
+   "Walter Johnson|wj|walter johnson high school,Bethesda-Chevy Chase|bcc|b-cc|b cc|bethesda chevy chase",
+   "Gaithersburg|ghs|gaithersburg high school,Northwest|northwest high school|nwhs",
+   "Seneca Valley|seneca|svhs|seneca valley high school,Paint Branch|pb|paint branch high school",
+   "Annapolis|annapolis high|annapolis high school|annapolis panthers"]},
+  {p:"Name a place to eat at Montgomery Mall (not just the food court)",t:[
+   "Chick-fil-A|chick fil a|chickfila|chick-fil-a,The Cheesecake Factory|cheesecake factory|cheesecake,Shake Shack|shakeshack,Chipotle",
+   "Cava|cava mezze|cava mezze grill,California Pizza Kitchen|cpk,Cinnabon,Starbucks,Frank Pepe Pizzeria Napoletana|frank pepe|frank pepe's|pepe's|pepes",
+   "Andy's Pizza|andys pizza|andys,Wetzel's Pretzels|wetzels|wetzel's,Jamba|jamba juice,Nan Xiang Soup Dumplings|nan xiang|nanxiang,Mamá Taqueria|mama taqueria,Kami Ramen|kami,HeyTea|hey tea",
+   "Naples Ristorante|naples,MET Bethesda Kitchen|met bethesda|met,Crave|crave american,Shiki Bistro|shiki,Mâmân Joon Kitchen|maman joon|mâmân joon,Esvin's Bagels|esvins|esvin's|esvins bagels",
+   "Ruscello|ruscello at nordstrom,Nordstrom Marketplace Cafe|marketplace cafe|nordstrom cafe"]},
+  {p:"Name a Churchill sport that has won a state title in the last 15 years",t:[
+   "Ice Hockey|hockey|boys ice hockey,Swim and Dive|swimming|swim|diving|swim & dive|swimming and diving|boys swim|girls swim|boys swim and dive|girls swim and dive|boys swimming|girls swimming",
+   "Golf,Lacrosse|boys lacrosse|lax|boys lax",
+   "Tennis",
+   "Bocce|unified bocce",
+   "Indoor Track|boys indoor track|indoor track and field|track|track and field"]},
+  {p:"Name a place near Churchill to get ice cream",t:[
+   "The Scoop|scoop,Baskin-Robbins|baskin robbins|baskin|baskin-robbins,Sprinkles",
+   "Bruster's Real Ice Cream|brusters|bruster's|brusters real ice cream,Sarah's Handmade Ice Cream|sarahs|sarah's|sarahs handmade",
+   "Carmen's Italian Ice|carmens|carmen's|carmens italian ice,York Castle Tropical Ice Cream|york castle,Mimi's Handmade Ice Cream|mimis|mimi's",
+   "Jeni's Splendid Ice Creams|jenis|jeni's|jenis splendid,Dolcezza|dolcezza gelato,YogiTopi|yogi topi",
+   "Max's Best Ice Cream|maxs best|max's best|maxs"]}];
 const DAILY={
  "2026-12-02":DIG1,
  "2026-12-03":DIG1,
+ "2026-12-04":DIG2,
 };
 const POOL=[
  {p:"Name a class you can take in high school",t:[
