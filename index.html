@@ -1163,7 +1163,7 @@ const cntOf=(R,i)=>{const c=R&&COUNTS[R.day];return c&&c.counts&&c.counts[i]||nu
 function chip(n,cls,cn){return `<span class="${cls}">${esc(n)}${cn?`<i class="cnt" title="${cn} ${cn===1?'person':'people'} said this">x${cn}</i>`:''}</span>`}
 function allAnsHTML(R){
   const C=R.mode==='endless'?null:COUNTS[R.day],runs=C?C.runs:0;
-  return (runs?`<p class="cntnote">#N = how many people said that answer · ${fmt(runs)} dig${runs===1?'':'s'} so far</p>`:'')+R.log.map((l,i)=>{const c=l.ti>=0?TIERS[l.ti].c:'#9a96a0',cc=cntOf(R,i)||{},mine=l.ti>=0?cc[l.name.toLowerCase()]:0;
+  return (runs?`<p class="cntnote">xN = how many people said that answer · ${fmt(runs)} dig${runs===1?'':'s'} so far</p>`:'')+R.log.map((l,i)=>{const c=l.ti>=0?TIERS[l.ti].c:'#9a96a0',cc=cntOf(R,i)||{},mine=l.ti>=0?cc[l.name.toLowerCase()]:0;
    return `<details><summary><span class="n">${i+1}</span><span><span class="pq">${esc(l.P.p)}</span><span class="pa">${l.raw?esc(l.ti>=0?l.name:l.raw):'(no answer)'}${mine>1?` <small class="same">you + ${mine-1} other${mine===2?'':'s'}</small>`:''}</span></span><span class="pp" style="color:${c}">${l.ti>=0?ICON[l.ti](c).replace('<svg','<svg width="18" height="18"'):''}${l.pts}</span></summary><div class="all">${[4,3,2,1,0].map(t=>{
      const arr=l.P.list[t].slice().sort((a,b)=>(cc[b.toLowerCase()]||0)-(cc[a.toLowerCase()]||0)),a=arr.slice(0,48);
      if(l.ti===t&&!a.includes(l.name)&&arr.includes(l.name))a.unshift(l.name);
