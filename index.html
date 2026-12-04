@@ -566,6 +566,15 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 .pmenu .pjoin .big{width:auto;flex:none;min-height:54px;padding:0 22px}
 #ptSaid:empty{display:none}
 .pdone .center,.plobby>.center{margin-top:14px}
+.chips .cnt{font-style:normal;font-size:.78em;font-weight:800;margin-left:5px;padding:0 5px;border-radius:6px;background:#ffffff1c;color:#fff;opacity:.9}
+.chips button.more{font:inherit;cursor:pointer;color:var(--dim);background:#0003;border:1px dashed #ffffff40}
+.chips button.more:hover,.chips button.more:focus-visible{border-color:var(--c,#fff);color:#fff}
+.morepop{position:fixed;z-index:90;max-height:min(300px,60vh);overflow:auto;overscroll-behavior:contain;padding:10px;border-radius:12px;background:#1d1218f8;border:1px solid var(--c);box-shadow:0 14px 40px #000c;animation:dig .2s}
+.morepop .mphead{font:800 12px Outfit;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin:0 0 8px}
+.morepop .chips{margin:0}
+.cntnote{font-size:13px;color:var(--dim);margin:0 0 10px;text-align:center}
+.pa .same{font:700 12px Outfit;color:var(--dim)}
+.chips button.more{padding:4px 10px;border-radius:999px;font-size:14px}
 </style>
 </head>
 <body>
@@ -843,6 +852,7 @@ const TODAY_ET=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}
 const daysAgo=(d)=>Math.round((Date.parse(TODAY_ET()+'T12:00:00Z')-Date.parse(d+'T12:00:00Z'))/864e5);
 for(const [d,list] of Object.entries(DAILY))if(daysAgo(d)>=AGE_DAYS)for(const P of list)if(!POOL.includes(P)&&!POOL.some(Q=>Q.p===P.p))POOL.push(P);
 if(window.EXTRA)[...POOL,...Object.values(DAILY).flat()].forEach(P=>{const x=EXTRA[P.p];if(x&&!P.merged){P.merged=1;P.t=P.t.map((row,i)=>x[i]&&x[i].length?row+','+x[i]:row)}});
+function prepP(P){if(window.EXTRA&&!P.merged){const x=EXTRA[P.p];if(x){P.merged=1;P.t=P.t.map((row,i)=>x[i]&&x[i].length?row+','+x[i]:row)}}if(P.map)return P;P.map=new Map();P.list=P.t.map((row,ti)=>row.split(',').map(item=>{const names=item.split('|');names.forEach(n=>{const k=norm(n);if(k&&!P.map.has(k))P.map.set(k,{ti,name:names[0]})});return names[0]}));return P}
 [...POOL,...Object.values(DAILY).flat()].forEach(P=>{if(P.map)return;P.map=new Map();P.list=P.t.map((row,ti)=>row.split(',').map(item=>{const names=item.split('|');names.forEach(n=>{const k=norm(n);if(k&&!P.map.has(k))P.map.set(k,{ti,name:names[0]})});return names[0]}))});
 /* edit distance with swaps (Damerau/OSA), bails out early past `max` */
 function dl(a,b,max=9){
@@ -972,7 +982,7 @@ const DKEY=()=>'churchillion:daily:'+TODAY;
 {const s=store.get(DKEY());if(s&&s.state==='playing'){s.state='done';store.set(DKEY(),s)}}
 function untilReset(){const p=etParts(),left=86400-(+p.hour*3600+ +p.minute*60+ +p.second);return `${Math.floor(left/3600)}h ${String(Math.floor(left%3600/60)).padStart(2,'0')}m`}
 function titleState(){
-  if(todayKey()!==TODAY)TODAY=todayKey();
+  if(todayKey()!==TODAY){TODAY=todayKey();loadToday()}
   const s=store.get(DKEY()),has=!!DAILY[TODAY],go=$('#go');
   if(!has){go.textContent='Daily dig · under construction';go.disabled=false}
   else if(s&&s.state==='done'){go.textContent=`Today's dig done · ${s.score} pts · view`;go.disabled=false}
@@ -1006,10 +1016,10 @@ function hud(){countTo($('#hDepth'),G.shownDepth,G.depth,'m');countTo($('#hScore
 function countTo(el,a,b,suf,ms=900){const t0=performance.now();const f=n=>{const k=clamp((n-t0)/ms,0,1),e=1-(1-k)**3;el.textContent=fmt(a+(b-a)*e)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function saveDaily(state){if(G.mode!=='daily')return;const old=store.get('churchillion:daily:'+G.day)||{};store.set('churchillion:daily:'+G.day,{posted:old.posted,tainted:G.tainted||old.tainted,state,score:G.score,depth:G.depth,log:G.log.map(l=>({raw:l.raw,ti:l.ti,pts:l.pts,name:l.name}))})}
 
-async function start(mode,list){
+async function start(mode,list,day){
   SFX.click();ac();build();setCam(0);
   const prompts=list||(mode==='daily'?DAILY[TODAY]:pickEndless());
-  G={mode,day:TODAY,prompts,i:0,depth:0,score:0,shownDepth:0,shownScore:0,log:[],caps:[],tainted:!!(TOY.rig||TOY.freeze||TOY.xray)};
+  G={mode,day:day||TODAY,prompts,i:0,depth:0,score:0,shownDepth:0,shownScore:0,log:[],caps:[],tainted:!!(TOY.rig||TOY.freeze||TOY.xray)};
   saveDaily('playing');if(mode==='daily'||mode==='endless')track(mode);
   $('#hDepth').textContent='0m';$('#hScore').textContent='0';
   $('#title').classList.add('off');$('#results').classList.remove('on');ambient(true);setDark(0);
@@ -1111,6 +1121,7 @@ function finish(){
   if(G.mode==='daily'||G.mode==='endless')track(G.mode+'_done');
   if(G.mode==='endless'){const e=store.get('churchillion:endless')||{runs:0,best:0};e.runs++;e.best=Math.max(e.best,G.score);store.set('churchillion:endless',e)}
   else saveDaily('done');
+  if(G.mode==='daily'&&!G.tainted&&ONLINE)rpc('log_answers',{p_visitor:VID,p_token:ME?ME.token:null,p_day:G.day,p_answers:G.log.map(l=>l.ti>=0?l.name:null)}).catch(()=>{}).finally(()=>loadCounts(G.day,true));
   results({mode:G.mode,day:G.day,prompts:G.prompts,log:G.log,score:G.score,depth:G.depth},true);
 }
 function showSaved(s){
@@ -1122,6 +1133,64 @@ function showSaved(s){
   results({mode:'daily',day:TODAY,prompts,log,score:s.score,depth:s.depth},false);
 }
 
+/* ======================= daily prompts from the server + answer counts ======================= */
+let RES=null;const COUNTS={};
+function addDay(d,list){if(!Array.isArray(list)||!list.length)return false;if(!DAILY[d])DAILY[d]=list.map(prepP);return true}
+async function loadToday(){
+  if(!ONLINE||DAILY[TODAY])return;
+  const day=TODAY;try{if(addDay(day,await rpc('get_daily',{p_day:day})))titleState()}catch(e){}
+}
+async function loadArchive(){
+  if(!ONLINE)return;
+  try{for(const r of await rpc('daily_archive',{})){addDay(r.day,r.prompts);if(daysAgo(r.day)>=AGE_DAYS)for(const P of DAILY[r.day])if(!POOL.includes(P)&&!POOL.some(Q=>Q.p===P.p))POOL.push(P)}}catch(e){}
+}
+async function loadAdminDays(){
+  if(!ONLINE||!ADMIN)return;
+  try{const rows=await rpc('admin_dailies',{p_pw:ADMIN});rows.forEach(r=>addDay(r.day,r.prompts));
+    const sel=$('#tDay');if(sel){const v=sel.value;sel.innerHTML=Object.keys(DAILY).sort().reverse().map(k=>`<option value="${k}">Daily #${DAYNUM(k)} · ${k}${k>TODAY?' (upcoming)':k===TODAY?' (today)':''}</option>`).join('');if(DAILY[v])sel.value=v}}catch(e){}
+}
+async function loadCounts(day,fresh){
+  if(!ONLINE||!day)return;
+  if(COUNTS[day]&&!fresh){paintCounts();return}
+  try{COUNTS[day]=await rpc('answer_counts',{p_day:day});paintCounts()}catch(e){}
+}
+function paintCounts(){
+  const el=$('#allAns');if(!el||!RES)return;
+  const open=[...el.querySelectorAll('details')].map(d=>d.open);
+  el.innerHTML=allAnsHTML(RES);el.querySelectorAll('details').forEach((d,i)=>{if(open[i])d.open=true});
+}
+const cntOf=(R,i)=>{const c=R&&COUNTS[R.day];return c&&c.counts&&c.counts[i]||null};
+function chip(n,cls,cn){return `<span class="${cls}">${esc(n)}${cn?`<i class="cnt" title="${cn} ${cn===1?'person':'people'} said this">#${cn}</i>`:''}</span>`}
+function allAnsHTML(R){
+  const C=R.mode==='endless'?null:COUNTS[R.day],runs=C?C.runs:0;
+  return (runs?`<p class="cntnote">#N = how many people said that answer · ${fmt(runs)} dig${runs===1?'':'s'} so far</p>`:'')+R.log.map((l,i)=>{const c=l.ti>=0?TIERS[l.ti].c:'#9a96a0',cc=cntOf(R,i)||{},mine=l.ti>=0?cc[l.name.toLowerCase()]:0;
+   return `<details><summary><span class="n">${i+1}</span><span><span class="pq">${esc(l.P.p)}</span><span class="pa">${l.raw?esc(l.ti>=0?l.name:l.raw):'(no answer)'}${mine>1?` <small class="same">you + ${mine-1} other${mine===2?'':'s'}</small>`:''}</span></span><span class="pp" style="color:${c}">${l.ti>=0?ICON[l.ti](c).replace('<svg','<svg width="18" height="18"'):''}${l.pts}</span></summary><div class="all">${[4,3,2,1,0].map(t=>{
+     const arr=l.P.list[t].slice().sort((a,b)=>(cc[b.toLowerCase()]||0)-(cc[a.toLowerCase()]||0)),a=arr.slice(0,48);
+     if(l.ti===t&&!a.includes(l.name)&&arr.includes(l.name))a.unshift(l.name);
+     const rest=arr.length-a.length;
+     return `<h4 style="color:${TIERS[t].c}">${ICON[t](TIERS[t].c)}${TIERS[t].n.toUpperCase()} · ${TIERS[t].pts}</h4><div class="chips" style="--c:${TIERS[t].c}">${a.map(n=>chip(n,l.ti===t&&n===l.name?'mine':'',cc[n.toLowerCase()])).join('')}${rest>0?`<button type="button" class="more" data-i="${i}" data-t="${t}" aria-haspopup="true">+${fmt(rest)} more</button>`:''}</div>`}).join('')}</div></details>`}).join('');
+}
+/* "+N more": hover (or tap) for a scrollable list of the rest */
+let morePop=null,moreT=0;
+function hideMore(){clearTimeout(moreT);if(morePop){morePop.remove();morePop=null}}
+function showMore(btn){
+  if(!RES)return;clearTimeout(moreT);
+  if(morePop&&morePop._btn===btn)return;hideMore();
+  const i=+btn.dataset.i,t=+btn.dataset.t,l=RES.log[i],cc=cntOf(RES,i)||{};
+  const shown=new Set([...btn.parentNode.querySelectorAll('span')].map(e=>e.firstChild&&e.firstChild.textContent));
+  const rest=l.P.list[t].filter(n=>!shown.has(n)).sort((a,b)=>(cc[b.toLowerCase()]||0)-(cc[a.toLowerCase()]||0)||a.localeCompare(b));
+  const p=document.createElement('div');p.className='morepop';p._btn=btn;p.style.setProperty('--c',TIERS[t].c);
+  p.innerHTML=`<div class="mphead">${TIERS[t].n} · ${fmt(rest.length)} more</div><div class="chips" style="--c:${TIERS[t].c}">${rest.map(n=>chip(n,'',cc[n.toLowerCase()])).join('')}</div>`;
+  document.body.appendChild(p);morePop=p;
+  const r=btn.getBoundingClientRect(),w=Math.min(340,innerWidth-24);p.style.width=w+'px';
+  p.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';
+  const below=innerHeight-r.bottom>260||r.top<260;p.style.top=(below?r.bottom+8:Math.max(12,r.top-8-p.offsetHeight))+'px';
+  p.onmouseenter=()=>clearTimeout(moreT);p.onmouseleave=()=>{if(matchMedia('(hover:hover)').matches)moreT=setTimeout(hideMore,250)};
+}
+document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('#results .more');if(b&&matchMedia('(hover:hover)').matches)showMore(b)});
+document.addEventListener('mouseout',e=>{const b=e.target.closest&&e.target.closest('#results .more');if(b&&matchMedia('(hover:hover)').matches&&!(e.relatedTarget&&morePop&&morePop.contains(e.relatedTarget)))moreT=setTimeout(hideMore,250)});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#results .more');if(b){e.preventDefault();if(morePop&&morePop._btn===b&&!matchMedia('(hover:hover)').matches)hideMore();else showMore(b);return}if(morePop&&!morePop.contains(e.target))hideMore()});
+$('#results').addEventListener('scroll',hideMore,{passive:true});addEventListener('resize',hideMore);
 /* ======================= RESULTS ======================= */
 const MEAN=245,SD=95;
 function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))}
@@ -1147,10 +1216,11 @@ function results(R,fresh){
    <div class="sec">WHERE YOU LANDED</div>
    <div class="legend">${bands.map((b,i)=>`<div class="${i===ti?'me':''}">${ICON[i](TIERS[i].c)}<b style="color:${TIERS[i].c}">${b[0]}</b><span>${b[1]}</span></div>`).join('')}</div>
    <div class="sec">EVERY ANSWER YOU COULD HAVE DUG UP</div>
-   ${R.log.map((l,i)=>{const c=l.ti>=0?TIERS[l.ti].c:'#9a96a0';return `<details><summary><span class="n">${i+1}</span><span><span class="pq">${esc(l.P.p)}</span><span class="pa">${l.raw?esc(l.ti>=0?l.name:l.raw):'(no answer)'}</span></span><span class="pp" style="color:${c}">${l.ti>=0?ICON[l.ti](c).replace('<svg','<svg width="18" height="18"'):''}${l.pts}</span></summary><div class="all">${[4,3,2,1,0].map(t=>`<h4 style="color:${TIERS[t].c}">${ICON[t](TIERS[t].c)}${TIERS[t].n.toUpperCase()} · ${TIERS[t].pts}</h4><div class="chips" style="--c:${TIERS[t].c}">${(arr=>{const a=arr.slice(0,48);if(l.ti===t&&!a.includes(l.name)&&arr.includes(l.name))a.unshift(l.name);return a.map(n=>`<span class="${l.ti===t&&n===l.name?'mine':''}">${esc(n)}</span>`).join('')+(arr.length>a.length?`<span class="more">+${fmt(arr.length-a.length)} more</span>`:'')})(l.P.list[t])}</div>`).join('')}</div></details>`}).join('')}
+   <div id="allAns">${allAnsHTML(R)}</div>
    <div class="rbtns"><button class="big" id="again">${daily?'Try endless dig ∞':'Dig again ∞'}</button><button class="chipbtn" id="copy">Copy result</button></div>
    <div style="margin-top:12px;text-align:center"><button class="chipbtn" id="surface">Back to the surface</button></div>`;
   $('#results').classList.add('on');$('#results').scrollTop=0;
+  RES=R;if(R.mode!=='endless')loadCounts(R.day);
   setTimeout(()=>{if(fresh){countTo($('#fScore'),0,s,'',1400);let k=0;const iv=setInterval(()=>{SFX.count();if(++k>18)clearInterval(iv)},70)}
     document.querySelectorAll('.fill').forEach((f,i)=>setTimeout(()=>f.style.height=f.dataset.h+'%',200+i*120))},400);
   if(daily)postScore();
@@ -1568,7 +1638,8 @@ function showAdmin(){
   $('#tQuake').onclick=()=>{SFX.rumble(1.8);const v=$('#view');v.classList.remove('quake');void v.offsetWidth;v.classList.add('quake');setTimeout(()=>v.classList.remove('quake'),1600)};
   $('#tRain').onclick=()=>{for(let i=0;i<60;i++){const c=document.createElement('div');c.className='rcoin';c.innerHTML=COIN;c.style.cssText=`left:${Math.random()*100}vw;animation-delay:${Math.random()*1.2}s;animation-duration:${1.4+Math.random()}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}[988,1319,1568].forEach((f,i)=>tone(f,.12,{type:'square',vol:.05,when:i*.1}))};
   $('#tReset').onclick=()=>{try{localStorage.removeItem(DKEY())}catch(e){}titleState();msg("Today's dig reset on this device.")};
-  $('#tPlay').onclick=()=>{if(G&&!$('#results').classList.contains('on'))return msg('Finish the current dig first.');closePages();$('#results').classList.remove('on');start('practice',DAILY[$('#tDay').value])};
+  $('#tPlay').onclick=()=>{if(G&&!$('#results').classList.contains('on'))return msg('Finish the current dig first.');closePages();$('#results').classList.remove('on');const d=$('#tDay').value;if(!DAILY[d])return msg('That day is still loading. Try again in a sec.');start('practice',DAILY[d],d)};
+  loadAdminDays();
   const admGo=pg=>{if(innerWidth<760)a.classList.add('min');openPage(pg)};
   $('#admStats').onclick=()=>admGo('pgStats');
   $('#admInbox').onclick=()=>admGo('pgInbox');$('#admPlayers').onclick=()=>admGo('pgPlayers');
@@ -2038,6 +2109,7 @@ Object.assign(PAGES,{pgParty:()=>renderParty(),pgInbox:()=>renderInbox(),pgPlaye
 $('#partyBtn').onclick=()=>openPage('pgParty');
 {const c0=closePages;closePages=function(){if(PT.code&&$('#pgParty').classList.contains('on'))partyLeave();clearTimeout(PT.pubT);PT.mode='';c0()}}
 
+loadToday();loadArchive();
 acctUI();refreshProfile();
 }
 </script>
