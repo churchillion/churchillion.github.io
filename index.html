@@ -242,7 +242,8 @@ details[open] summary .pp::after{transform:rotate(180deg)}
 .coins.pop{animation:cpop .6s}
 @keyframes cpop{30%{transform:scale(1.18);box-shadow:0 0 24px #ffc83d}}
 .acct,.coins,#mute{transition:opacity .4s}
-body.ingame .acct,body.ingame .coins{opacity:0;pointer-events:none}
+body.ingame .acct,body.ingame .coins,body.ingame #sugTop{opacity:0;pointer-events:none}
+#sugTop{right:calc(max(10px,env(safe-area-inset-right,0px)) + 50px);font-size:19px;line-height:1;transition:opacity .4s}
 .topl{position:fixed;z-index:8;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;gap:8px;max-width:calc(100% - 80px)}
 .topl .acct,.topl .coins{position:static}
 
@@ -304,6 +305,7 @@ button.pod{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:
 button.pod.peek{cursor:pointer}button.pod.peek:hover .ch,button.pod.sel .ch{transform:translateY(-4px)}button.pod .ch{transition:transform .15s}
 button.pod.sel .step{box-shadow:0 0 0 3px #fff8,0 0 18px #ffffff55}
 .tophint{margin:0 0 8px}
+.cheatnote{margin:0 auto 10px;max-width:440px;padding:6px 12px;border-radius:999px;background:#ff5a4f1a;border:1px solid #ff5a4f44;color:#ffb3ab;font-size:12.5px;font-weight:700;text-align:center}
 .topans{border:1px solid #ffffff1f;border-radius:14px;background:#ffffff08;padding:10px 12px;margin:0 0 14px;animation:taopen .18s ease-out}
 @keyframes taopen{from{opacity:0;transform:translateY(-6px)}}
 .tah{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid #ffffff14;margin-bottom:4px}
@@ -608,6 +610,7 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
   <div class="gauge r"><small>SCORE</small><b id="hScore">0</b></div>
 </div>
 <div class="topl"><button class="acct" id="acct">Sign up</button><button class="coins" id="coins" hidden aria-label="Coins, open the shop"><svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#ffc83d" stroke="#b8860b" stroke-width="1.6"/><path d="M12.9 7.2A4 4 0 1 0 12.9 12.8" stroke="#8a5a0b" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><b id="coinN">0</b></button></div>
+<button class="iconbtn" id="sugTop" aria-label="Suggest a question" title="Suggest a question"><span aria-hidden="true">💡</span></button>
 <button class="iconbtn" id="mute" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12" stroke="#ffc83d" stroke-width="2" fill="none"/></svg></button>
 
 <div class="title" id="title">
@@ -1318,7 +1321,7 @@ const HATS={
  tophat:'<rect x="-18" y="-3" width="36" height="4.5" rx="2.2" fill="#141218"/><rect x="-11.5" y="-27" width="23" height="25" rx="1.5" fill="#141218"/><rect x="-11.5" y="-9" width="23" height="4.5" fill="#8a2a1f"/>',
  halo:'<ellipse cx="0" cy="-12" rx="14" ry="4" fill="none" stroke="#ffe98a" stroke-width="3.2"/><ellipse cx="0" cy="-12" rx="14" ry="4" fill="none" stroke="#fff" stroke-width="1" opacity=".8"/>',
  party:'<g transform="rotate(14)"><path d="M-10 0L0-27L10 0Z" fill="#ff4fb0"/><path d="M-7-8L5-14M-4-16L3-20" stroke="#5ec8e8" stroke-width="2.2"/><circle cx="0" cy="-28" r="3.5" fill="#ffc83d"/></g>',
- dawgears:'<path d="M-15 0Q-15-16 0-16Q15-16 15 0" fill="none" stroke="#1f3fa8" stroke-width="3.2"/><path d="M-13-9Q-27-12-25 6Q-20 0-14-2Z" fill="#8e8b85" stroke="#6e6b66" stroke-width="1"/><path d="M13-9Q27-12 25 6Q20 0 14-2Z" fill="#8e8b85" stroke="#6e6b66" stroke-width="1"/><path d="M-17-6Q-22-5-21 1" stroke="#c9a0a0" stroke-width="2" fill="none"/><path d="M17-6Q22-5 21 1" stroke="#c9a0a0" stroke-width="2" fill="none"/><circle cx="0" cy="-16" r="3.6" fill="#2fa84f"/>',
+ dawgears:'<g transform="translate(0 4)"><path d="M-10.5-1.5Q-26-4-24 15Q-21 18-17 13Q-15 6-12.5 4.5Z" fill="#8e8b85" stroke="#6e6b66" stroke-width="1"/><path d="M10.5-1.5Q26-4 24 15Q21 18 17 13Q15 6 12.5 4.5Z" fill="#8e8b85" stroke="#6e6b66" stroke-width="1"/><path d="M-14-0.5Q-22-1-20.5 11" stroke="#c9a0a0" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M14-0.5Q22-1 20.5 11" stroke="#c9a0a0" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><path d="M-15.5 9A15.5 15.5 0 0 1 15.5 9" fill="none" stroke="#1f3fa8" stroke-width="3.4" stroke-linecap="round"/><circle cx="0" cy="-6.6" r="3.4" fill="#2fa84f" stroke="#1e7a3a" stroke-width=".8"/>',
  chef:'<rect x="-12" y="-7" width="24" height="8" fill="#f6f3ec"/><circle cx="-8" cy="-13" r="7.5" fill="#fff"/><circle cx="0" cy="-18" r="8.5" fill="#fff"/><circle cx="8" cy="-13" r="7.5" fill="#fff"/><path d="M-12-6h24" stroke="#e4ded2" stroke-width="1"/>',
 };
 const TOOLS={
@@ -1358,7 +1361,7 @@ function charSVG(eq,cls=''){
   if(hd==='human'){
     s+=`<circle cx="27.5" cy="36" r="3.4" fill="${S.skin}"/><circle cx="40" cy="33" r="15" fill="${S.skin}"/>`;
     s+=`<path d="M25 33Q24 17 40 17Q55 17 56 29Q50 22 41 24Q33 24 30 33Z" fill="${S.hair}"/>`;
-    s+=`<ellipse cx="45" cy="33" rx="1.9" ry="2.4" fill="#1b1216"/><ellipse cx="52" cy="33" rx="1.9" ry="2.4" fill="#1b1216"/><ellipse cx="47" cy="39" rx="2.6" ry="1.5" fill="#e0806a" opacity=".45"/><path d="M46 41.5Q49.5 44 53 41" stroke="#5a2a20" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+    s+=`<ellipse cx="45" cy="33" rx="1.9" ry="2.4" fill="#1b1216"/><ellipse cx="52" cy="33" rx="1.9" ry="2.4" fill="#1b1216"/><ellipse cx="42.5" cy="39.5" rx="2.6" ry="1.5" fill="#e0806a" opacity=".4"/><path d="M48.6 34.6Q51.2 37.6 48.9 38.4" stroke="#0000002e" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M46 41.5Q49.5 44 53 41" stroke="#5a2a20" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
     if(S.goggles)s+=`<path d="M25 31H42" stroke="#333" stroke-width="2"/><rect x="41" y="28.5" width="15" height="8" rx="4" fill="#5ec8e8cc" stroke="#333" stroke-width="1.5"/>`;
     if(S.net)s+=`<path d="M25 30Q25 16 40 16Q55 16 55 30Z" fill="#ffffff44" stroke="#fff" stroke-width=".7" stroke-dasharray="1.6 1.4"/>`;
     if(S.helmet){s+=`<circle cx="40" cy="33" r="19.5" fill="#bfe6ff30" stroke="#eef2f6" stroke-width="3.5"/><path d="M47 20Q55 24 56.5 31" stroke="#fff" stroke-width="2" fill="none" opacity=".85"/>`;top=16}
@@ -1367,7 +1370,7 @@ function charSVG(eq,cls=''){
   }else if(hd==='robot'){
     s+=`<rect x="38.5" y="9" width="3" height="10" fill="#6e7680"/><circle cx="40" cy="8" r="3.2" fill="#ff4fb0"/><rect x="25" y="18" width="31" height="29" rx="6" fill="${S.skin}"/><rect x="37" y="25" width="17" height="9" rx="4.5" fill="#1b1216"/><rect x="39.5" y="27.5" width="4" height="4" rx="1" fill="#5ec8e8"/><rect x="47.5" y="27.5" width="4" height="4" rx="1" fill="#5ec8e8"/><path d="M41 40h11" stroke="#6e7680" stroke-width="2"/><circle cx="28" cy="32" r="2.5" fill="#6e7680"/>`;top=20;
   }else if(hd==='dog'){
-    s+=`<path d="M25 25Q13 22 16 36Q20 31 27 32Z" fill="#8e8b85"/><path d="M52 19Q65 14 64 29Q59 24 51 26Z" fill="#8e8b85"/>`;
+    if(eq.hat!=='dawgears')s+=`<path d="M25 25Q13 22 16 36Q20 31 27 32Z" fill="#8e8b85"/><path d="M52 19Q65 14 64 29Q59 24 51 26Z" fill="#8e8b85"/>`;
     s+=`<ellipse cx="40" cy="33" rx="17" ry="16" fill="#b3b0aa"/><path d="M33 20.5q6-3 12 0M35.5 23.5q5-2 8.5 0" stroke="#8e8b85" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
     s+=`<circle cx="41" cy="29" r="4.4" fill="#fff"/><circle cx="51.5" cy="29" r="4.1" fill="#fff"/><circle cx="42" cy="29.5" r="2.6" fill="${S.eye||'#2fa84f'}"/><circle cx="52.4" cy="29.5" r="2.4" fill="${S.eye||'#2fa84f'}"/><circle cx="42.4" cy="29.6" r="1.25" fill="#111"/><circle cx="52.7" cy="29.6" r="1.15" fill="#111"/>`;
     s+=`<ellipse cx="47" cy="40" rx="11.5" ry="8.5" fill="#d4d1cb"/><ellipse cx="48.5" cy="35" rx="4.2" ry="2.9" fill="#1b1216"/>`;
@@ -1507,7 +1510,7 @@ async function renderLb(){
   const peek=lbDay!=='today'||doneToday();
   const podium=[1,0,2].map(i=>{const r=rows[i];if(!r)return '<div></div>';return `<button type="button" class="pod p${i+1} ${isMe(r)?'me':''} ${peek?'peek':''}" data-top="${i}" ${peek?`aria-label="See ${esc(r.username)}'s answers"`:'disabled'}>${charSVG(isMe(r)?EQ():safeEq(r.equipped))}<b>${esc(r.username)}</b>${r.bot?'<i class="tag">bot</i>':''}<em>${r.score}</em><div class="step"><span>${i+1}</span></div></button>`}).join('');
   const myIdx=rows.findIndex(isMe);
-  $('#lbMain').innerHTML=`<div class="podium">${podium}</div>
+  $('#lbMain').innerHTML=`<p class="cheatnote">🚫 Cheating to get a higher score is discouraged. Scores that look off can be removed.</p><div class="podium">${podium}</div>
    <p class="dim center small tophint">${rows.length?peek?'Tap someone on the podium to see their answers':"Finish today's dig to see the top 3's answers":''}</p><div id="topAns"></div>
    <ol class="lb" start="4">${rows.slice(3).map((r,i)=>`<li class="${isMe(r)?'me':''}"><b>${i+4}</b><span>${esc(r.username)}${r.bot?'<i class="tag">bot</i>':''}</span><em>${r.score}</em></li>`).join('')}</ol>
    ${ME&&myIdx<0&&lbDay==='today'?`<p class="dim center">Finish today's daily dig and your score lands here automatically.</p>`:''}
@@ -2129,7 +2132,7 @@ function renderSuggest(msg=''){
     try{await rpc('suggest',{p_token:ME.token,p_body:t});SFX.tier(2);b.innerHTML=`<h3>Thanks, ${esc(ME.username)}! 🐶</h3><p>Your suggestion was sent. Good ones end up in the game.</p><button class="big" data-close>Done</button>`}
     catch(x){er.textContent=x.missing?'Suggestions switch on once the server update is installed.':x.message}};
 }
-$('#sugBtn').onclick=()=>{SFX.click();renderSuggest();openM('mSuggest')};
+$('#sugBtn').onclick=$('#sugTop').onclick=()=>{SFX.click();renderSuggest();openM('mSuggest')};
 
 /* ======================= ADMIN PAGES: suggestions inbox + players ======================= */
 const ago=t=>{const s=(Date.now()-Date.parse(t))/1000;return s<60?'just now':s<3600?`${s/60|0}m ago`:s<86400?`${s/3600|0}h ago`:`${s/86400|0}d ago`};
