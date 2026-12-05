@@ -305,7 +305,7 @@ button.pod{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:
 button.pod.peek{cursor:pointer}button.pod.peek:hover .ch,button.pod.sel .ch{transform:translateY(-4px)}button.pod .ch{transition:transform .15s}
 button.pod.sel .step{box-shadow:0 0 0 3px #fff8,0 0 18px #ffffff55}
 .tophint{margin:0 0 8px}
-.cheatnote{margin:0 auto 10px;max-width:440px;padding:6px 12px;border-radius:999px;background:#ff5a4f1a;border:1px solid #ff5a4f44;color:#ffb3ab;font-size:12.5px;font-weight:700;text-align:center}
+.cheatnote{margin:0 0 8px;text-align:center;font-size:12px;color:var(--dim);opacity:.75}
 .topans{border:1px solid #ffffff1f;border-radius:14px;background:#ffffff08;padding:10px 12px;margin:0 0 14px;animation:taopen .18s ease-out}
 @keyframes taopen{from{opacity:0;transform:translateY(-6px)}}
 .tah{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid #ffffff14;margin-bottom:4px}
@@ -1510,7 +1510,7 @@ async function renderLb(){
   const peek=lbDay!=='today'||doneToday();
   const podium=[1,0,2].map(i=>{const r=rows[i];if(!r)return '<div></div>';return `<button type="button" class="pod p${i+1} ${isMe(r)?'me':''} ${peek?'peek':''}" data-top="${i}" ${peek?`aria-label="See ${esc(r.username)}'s answers"`:'disabled'}>${charSVG(isMe(r)?EQ():safeEq(r.equipped))}<b>${esc(r.username)}</b>${r.bot?'<i class="tag">bot</i>':''}<em>${r.score}</em><div class="step"><span>${i+1}</span></div></button>`}).join('');
   const myIdx=rows.findIndex(isMe);
-  $('#lbMain').innerHTML=`<p class="cheatnote">🚫 Cheating to get a higher score is discouraged. Scores that look off can be removed.</p><div class="podium">${podium}</div>
+  $('#lbMain').innerHTML=`<p class="cheatnote">Cheating to get a higher score is discouraged.</p><div class="podium">${podium}</div>
    <p class="dim center small tophint">${rows.length?peek?'Tap someone on the podium to see their answers':"Finish today's dig to see the top 3's answers":''}</p><div id="topAns"></div>
    <ol class="lb" start="4">${rows.slice(3).map((r,i)=>`<li class="${isMe(r)?'me':''}"><b>${i+4}</b><span>${esc(r.username)}${r.bot?'<i class="tag">bot</i>':''}</span><em>${r.score}</em></li>`).join('')}</ol>
    ${ME&&myIdx<0&&lbDay==='today'?`<p class="dim center">Finish today's daily dig and your score lands here automatically.</p>`:''}
