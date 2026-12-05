@@ -6,6 +6,7 @@
 - Daily prompts older than 5 days (Eastern time) automatically join the endless and Dawg Party pools (`AGE_DAYS` in index.html).
 - New daily digs go in the database (`daily_prompts` table, see `supabase/7-daily-counts.sql`), not in index.html, so they stay hidden until their day. Give the owner a private `insert into public.daily_prompts (day, prompts) values (...)` snippet to run; never commit upcoming prompts. Older digs (Dec 2-4, 2026) are still embedded in `DAILY` in index.html.
 - Time machine runs (admin) play in "practice" mode and never post scores or answer counts.
+- No daily digs on weekends: the Daily dig button gets construction tape and shows the next weekday. Dig numbers (`DAYNUM`) count weekdays only.
 - Item groups: -2 default, -3 free with an account, -4 secret (never sold, admin-only via the player list or admin panel).
 
 ## Writing prompts

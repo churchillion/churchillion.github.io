@@ -91,6 +91,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sub{margin:16px 0 4px;font:400 clamp(13px,2vw,18px) Bungee;letter-spacing:.3em;color:#5a2716}
 .meta{font:600 15px Outfit;color:#5a3a26}
 .tbot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px max(5vw,16px) max(20px,env(safe-area-inset-bottom,0px))}
+.nextpop{position:fixed;z-index:30;transform:translate(-50%,-100%);padding:8px 14px;border-radius:10px;background:#1b1216;color:#fff;font:400 14px Bungee;letter-spacing:.04em;white-space:nowrap;box-shadow:0 6px 18px #0008;pointer-events:none;animation:npop 2.4s ease forwards}
+.nextpop::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#1b1216}
+@keyframes npop{0%{opacity:0;transform:translate(-50%,-80%)}10%,80%{opacity:1;transform:translate(-50%,-100%)}100%{opacity:0;transform:translate(-50%,-100%)}}
+#go.taped{position:relative;overflow:hidden;background:#c9a14a;color:#3a101099}
+#go.taped::before,#go.taped::after{content:"";position:absolute;left:-8%;right:-8%;top:50%;height:17px;background:repeating-linear-gradient(-45deg,#ffd400 0 13px,#1b1b1b 13px 26px);box-shadow:0 2px 5px #0007;pointer-events:none}
+#go.taped::before{top:22%;height:13px;transform:translateY(-50%) rotate(-1.8deg)}
+#go.taped::after{top:80%;height:13px;transform:translateY(-50%) rotate(1.4deg)}
 .big{width:min(520px,100%);min-height:64px;border:0;border-radius:14px;background:var(--gold);color:#3a1010;font:400 clamp(18px,3vw,24px) Bungee;letter-spacing:.06em;box-shadow:0 6px 0 #a86f0a,0 10px 30px #0008;transition:transform .08s,box-shadow .08s}
 .big:hover{filter:brightness(1.07)}
 .big:active{transform:translateY(5px);box-shadow:0 1px 0 #a86f0a}
@@ -998,7 +1005,12 @@ $('#logo').innerHTML=[...'CHURCHILLION'].map((c,i)=>`<span style="animation-dela
 const etParts=()=>Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
 const todayKey=()=>{const p=etParts();return `${p.year}-${p.month}-${p.day}`};
 let TODAY=todayKey();
-const DAYNUM=k=>Math.round((Date.UTC(...k.split('-').map((v,i)=>i===1?v-1:+v))-Date.UTC(2026,11,2))/864e5)+1;
+const kUTC=k=>Date.UTC(...k.split('-').map((v,i)=>i===1?v-1:+v));
+/* dig numbers count weekdays only (no daily digs on weekends) */
+const DAYNUM=k=>{const t=kUTC(k);let n=0;for(let x=Date.UTC(2026,11,2);x<=t;x+=864e5){const d=new Date(x).getUTCDay();if(d&&d<6)n++}return Math.max(1,n)};
+const isWeekend=k=>{const d=new Date(kUTC(k)).getUTCDay();return d===0||d===6};
+const nextDigDay=k=>{let x=kUTC(k);do{x+=864e5}while([0,6].includes(new Date(x).getUTCDay()));return new Date(x).toISOString().slice(0,10)};
+const mdy=k=>{const [y,m,d]=k.split('-');return `${m}-${d}-${y.slice(2)}`};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const DKEY=()=>'churchillion:daily:'+TODAY;
 {const s=store.get(DKEY());if(s&&s.state==='playing'){s.state='done';store.set(DKEY(),s)}}
@@ -1006,11 +1018,19 @@ function untilReset(){const p=etParts(),left=86400-(+p.hour*3600+ +p.minute*60+ 
 function titleState(){
   if(todayKey()!==TODAY){TODAY=todayKey();loadToday()}
   const s=store.get(DKEY()),has=!!DAILY[TODAY],go=$('#go');
-  if(!has){go.textContent='Daily dig · under construction';go.disabled=false}
+  const wk=!has&&isWeekend(TODAY);go.classList.toggle('taped',wk);
+  if(wk){go.textContent='Daily dig';go.disabled=false}
+  else if(!has){go.textContent='Daily dig · under construction';go.disabled=false}
   else if(s&&s.state==='done'){go.textContent=`Today's dig done · ${s.score} pts · view`;go.disabled=false}
   else{go.textContent=`▼ Daily dig #${DAYNUM(TODAY)} ▼`;go.disabled=false}
   const e=store.get('churchillion:endless')||{runs:0,best:0};
-  $('#dayline').textContent=`New daily dig in ${untilReset()}`+(e.runs?` · endless best ${e.best} over ${e.runs} digs`:'');
+  $('#dayline').textContent=(wk?`No daily digs on weekends · next dig ${mdy(nextDigDay(TODAY))}`:`New daily dig in ${untilReset()}`)+(e.runs?` · endless best ${e.best} over ${e.runs} digs`:'');
+}
+function nextDigPop(){
+  SFX.bad();const go=$('#go');go.classList.remove('nope');void go.offsetWidth;go.classList.add('nope');
+  document.querySelectorAll('.nextpop').forEach(e=>e.remove());
+  const r=go.getBoundingClientRect(),el=document.createElement('div');el.className='nextpop';el.textContent=`Next dig: ${mdy(nextDigDay(TODAY))}`;
+  el.style.cssText=`left:${r.left+r.width/2}px;top:${r.top-8}px`;document.body.appendChild(el);setTimeout(()=>el.remove(),2400);
 }
 titleState();setInterval(titleState,30000);
 /* secret: tap the C flag on the school to reset today's daily dig */
@@ -1031,7 +1051,7 @@ addEventListener('resize',()=>{if(!G){build();setCam(0)}});
 /* ======================= GAME ======================= */
 let G=null;
 function pickEndless(){const r=rng(Date.now()),a=POOL.map((p,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,LEN).map(i=>POOL[i])}
-$('#go').onclick=()=>{titleState();const s=store.get(DKEY());if(s&&s.state==='done')return showSaved(s);if(DAILY[TODAY])start('daily');else{SFX.click();openM('mBuild')}};
+$('#go').onclick=()=>{titleState();if($('#go').classList.contains('taped'))return nextDigPop();const s=store.get(DKEY());if(s&&s.state==='done')return showSaved(s);if(DAILY[TODAY])start('daily');else{SFX.click();openM('mBuild')}};
 $('#rndBtn').onclick=()=>start('endless');
 function pips(){$('#pips').innerHTML=G.prompts.map((_,i)=>{const r=G.log[i];return `<i class="${i===G.i&&!r?'cur':''}" style="${r?`background:${r.ti>=0?TIERS[r.ti].c:'#5a5560'};border-color:transparent`:''}"></i>`}).join('');$('#pipl').textContent=`PROMPT ${Math.min(G.i+1,LEN)} OF ${LEN}`}
 function hud(){countTo($('#hDepth'),G.shownDepth,G.depth,'m');countTo($('#hScore'),G.shownScore,G.score,'');G.shownDepth=G.depth;G.shownScore=G.score}
