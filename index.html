@@ -600,6 +600,11 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 .morepop{position:fixed;z-index:90;max-height:min(300px,60vh);overflow:auto;overscroll-behavior:contain;padding:10px;border-radius:12px;background:#1d1218f8;border:1px solid var(--c);box-shadow:0 14px 40px #000c;animation:dig .2s}
 .morepop .mphead{font:800 12px Outfit;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin:0 0 8px}
 .morepop .chips{margin:0}
+.chips .why{cursor:help;text-decoration:underline dotted #ff4fb0aa;text-underline-offset:3px}
+.chips .why::after{content:"?";display:inline-grid;place-items:center;width:15px;height:15px;margin-left:5px;border-radius:50%;background:#ff4fb033;color:#ffb3df;font:800 10px Outfit;vertical-align:1px}
+.whypop{position:fixed;z-index:91;padding:10px 12px;border-radius:12px;background:#1d1218fa;border:1px solid #ff4fb0;box-shadow:0 14px 40px #000c;pointer-events:none;animation:dig .18s}
+.whypop b{display:flex;align-items:center;gap:6px;font:400 12px Bungee;letter-spacing:.04em;color:#ff4fb0;margin:0 0 4px}
+.whypop p{margin:0;font:600 13.5px/1.4 Outfit;color:#f3e6ea}
 .cntnote{font-size:13px;color:var(--dim);margin:0 0 10px;text-align:center}
 .pa .same{font:700 12px Outfit;color:var(--dim)}
 .chips button.more{padding:4px 10px;border-radius:999px;font-size:14px}
@@ -744,43 +749,43 @@ const DIG2=[
    "Essay|essays|essay question,Synthesis Essay|synthesis,Rhetorical Analysis|rhetorical analysis essay|rhet analysis,Argument Essay|argumentative essay|argument|argumentative,Article Analysis Question|aaq,Evidence-Based Question|ebq|evidence based question,Poetry Analysis|poetry essay|poetry,Prose Analysis|prose fiction analysis|prose|prose essay,Literary Argument|open question|literary argument essay,Long Free Response|long frq,Short Free Response|short frq",
    "Experimental Design|lab design|design an experiment|experiment design,Quantitative Analysis,Concept Application,SCOTUS Comparison|scotus|scotus comparison question|supreme court comparison,Investigative Task,Create Task|create performance task|cpt|written response,Email Reply|email,Conversation|interpersonal speaking,Cultural Comparison,Listening Comprehension|listening|audio,Reading Comprehension|reading,Translation|latin translation,Data Analysis|analyze data|data analysis question,Mathematical Routines,Qualitative/Quantitative Translation|qqt|qualitative quantitative translation,Paragraph Argument|paragraph length argument",
    "Visual Analysis,Contextual Analysis,Comparative Analysis,Methods and Control Structures,Class Design,Array and ArrayList|arraylist|array,2D Array|2d arrays,Melodic Dictation,Sight-Singing|sight singing,Part Writing|figured bass|roman numeral realization,Harmonization,Story Narration,Cultural Presentation,Individual Research Report|irr,Individual Written Argument|iwa,Team Multimedia Presentation|tmp,Sustained Investigation",
-   "Harmonic Dictation"]},
+   "Harmonic Dictation"],x:"Only on the AP Music Theory exam: you hear a chord progression and write down its bass line and Roman numerals by ear. Very few students ever take that test."},
   {p:"Name a reason for a day off from school",t:[
    "Snow Day|snow|blizzard|snowstorm|snow storm,Holiday|holidays,Weekend|saturday|sunday,Sick Day|sick|illness|being sick|flu|cold|fever|strep|strep throat|stomach bug,Winter Break|christmas break|holiday break|winter vacation,Summer Break|summer|summer vacation",
    "Thanksgiving|thanksgiving break,Christmas|christmas day,Spring Break,Teacher Work Day|teacher planning day|professional day|pd day|staff development|professional development|teacher day|teacher workday|teacher work days,Ice Day|ice|icy roads|freezing rain|ice storm,Doctor's Appointment|doctor|doctors appointment|appointment|checkup,Dentist Appointment|dentist|orthodontist|braces,Labor Day,Memorial Day,MLK Day|martin luther king day|martin luther king jr day|mlk,Presidents Day|presidents' day,New Year's Day|new years|new year's|new years day,Vacation|family vacation|trip|family trip,Mental Health Day|mental health,Religious Holiday|religious|religious observance,Two Hour Delay|delay",
    "Rosh Hashanah|rosh hashana,Yom Kippur,Passover,Eid al-Fitr|eid|eid ul fitr,Eid al-Adha|eid ul adha,Lunar New Year|chinese new year,Diwali,Juneteenth,Good Friday,Easter Monday|easter,Christmas Eve,Election Day|primary election|election,Veterans Day,Indigenous Peoples Day|columbus day,Parent-Teacher Conferences|parent teacher conferences|conferences,Power Outage|power out|no power|blackout,Funeral|death in the family,Family Emergency|emergency at home,College Visit|college visits|college tour,Inclement Weather|bad weather|weather,Grading Day|end of quarter|quarter break|end of marking period,Earthquake,Surgery|wisdom teeth|getting wisdom teeth out,Injury|broken bone|broken arm|broken leg|concussion,Car Trouble|car broke down|flat tire,Missed the Bus|missed bus|no bus|bus didn't come,Birthday,Black Friday",
    "Water Main Break|no water|water outage,Hurricane,Tornado|tornado warning,Flood|flooding,Heat Day|heat|too hot|heat wave|no ac|no air conditioning|broken ac,No Heat|heating broke|broken heater,Gas Leak,Senior Skip Day|skip day,Suspension|suspended,Pandemic|covid|virtual learning|quarantine,Emergency Closing|emergency closure|emergency,Graduation|graduation day,Wedding|family wedding,Bar Mitzvah|bat mitzvah|bar mitzvah or bat mitzvah|b mitzvah,Moving Day|moving|moving houses,Sports Tournament|tournament|travel tournament|showcase,Jury Duty,Court Date|court,Lice|head lice,Halloween,Holi,Inauguration Day|inauguration,Teacher Strike|strike,Derecho|windstorm|wind storm,Fog|dense fog,Bomb Threat|threat|lockdown",
-   "Solar Eclipse|eclipse"]},
+   "Solar Eclipse|eclipse"],x:"Some districts in the path of the April 2024 total solar eclipse really did cancel school for it. A real reason, but one almost nobody thinks of."},
   {p:"Name a school department (ex. Mathematics Department)",t:[
    "Math Department|math|mathematics|mathematics department,English Department|english,Science Department|science,Social Studies Department|social studies|history|history department,World Languages Department|world languages|foreign language|foreign languages|languages|language department,Physical Education Department|pe|physical education|pe department|health and pe|health and physical education",
    "Art Department|art|visual art|visual arts,Music Department|music|band|choir|orchestra,Special Education Department|special education|special ed|sped,Counseling Department|counseling|guidance|student services|counselors,Theater Department|theater|theatre|drama|performing arts,Career and Technology Education|cte|career and technology|technology|tech ed,Health Department|health",
    "Media Center|library|media|library media|media center department,ESOL Department|esol|esl|english language development|eld,Athletics Department|athletics|sports,Main Office|administration|admin|front office,Business Department|business|business education,Computer Science Department|computer science|cs,Engineering Department|engineering,Family and Consumer Sciences|fcs|home ec|culinary,Building Services|custodial|custodians|maintenance",
    "Registrar|registrar's office|registrars office,Attendance Office|attendance,Health Room|nurse|school nurse|nursing,Food Services|cafeteria|dining,Security|school security,Career Center|college and career center,Journalism|newspaper|publications,Dance Department|dance,Reading Department|reading,School Psychologist|psychologist,Speech and Language|speech|speech pathology,Alternative Programs|alternative education|alt ed",
-   "Pupil Personnel|ppw|pupil personnel worker"]},
+   "Pupil Personnel|ppw|pupil personnel worker"],x:"Pupil Personnel Workers handle attendance, residency and family support behind the scenes. Most students never hear the name."},
   {p:"Name a school Churchill beat in varsity football this year",t:[
    "Wootton|thomas s. wootton|thomas wootton|thomas s wootton|wootton high school,Whitman|walt whitman|whitman high school",
    "Walter Johnson|wj|walter johnson high school,Bethesda-Chevy Chase|bcc|b-cc|b cc|bethesda chevy chase",
    "Gaithersburg|ghs|gaithersburg high school,Northwest|northwest high school|nwhs",
    "Seneca Valley|seneca|svhs|seneca valley high school,Paint Branch|pb|paint branch high school",
-   "Annapolis|annapolis high|annapolis high school|annapolis panthers"]},
+   "Annapolis|annapolis high|annapolis high school|annapolis panthers"],x:"Annapolis High is about 40 miles from Churchill, the farthest opponent on the list. The farther the school, the rarer the answer."},
   {p:"Name a place to eat at Montgomery Mall (not just the food court)",t:[
    "Chick-fil-A|chick fil a|chickfila|chick-fil-a,The Cheesecake Factory|cheesecake factory|cheesecake,Shake Shack|shakeshack,Chipotle,McDonald's|mcdonalds|mcdonald's|mickey d's,Auntie Anne's|auntie annes|auntie anne's pretzels|auntie annes pretzels",
    "Panda Express|panda,Starbucks,Cava|cava mezze|cava mezze grill,California Pizza Kitchen|cpk,Cinnabon,Sarku Japan|sarku,Wetzel's Pretzels|wetzels|wetzel's,Häagen-Dazs|haagen dazs|haagen-dazs|häagen dazs,Corner Bakery Cafe|corner bakery,Charleys Cheesesteaks|charleys|charley's|charleys philly steaks|charley's grilled subs,Seoul Spice|seoulspice|seoul spice bowls,Subway",
    "Ledo Pizza|ledo|ledo's,Kung Fu Tea|kungfu tea,Jamba|jamba juice,Frank Pepe Pizzeria Napoletana|frank pepe|frank pepe's|pepe's|pepes,Andy's Pizza|andys pizza|andys,Candy World,Nordstrom Marketplace Cafe|marketplace cafe|nordstrom cafe,Gong Cha|gongcha,Kami Ramen|kami|kami ramen bar,HeyTea|hey tea,Mamá Taqueria|mama taqueria,Shotted,Nan Xiang Soup Dumplings|nan xiang|nanxiang,Dumpling Forlife|dumpling for life|dumplings forlife,Grill Kabob|grill kebab|kabob,Popeyes|popeye's|popeyes chicken,Cold Stone Creamery|cold stone|coldstone,Lucky Strike|lucky strike bowling",
    "Kokee Tea|kokee,Donut Chew|donutchew,Shiki Bistro|shiki|shiki fusion,Mâmân Joon Kitchen|maman joon|mâmân joon,Esvin's Bagels|esvins|esvin's|esvins bagels|esvin's bagels and cafe,Naples Ristorante|naples,MET Bethesda Kitchen|met bethesda|met,Crave|crave american,Dairy Queen|dq,Brio's Chicken|brios chicken|brio's|brios,District Falafel|falafel,Kapow Buddy|kapow,Pollo Campero|campero,Falafel Inc|falafel inc.,Gold Bunny Donuts|gold bunny,Tara Thai",
-   "Ruscello|ruscello at nordstrom"]},
+   "Ruscello|ruscello at nordstrom"],x:"The sit-down Italian restaurant tucked inside Nordstrom. Plenty of people walk right past it without knowing it's there."},
   {p:"Name a Churchill sport that has won a state title in the last 5 years",t:[
    "Girls Swim and Dive|girls swim|girls swimming|girls swim & dive|girls swimming and diving|girls diving|swim and dive|swimming|swim|diving|swim & dive|swimming and diving,Boys Swim and Dive|boys swim|boys swimming|boys swim & dive|boys swimming and diving|boys diving",
    "Golf",
    "Lacrosse|boys lacrosse|lax|boys lax,Tennis",
    "Ice Hockey|hockey|boys ice hockey",
-   "Bocce|unified bocce"]},
+   "Bocce|unified bocce"],x:"Churchill's Unified Bocce team, where students with and without disabilities play together, won a state title in 2023. It's the title fewest people know about."},
   {p:"Name a place near Churchill to get ice cream",t:[
    "The Scoop|scoop,Baskin-Robbins|baskin robbins|baskin|baskin-robbins,Sprinkles,Bruster's Real Ice Cream|brusters|bruster's|brusters real ice cream",
    "Häagen-Dazs|haagen dazs|haagen-dazs|häagen dazs,Shake Shack|shakeshack,Chick-fil-A|chick fil a|chickfila,McDonald's|mcdonalds|mcdonald's,Montgomery Mall|westfield montgomery|the mall|mall,Giant|giant food,Safeway,CVS,7-Eleven|7 eleven|seven eleven|7/11,Whole Foods,Trader Joe's|trader joes",
    "Sarah's Handmade Ice Cream|sarahs|sarah's|sarahs handmade,Carmen's Italian Ice|carmens|carmen's|carmens italian ice,York Castle Tropical Ice Cream|york castle,Mimi's Handmade Ice Cream|mimis|mimi's,Always Ice Cream Company|always ice cream|always,Shotted,Target,Pike & Rose|pike and rose",
    "Jeni's Splendid Ice Creams|jenis|jeni's|jenis splendid,Dolcezza|dolcezza gelato,YogiTopi|yogi topi,Yogi Castle|yogicastle",
-   "Max's Best Ice Cream|maxs best|max's best|maxs"]}];
+   "Max's Best Ice Cream|maxs best|max's best|maxs"],x:"Max's is the farthest scoop shop on the list from Churchill. For this prompt, the farther away, the rarer the answer."}];
 const DAILY={
  "2026-12-02":DIG1,
  "2026-12-03":DIG1,
@@ -1202,7 +1207,7 @@ function paintCounts(){
   el.innerHTML=allAnsHTML(RES);el.querySelectorAll('details').forEach((d,i)=>{if(open[i])d.open=true});
 }
 const cntOf=(R,i)=>{const c=R&&COUNTS[R.day];return c&&c.counts&&c.counts[i]||null};
-function chip(n,cls,cn){return `<span class="${cls}">${esc(n)}${cn?`<i class="cnt" title="${cn} ${cn===1?'person':'people'} said this">x${cn}</i>`:''}</span>`}
+function chip(n,cls,cn,attr=''){return `<span class="${cls}"${attr}>${esc(n)}${cn?`<i class="cnt" title="${cn} ${cn===1?'person':'people'} said this">x${cn}</i>`:''}</span>`}
 function allAnsHTML(R){
   const C=R.mode==='endless'?null:COUNTS[R.day],runs=C?C.runs:0;
   return (runs?`<p class="cntnote">xN = how many people said that answer · ${fmt(runs)} dig${runs===1?'':'s'} so far</p>`:'')+R.log.map((l,i)=>{const c=l.ti>=0?TIERS[l.ti].c:'#9a96a0',cc=cntOf(R,i)||{},mine=l.ti>=0?cc[l.name.toLowerCase()]:0;
@@ -1210,7 +1215,7 @@ function allAnsHTML(R){
      const arr=l.P.list[t].slice().sort((a,b)=>(cc[b.toLowerCase()]||0)-(cc[a.toLowerCase()]||0)),a=arr.slice(0,48);
      if(l.ti===t&&!a.includes(l.name)&&arr.includes(l.name))a.unshift(l.name);
      const rest=arr.length-a.length;
-     return `<h4 style="color:${TIERS[t].c}">${ICON[t](TIERS[t].c)}${TIERS[t].n.toUpperCase()} · ${TIERS[t].pts}</h4><div class="chips" style="--c:${TIERS[t].c}">${a.map(n=>chip(n,l.ti===t&&n===l.name?'mine':'',cc[n.toLowerCase()])).join('')}${rest>0?`<button type="button" class="more" data-i="${i}" data-t="${t}" aria-haspopup="true">+${fmt(rest)} more</button>`:''}</div>`}).join('')}</div></details>`}).join('');
+     return `<h4 style="color:${TIERS[t].c}">${ICON[t](TIERS[t].c)}${TIERS[t].n.toUpperCase()} · ${TIERS[t].pts}</h4><div class="chips" style="--c:${TIERS[t].c}">${a.map(n=>chip(n,(l.ti===t&&n===l.name?'mine':'')+(t===4?' why':''),cc[n.toLowerCase()],t===4?` data-i="${i}" data-n="${esc(n)}" tabindex="0" role="button" aria-label="${esc(n)}: why it's One in a Churchillion"`:'')).join('')}${rest>0?`<button type="button" class="more" data-i="${i}" data-t="${t}" aria-haspopup="true">+${fmt(rest)} more</button>`:''}</div>`}).join('')}</div></details>`}).join('');
 }
 /* "+N more": hover (or tap) for a scrollable list of the rest */
 let morePop=null,moreT=0;
@@ -1233,6 +1238,29 @@ document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.clo
 document.addEventListener('mouseout',e=>{const b=e.target.closest&&e.target.closest('#results .more');if(b&&matchMedia('(hover:hover)').matches&&!(e.relatedTarget&&morePop&&morePop.contains(e.relatedTarget)))moreT=setTimeout(hideMore,250)});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#results .more');if(b){e.preventDefault();if(morePop&&morePop._btn===b&&!matchMedia('(hover:hover)').matches)hideMore();else showMore(b);return}if(morePop&&!morePop.contains(e.target))hideMore()});
 $('#results').addEventListener('scroll',hideMore,{passive:true});addEventListener('resize',hideMore);
+/* hover (or tap) a One in a Churchillion answer to see why it's the rarest */
+let whyPop=null,whyT=0;
+const WHY_DEF='The rarest tier: answers that are correct but that almost nobody thinks of.';
+const whyText=(P,n)=>{const x=P&&P.x;return (x&&(typeof x==='string'?x:x[n]))||WHY_DEF};
+function hideWhy(){clearTimeout(whyT);if(whyPop){whyPop.remove();whyPop=null}}
+function showWhy(el){
+  if(!RES)return;clearTimeout(whyT);if(whyPop&&whyPop._el===el)return;hideWhy();hideMore();
+  const l=RES.log[+el.dataset.i];if(!l)return;
+  const p=document.createElement('div');p.className='whypop';p._el=el;p.setAttribute('role','tooltip');
+  p.innerHTML=`<b>${ICON[4](TIERS[4].c).replace('<svg','<svg width="14" height="14"')} One in a Churchillion</b><p>${esc(whyText(l.P,el.dataset.n))}</p>`;
+  document.body.appendChild(p);whyPop=p;
+  const r=el.getBoundingClientRect(),w=Math.min(280,innerWidth-24);p.style.width=w+'px';
+  p.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';
+  const above=r.top>p.offsetHeight+20;p.style.top=(above?r.top-8-p.offsetHeight:r.bottom+8)+'px';
+}
+const hov=()=>matchMedia('(hover:hover)').matches;
+document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('#results .why');if(b&&hov())showWhy(b)});
+document.addEventListener('mouseout',e=>{const b=e.target.closest&&e.target.closest('#results .why');if(b&&hov())whyT=setTimeout(hideWhy,150)});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#results .why');if(b){if(whyPop&&whyPop._el===b&&!hov())hideWhy();else showWhy(b);return}if(whyPop)hideWhy()});
+document.addEventListener('focusin',e=>{const b=e.target.closest&&e.target.closest('#results .why');if(b&&b.matches(':focus-visible'))showWhy(b)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideWhy()});
+document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('#results .why'))whyT=setTimeout(hideWhy,150)});
+$('#results').addEventListener('scroll',hideWhy,{passive:true});addEventListener('resize',hideWhy);
 /* ======================= RESULTS ======================= */
 const MEAN=245,SD=95;
 function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))}
