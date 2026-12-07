@@ -153,6 +153,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sheet .big{width:100%}
 .tape{height:26px;margin:-22px -22px 18px;border-radius:16px 16px 0 0;background:repeating-linear-gradient(-45deg,#ffc83d 0 18px,#1b1414 18px 36px)}
 .cone{display:block;width:84px;height:84px;margin:0 auto 8px}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 10px;border-radius:12px;background:#ffffff0a;margin-bottom:8px}
+.arow h4{margin:0;font:400 15px Bungee;color:var(--gold);letter-spacing:.03em}.arow h4 small{font:700 13px Outfit;color:var(--dim);letter-spacing:0;margin-left:6px}
+.arow p{margin:3px 0 0;font-size:14px;color:var(--dim)}.arow p b{color:#fff}
+.arow .play{min-height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--gold);color:#3a1010;font:800 15px Outfit;white-space:nowrap}
+.arow.best p b.pb{color:var(--gold)}
+.lbpick{display:flex;align-items:center;gap:8px;margin:-6px 0 16px;font-weight:700;color:var(--dim)}
+.lbpick select{flex:1;min-height:40px;border-radius:10px;border:1px solid #ffffff2a;background:#1a1015;color:#fff;font:700 15px Outfit;padding:0 10px}
 .lb{list-style:none;margin:0;padding:0}
 .lb li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid #ffffff14}
 .lb li b{font:400 15px Bungee;color:var(--dim);text-align:center}
@@ -184,6 +191,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .rhead b{font:400 22px Bungee;color:var(--gold);text-shadow:0 3px 0 #8a2a1f}
 .rhead span{font:600 13px Outfit;letter-spacing:.14em;color:var(--dim)}
+@media (max-width:560px){.rhead{flex-direction:column;align-items:flex-start;gap:2px;padding-right:50px}.rhead span{font-size:12px;letter-spacing:.1em}}
 .score{display:flex;align-items:baseline;gap:14px;margin:18px 0 4px}
 .score b{font:400 clamp(64px,14vw,110px)/1 Bungee;color:#fff}
 .score span{font:400 18px Bungee;color:var(--gold)}
@@ -230,12 +238,13 @@ details[open] summary .pp::after{transform:rotate(180deg)}
 /* ---- crest + title nav ---- */
 .brand{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px)}
 .crest{width:clamp(70px,8.5vw,112px);height:auto;filter:drop-shadow(0 5px 0 #3a1010aa) drop-shadow(0 10px 24px #0005);animation:crestin .9s cubic-bezier(.3,1.6,.5,1) both}
-.crest.sm{width:58px;animation:none}
+.crest.sm{width:58px;flex-shrink:0;animation:none}
 @keyframes crestin{from{transform:translateY(-30px) rotate(-12deg) scale(.4);opacity:0}}
 @media (max-width:700px){.brand{flex-direction:column;gap:2px}.crest{width:clamp(58px,17vw,76px)}.ttop{padding-top:max(3vh,18px)!important}}
 .tbot{justify-content:safe center;overflow-y:auto;gap:10px!important}
 .tbot .big.alt{min-height:52px}
-.nav3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(520px,100%)}
+.nav3{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(560px,100%)}
+@media (max-width:420px){.nav3{gap:6px}.nav3 .navt{font-size:11px;letter-spacing:.02em}}
 .navt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;border-radius:12px;border:1px solid #ffc83d66;background:linear-gradient(#2a1a1fdd,#1a1015dd);font:400 13px Bungee;letter-spacing:.06em;color:var(--gold);box-shadow:0 4px 0 #0007;transition:transform .12s,background .2s}
 .navt:hover{background:linear-gradient(#3a2228ee,#22141aee)}.navt:active{transform:translateY(2px)}
 .navt svg{width:22px;height:22px}
@@ -639,6 +648,7 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
     <div class="nav3">
       <button class="navt hot" id="lbBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6"/></svg>Leaderboard</button>
       <button class="navt" id="shopBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h16l-1.5 11h-13z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/></svg>Shop</button>
+      <button class="navt" id="archBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>Archive</button>
       <button class="navt" id="lockBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 7h3M8 10h3M13 7h3M13 10h3M15 14v3"/></svg>Locker</button>
     </div>
     <button class="nudge" id="nudge"><span><b>Make a free account</b> to get on the leaderboard and earn coins</span><span class="arr">→</span></button>
@@ -649,7 +659,7 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
     </div>
     <div class="howto" id="how" hidden><ol>
       <li>You get 7 prompts. Type an answer to each within 25 seconds. If it isn't in the database you can keep guessing until time runs out.</li>
-      <li>The Daily Dig is the same for everyone, can be played once, and resets at midnight. Endless Dig deals 7 random prompts as many times as you like.</li>
+      <li>The Daily Dig is the same for everyone, can be played once, and resets at midnight. Endless Dig deals 7 random prompts as many times as you like. Past daily digs live in the Archive, where you can replay them as often as you want (replays don't count for the leaderboard).</li>
       <li>Common answers stop in the topsoil. Rare ones sink into clay, bedrock and the fossil beds.</li>
       <li>Points: Topsoil 10 · Clay 30 · Bedrock 60 · Fossil 85 · One in a Churchillion 100. Wrong answers score 0.</li>
       <li>At the bottom, see your score, how you stack up, and every answer you could have dug up.</li>
@@ -680,6 +690,7 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 <section class="page" id="pgInbox" aria-label="Suggestions"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>SUGGESTIONS</h2><span class="pcoins"></span></div><div class="pbody" id="inboxBody"></div></section>
 <section class="page" id="pgPlayers" aria-label="Players"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>PLAYERS</h2><span class="pcoins"></span></div><div class="pbody" id="plBody"></div></section>
 <div class="modal" id="mSuggest"><div class="sheet"><button class="x" data-close>×</button><div id="sugBody"></div></div></div>
+<section class="page" id="pgArch" aria-label="Archive"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>ARCHIVE</h2><span class="pcoins"></span></div><div class="pbody" id="archBody"></div></section>
 <section class="page" id="pgLocker" aria-label="Locker"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>LOCKER</h2><span class="pcoins"></span></div><div class="pbody" id="lockBody"></div></section>
 <div class="modal" id="mBuild"><div class="sheet"><div class="tape"></div><button class="x" data-close>×</button>
 <svg class="cone" viewBox="0 0 80 80" aria-hidden="true"><rect x="10" y="66" width="60" height="8" rx="2" fill="#3a2a22"/><path d="M33 8h14l15 58H18z" fill="#ff7a2a"/><path d="M29 24h22l3 12H26zM24 44h32l3 12H21z" fill="#fff4e0"/></svg>
@@ -1168,6 +1179,7 @@ function finish(){
   if(G.mode==='daily'||G.mode==='endless')track(G.mode+'_done');
   if(G.mode==='endless'){const e=store.get('churchillion:endless')||{runs:0,best:0};e.runs++;e.best=Math.max(e.best,G.score);store.set('churchillion:endless',e)}
   else saveDaily('done');
+  if(G.mode==='archive')archDone(G.day,G.score,G.tainted);
   if(G.mode==='daily'&&!G.tainted&&ONLINE)rpc('log_answers',{p_visitor:VID,p_token:ME?ME.token:null,p_day:G.day,p_answers:G.log.map(l=>l.ti>=0?l.name:null)}).catch(()=>{}).finally(()=>loadCounts(G.day,true));
   results({mode:G.mode,day:G.day,prompts:G.prompts,log:G.log,score:G.score,depth:G.depth},true);
 }
@@ -1273,30 +1285,31 @@ function results(R,fresh){
         upTo=pts.filter(p=>p[0]<=s).map(([x,y],i)=>`${i?'L':'M'}${x} ${150-y*130}`).join('');
   const ti=s<=150?0:s<=250?1:s<=350?2:s<450?3:4;
   const bands=[["0–150","Topsoil. Plenty of ground left to dig."],["151–250","Clay. Right in with the crowd."],["251–350","Bedrock. Below the usual answers. Nice."],["351–449","Fossil. Seriously deep dig."],["450+","One in a Churchillion. Absurd."]];
-  const label=daily?`DAILY DIG #${DAYNUM(R.day)}`:R.mode==='practice'?'TIME MACHINE DIG':'ENDLESS DIG';
+  const arch=R.mode==='archive',label=daily?`DAILY DIG #${DAYNUM(R.day)}`:arch?`ARCHIVE DIG #${DAYNUM(R.day)}`:R.mode==='practice'?'TIME MACHINE DIG':'ENDLESS DIG';
   $('#rin').innerHTML=`
    <div class="rhead"><b>CHURCHILLION</b><span>${label} COMPLETE</span></div>
    <div class="score"><b id="fScore">${fresh?0:s}</b><span>−${fmt(R.depth)}m</span></div>
    <div class="bell"><svg viewBox="0 0 700 150" preserveAspectRatio="none"><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8e8" stop-opacity=".55"/><stop offset="1" stop-color="#5ec8e8" stop-opacity=".05"/></linearGradient></defs><path d="${path}L700 150L0 150Z" fill="#ffffff0c"/>${upTo?`<path d="${upTo}L${Math.min(s,700)} 150L0 150Z" fill="url(#bg1)"/>`:''}<path d="${path}" fill="none" stroke="#5ec8e8" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="you" style="left:${clamp(s/700*100,0,100)}%"></div></div>
    <div class="axis">${[0,100,200,300,400,500,600,700].map(v=>`<span>${v}</span>`).join('')}</div>
    <div class="pct">BETTER THAN ${pc}% OF DIGGERS</div>
-   <p class="note">${daily?`You've played today's dig. A new one unlocks in ${untilReset()}.`:'Endless digs deal 7 random prompts each time.'}</p>${daily?'<div class="post" id="postBox"></div>':''}
+   <p class="note">${daily?`You've played today's dig. A new one unlocks in ${untilReset()}.`:arch?`Replay of the ${longDay(R.day)} dig. Archive runs don't count for the leaderboard.<br><b id="archBest">${archBestLine(R.day)}</b>`:'Endless digs deal 7 random prompts each time.'}</p>${daily?'<div class="post" id="postBox"></div>':''}
    <div class="sec">CORE SAMPLES · DEEPER = RARER</div>
    <div class="cores">${R.log.map((l,i)=>{const c=l.ti>=0?TIERS[l.ti].c:'#5a5560';return `<div class="core"><div class="tube"><div class="fill" data-h="${l.pts}" style="background:linear-gradient(#6e4a2a,${c})">${l.ti>=0?ICON[l.ti](c):''}</div></div><small>${i+1}</small><b style="color:${c}">${l.pts}</b></div>`}).join('')}</div>
    <div class="sec">WHERE YOU LANDED</div>
    <div class="legend">${bands.map((b,i)=>`<div class="${i===ti?'me':''}">${ICON[i](TIERS[i].c)}<b style="color:${TIERS[i].c}">${b[0]}</b><span>${b[1]}</span></div>`).join('')}</div>
    <div class="sec">EVERY ANSWER YOU COULD HAVE DUG UP</div>
    <div id="allAns">${allAnsHTML(R)}</div>
-   <div class="rbtns"><button class="big" id="again">${daily?'Try endless dig ∞':'Dig again ∞'}</button><button class="chipbtn" id="copy">Copy result</button></div>
+   <div class="rbtns"><button class="big" id="again">${daily?'Try endless dig ∞':arch?'Replay this day ↻':'Dig again ∞'}</button>${arch?'<button class="chipbtn" id="toArch">Archive</button>':''}<button class="chipbtn" id="copy">Copy result</button></div>
    <div style="margin-top:12px;text-align:center"><button class="chipbtn" id="surface">Back to the surface</button></div>`;
   $('#results').classList.add('on');$('#results').scrollTop=0;
   RES=R;if(R.mode!=='endless')loadCounts(R.day);
   setTimeout(()=>{if(fresh){countTo($('#fScore'),0,s,'',1400);let k=0;const iv=setInterval(()=>{SFX.count();if(++k>18)clearInterval(iv)},70)}
     document.querySelectorAll('.fill').forEach((f,i)=>setTimeout(()=>f.style.height=f.dataset.h+'%',200+i*120))},400);
   if(daily)postScore();
-  $('#again').onclick=()=>start('endless');
+  $('#again').onclick=()=>arch?start('archive',DAILY[R.day],R.day):start('endless');
+  if(arch)$('#toArch').onclick=()=>{$('#results').classList.remove('on');camTo(0,10);setDark(0);G=null;titleState();$('#title').classList.remove('off');openPage('pgArch')};
   $('#surface').onclick=async()=>{SFX.click();$('#results').classList.remove('on');ambient(false);setDark(0);SFX.rumble(1.6);await camTo(0,1600);G=null;titleState();$('#title').classList.remove('off')};
-  $('#copy').onclick=async()=>{const sym=['▫','▪','◆','◉','★'];const txt=`Churchillion ${daily?'Daily #'+DAYNUM(R.day):'Endless'}: ${s} pts, −${fmt(R.depth)}m\n${R.log.map(l=>l.ti>=0?sym[l.ti]:'✕').join(' ')}`;try{await navigator.clipboard.writeText(txt);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Copy blocked'}};
+  $('#copy').onclick=async()=>{const sym=['▫','▪','◆','◉','★'];const txt=`Churchillion ${daily?'Daily #'+DAYNUM(R.day):arch?'Archive #'+DAYNUM(R.day):'Endless'}: ${s} pts, −${fmt(R.depth)}m\n${R.log.map(l=>l.ti>=0?sym[l.ti]:'✕').join(' ')}`;try{await navigator.clipboard.writeText(txt);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Copy blocked'}};
 }
 
 /* ======================= CATALOG + CHARACTER ART =======================
@@ -1487,7 +1500,7 @@ function badName(u){
 function openM(id){$('#'+id).classList.add('on')}
 function closeM(el){el.classList.remove('on')}
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeM(m)}));
-const PAGES={pgLb:()=>renderLb(),pgShop:()=>renderShop(),pgLocker:()=>renderLocker()};
+const PAGES={pgLb:()=>renderLb(),pgShop:()=>renderShop(),pgLocker:()=>renderLocker(),pgArch:()=>renderArch()};
 function openPage(id){SFX.click();document.querySelectorAll('.page.on').forEach(p=>{if(p.id!==id)p.classList.remove('on')});const p=$('#'+id);p.classList.add('on');p.scrollTop=0;acctUI();PAGES[id]()}
 function closePages(){document.querySelectorAll('.page.on').forEach(p=>p.classList.remove('on'))}
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{SFX.click();closePages()});
@@ -1496,6 +1509,7 @@ $('#buildEndless').onclick=()=>{closeM($('#mBuild'));start('endless')};
 $('#lbBtn').onclick=()=>openPage('pgLb');
 $('#shopBtn').onclick=()=>openPage('pgShop');
 $('#lockBtn').onclick=()=>openPage('pgLocker');
+$('#archBtn').onclick=()=>openPage('pgArch');
 $('#coins').onclick=()=>openPage('pgShop');
 const signUpNow=()=>{SFX.click();acctTab='up';renderAcct();openM('mAcct')};
 $('#nudge').onclick=signUpNow;
@@ -1542,27 +1556,30 @@ function botsFor(day){
     return {username:n,score:s,bot:true,tiers,equipped:{skin:pick(byKind('skin')),hat:pick(byKind('hat')),tool:pick(byKind('tool'))}}});
 }
 const dayShift=(k,d)=>{const [y,m,dd]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd+d)).toISOString().slice(0,10)};
-let lbDay='today';
+let lbDay='today',LBARCH=0;const lbKey=()=>lbDay==='today'?TODAY:lbDay;
 const safeEq=e=>{const o={...DEF_EQ};if(e)for(const k in DEF_EQ)if(e[k]&&ITEMS[e[k]]&&ITEMS[e[k]].k===k)o[k]=e[k];return o};
 async function renderLb(){
-  const B=$('#lbBody'),day=lbDay==='today'?TODAY:dayShift(TODAY,-1),has=!!DAILY[day];
-  B.innerHTML=`<div class="phead"><img class="crest sm" src="logo.png" alt=""><div><h1>${lbDay==='today'?"Today's dig":"Yesterday's dig"}</h1><p>${has?`Daily dig #${DAYNUM(day)}${lbDay==='today'?` · resets in ${untilReset()}`:' · final'}`:'No daily dig that day'}</p></div></div>
-   <div class="seg"><button data-d="today" class="${lbDay==='today'?'on':''}">Today</button><button data-d="yday" class="${lbDay==='yday'?'on':''}">Yesterday</button></div>
+  const B=$('#lbBody'),day=lbKey(),has=!!DAILY[day],isT=day===TODAY,last=pastDays()[0]||dayShift(TODAY,-1);
+  B.innerHTML=`<div class="phead"><img class="crest sm" src="logo.png" alt=""><div><h1>${isT?"Today's dig":day===dayShift(TODAY,-1)?"Yesterday's dig":longDay(day)}</h1><p>${has?`Daily dig #${DAYNUM(day)}${isT?` · resets in ${untilReset()}`:' · final'}`:'No daily dig that day'}</p></div></div>
+   <div class="seg"><button data-d="today" class="${isT?'on':''}">Today</button><button data-d="${last}" class="${!isT&&day===last?'on':''}">Last dig</button></div>
+   <label class="lbpick">Past day <select id="lbPick" aria-label="Pick a day"><option value="">Choose a day…</option>${pastDays().map(k=>`<option value="${k}" ${k===day?'selected':''}>Daily #${DAYNUM(k)} · ${longDay(k)}</option>`).join('')}</select></label>
    ${ME?'':guestCard("You're not on the board yet")}
    <div id="lbMain">${has?'<p class="dim center">Loading scores…</p>':`<div class="empty"><svg class="cone" viewBox="0 0 80 80" aria-hidden="true"><rect x="10" y="66" width="60" height="8" rx="2" fill="#3a2a22"/><path d="M33 8h14l15 58H18z" fill="#ff7a2a"/><path d="M29 24h22l3 12H26zM24 44h32l3 12H21z" fill="#fff4e0"/></svg><p>That day's dig was under construction, so there are no scores.</p></div>`}</div>`;
   B.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{lbDay=b.dataset.d;SFX.click();renderLb()});wireSignup(B);
+  $('#lbPick').onchange=e=>{if(e.target.value){lbDay=e.target.value;SFX.click();renderLb()}};
+  if(ONLINE&&!LBARCH){LBARCH=1;loadArchive().then(()=>{if($('#pgLb').classList.contains('on')&&$('#lbPick')&&$('#lbPick').options.length-1<pastDays().length)renderLb()})}
   if(!has)return;
   let real=[],note='';
   if(ONLINE){try{real=await rpc('get_leaderboard',{p_day:day})||[]}catch(e){note="Couldn't reach the leaderboard right now."}}
-  if(day!==(lbDay==='today'?TODAY:dayShift(TODAY,-1)))return;
+  if(day!==lbKey())return;
   const rows=[...real,...botsFor(day)].sort((a,b)=>b.score-a.score),isMe=r=>ME&&!r.bot&&r.username===ME.username;
-  const peek=lbDay!=='today'||doneToday();
+  const peek=day!==TODAY||doneToday();
   const podium=[1,0,2].map(i=>{const r=rows[i];if(!r)return '<div></div>';return `<button type="button" class="pod p${i+1} ${isMe(r)?'me':''} ${peek?'peek':''}" data-top="${i}" ${peek?`aria-label="See ${esc(r.username)}'s answers"`:'disabled'}>${charSVG(isMe(r)?EQ():safeEq(r.equipped))}<b>${esc(r.username)}</b>${r.bot?'<i class="tag">bot</i>':''}<em>${r.score}</em><div class="step"><span>${i+1}</span></div></button>`}).join('');
   const myIdx=rows.findIndex(isMe);
   $('#lbMain').innerHTML=`<p class="cheatnote">Cheating to get a higher score is discouraged.</p><div class="podium">${podium}</div>
    <p class="dim center small tophint">${rows.length?peek?'Tap someone on the podium to see their answers':"Finish today's dig to see the top 3's answers":''}</p><div id="topAns"></div>
    <ol class="lb" start="4">${rows.slice(3).map((r,i)=>`<li class="${isMe(r)?'me':''}"><b>${i+4}</b><span>${esc(r.username)}${r.bot?'<i class="tag">bot</i>':''}</span><em>${r.score}</em></li>`).join('')}</ol>
-   ${ME&&myIdx<0&&lbDay==='today'?`<p class="dim center">Finish today's daily dig and your score lands here automatically.</p>`:''}
+   ${ME&&myIdx<0&&isT?`<p class="dim center">Finish today's daily dig and your score lands here automatically.</p>`:''}
    <p class="dim center small">${real.length} real ${real.length===1?'player':'players'} · bot accounts are labeled${note?' · '+note:''}</p>`;
   if(peek)$('#lbMain').querySelectorAll('[data-top]').forEach(b=>b.onclick=()=>showTop(day,rows[+b.dataset.top],+b.dataset.top,isMe(rows[+b.dataset.top])));
 }
@@ -1829,8 +1846,10 @@ async function renderStats(){
   const B=$('#statBody');
   if(!ADMIN){closePages();return}
   B.innerHTML='<p class="dim center">Loading stats…</p>';
+  const archP=rpc('admin_archive_stats',{p_pw:ADMIN,p_days:statDays}).catch(e=>({err:e.missing?'Run supabase/12-archive.sql to turn on archive stats.':e.message}));
   let d;try{d=await rpc('admin_stats',{p_pw:ADMIN,p_days:statDays})}catch(e){B.innerHTML=`<p class="err center">${esc(e.message)}</p>`;return}
-  const days=d.days||[],T=d.totals||{},N=d.now||{},td=days[days.length-1]||{},yd=days[days.length-2]||{};
+  const A=await archP,AT=A.totals||{},AD=A.days||[],atd=AD[AD.length-1]||{},ayd=AD[AD.length-2]||{};
+  const days=(d.days||[]).map(x=>({...x,archive_plays:+((AD.find(y=>String(y.day).slice(0,10)===String(x.day).slice(0,10))||{}).plays||0)})),T=d.totals||{},N=d.now||{},td=days[days.length-1]||{},yd=days[days.length-2]||{};
   const delta=(a,b)=>{const x=(a||0)-(b||0);return x===0?'<small class="dim">same as yesterday</small>':`<small class="${x>0?'up':'down'}">${x>0?'▲':'▼'} ${fmt(Math.abs(x))} vs yesterday</small>`};
   const tile=(n,l,k)=>`<div class="stat"><b>${fmt(n||0)}</b><span>${l}</span>${k?delta(td[k],yd[k]):''}</div>`;
   const md=s=>{const [y,m,dd]=String(s).slice(0,10).split('-');return `${+m}/${+dd}`};
@@ -1850,8 +1869,13 @@ async function renderStats(){
    <div class="stats">${tile(td.visitors,'visitors','visitors')}${tile(td.daily_started,'daily digs started','daily_started')}${tile(td.endless_started,'endless digs started','endless_started')}${tile(td.signups,'new accounts','signups')}</div>
    <div class="stats">${tile(td.daily_finished,'daily digs finished')}${tile(td.daily_players,'daily players')}${tile(td.scores_posted,'scores posted')}${tile(td.avg_score,'avg posted score')}</div>
    <div class="stats">${tile(td.party_games,'Dawg Party games','party_games')}${tile(td.party_finished,'party games finished')}${tile(td.party_players,'party players','party_players')}${tile(td.party_rooms,'rooms that played')}</div>
+   <h3 class="sec2">Archive</h3>
+   ${A.err?`<p class="dim">${esc(A.err)}</p>`:`<div class="stats">${tile(atd.plays,'archive replays today')}${tile(atd.players,'archive players today')}${tile(AT.plays,'replays all time')}${tile(AT.players,'archive players ever')}</div>
+   <div class="stats">${tile(AT.accounts,'accounts that replayed')}${tile(AT.avg,'avg replay score')}${tile(AT.top,'best replay score')}${tile((A.by_day||[]).length,'days replayed')}</div>
+   ${(A.by_day||[]).length?`<details class="tbl"><summary>Replays by dig</summary><div class="tscroll"><table><thead><tr><th>Dig</th><th>Day</th><th>Replays</th><th>Players</th><th>Avg</th><th>Top</th></tr></thead>
+    <tbody>${A.by_day.map(x=>`<tr><td>#${DAYNUM(x.day)}</td><td>${md(x.day)}</td><td>${x.plays}</td><td>${x.players}</td><td>${x.avg}</td><td>${x.top}</td></tr>`).join('')}</tbody></table></div></details>`:''}`}
    <h3 class="sec2">Last ${statDays} days</h3>
-   <div class="minis">${chart('visitors','Visitors')}${chart('daily_started','Daily digs')}${chart('endless_started','Endless digs')}${chart('party_games','Dawg Party games')}</div>
+   <div class="minis">${chart('visitors','Visitors')}${chart('daily_started','Daily digs')}${chart('endless_started','Endless digs')}${chart('party_games','Dawg Party games')}${A.err?'':chart('archive_plays','Archive replays')}</div>
    <h3 class="sec2">All time</h3>
    <div class="stats">${tile(T.visitors_ever,'unique visitors')}${tile(T.accounts,'accounts')}${tile(T.digs_ever,'digs started')}${tile(T.coins_in_circulation,'coins held')}</div>
    <div class="stats">${tile(T.party_games_ever,'party games ever')}${tile(T.banned,'banned accounts')}${tile(T.items_owned,'items owned')}${tile(T.suggestions,'suggestions')}</div>
@@ -2231,6 +2255,40 @@ $('#partyBtn').onclick=()=>openPage('pgParty');
 
 loadToday();loadArchive();
 if(ME)setTimeout(postScore,1500);
+/* ======================= ARCHIVE: replay past daily digs ======================= */
+const longDay=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'})};
+const pastDays=()=>Object.keys(DAILY).filter(k=>k<TODAY).sort().reverse();
+let ARCH=store.get('churchillion:arch')||{};
+const archInfo=day=>{const a=ARCH[day]||{},l=store.get('churchillion:daily:'+day);return {best:a.best??null,plays:a.plays||0,daily:a.daily??(l&&l.state==='done'?l.score:null)}};
+function archBestLine(day){const i=archInfo(day);return i.best==null?'First replay of this day.':`Your best replay: ${i.best} pts · ${i.plays} ${i.plays===1?'play':'plays'}`}
+function archMerge(rows){
+  if(!Array.isArray(rows))return;
+  for(const r of rows){const o=ARCH[r.day]||{},b=Math.max(o.best??-1,r.best??-1);ARCH[r.day]={best:b>=0?b:null,plays:Math.max(o.plays||0,r.plays||0),daily:r.daily??o.daily??null}}
+  store.set('churchillion:arch',ARCH);
+}
+async function archDone(day,score,tainted){
+  if(tainted)return;
+  const o=ARCH[day]||{};ARCH[day]={...o,best:Math.max(o.best??-1,score),plays:(o.plays||0)+1};store.set('churchillion:arch',ARCH);
+  if(ONLINE){try{archMerge(await rpc('log_archive',{p_visitor:VID,p_token:ME?ME.token:null,p_day:day,p_score:score}))}catch(e){}}
+  const b=$('#archBest');if(b)b.textContent=archBestLine(day);
+}
+async function renderArch(){
+  const B=$('#archBody'),draw=()=>{
+    const days=pastDays();
+    B.innerHTML=`<div class="phead"><img class="crest sm" src="logo.png" alt=""><div><h1>Archive</h1><p>Replay any past daily dig as many times as you want. Archive runs never count for the leaderboard.</p></div></div>
+     ${days.length?days.map(k=>{const i=archInfo(k);return `<div class="arow${i.best!=null?' best':''}"><div><h4>Daily #${DAYNUM(k)}<small>${longDay(k)}</small></h4>
+       <p>${i.daily!=null?`Daily score <b>${i.daily}</b> · `:''}${i.best!=null?`Best replay <b class="pb">${i.best}</b> · ${i.plays} ${i.plays===1?'play':'plays'}`:'Not replayed yet'}</p></div>
+       <button class="play" data-day="${k}">${i.best!=null?'Replay':'Play'}</button></div>`}).join('')
+      :`<p class="dim center">No past digs yet. Check back after today's dig.</p>`}`;
+    B.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{const d=b.dataset.day;if(!DAILY[d])return;closePages();start('archive',DAILY[d],d)});
+  };
+  draw();
+  if(!ONLINE)return;
+  await loadArchive();
+  try{archMerge(await rpc('archive_best',{p_visitor:VID,p_token:ME?ME.token:null}))}catch(e){}
+  if($('#pgArch').classList.contains('on'))draw();
+}
+
 acctUI();refreshProfile();
 }
 </script>
