@@ -1569,7 +1569,7 @@ function botsFor(day){
   const r=rng(DAYNUM(day)*7919+3),names=[...BOTNAMES],pick=a=>a[Math.floor(r()*a.length)];
   for(let i=names.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[names[i],names[j]]=[names[j],names[i]]}
   return names.slice(0,6).map(n=>{let s=0;const tiers=[];for(let i=0;i<7;i++){const x=r(),t=x<.5?0:x<.8?1:x<.94?2:x<.99?3:4;tiers.push(t);s+=TIERS[t].pts}
-    while(s>300){const i=tiers.indexOf(Math.max(...tiers));s-=TIERS[tiers[i]].pts-TIERS[tiers[i]-1].pts;tiers[i]--}
+    while(s>250){const i=tiers.indexOf(Math.max(...tiers));s-=TIERS[tiers[i]].pts-TIERS[tiers[i]-1].pts;tiers[i]--}
     return {username:n,score:s,bot:true,tiers,equipped:{skin:pick(byKind('skin')),hat:pick(byKind('hat')),tool:pick(byKind('tool'))}}});
 }
 const dayShift=(k,d)=>{const [y,m,dd]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd+d)).toISOString().slice(0,10)};
@@ -1589,7 +1589,7 @@ async function renderLb(){
   let real=[],note='';
   if(ONLINE){try{real=await rpc('get_leaderboard',{p_day:day})||[]}catch(e){note="Couldn't reach the leaderboard right now."}}
   if(day!==lbKey())return;
-  const rows=[...real,...botsFor(day)].sort((a,b)=>b.score-a.score),isMe=r=>ME&&!r.bot&&r.username===ME.username;
+  const rows=[...real,...botsFor(day)].sort((a,b)=>b.score-a.score||(a.bot?1:0)-(b.bot?1:0)),isMe=r=>ME&&!r.bot&&r.username===ME.username;
   const peek=day!==TODAY||doneToday();
   const podium=[1,0,2].map(i=>{const r=rows[i];if(!r)return '<div></div>';return `<button type="button" class="pod p${i+1} ${isMe(r)?'me':''} ${peek?'peek':''}" data-top="${i}" ${peek?`aria-label="See ${esc(r.username)}'s answers"`:'disabled'}>${charSVG(isMe(r)?EQ():safeEq(r.equipped))}<b>${esc(r.username)}</b>${r.bot?'<i class="tag">bot</i>':''}<em>${r.score}</em><div class="step"><span>${i+1}</span></div></button>`}).join('');
   const myIdx=rows.findIndex(isMe);
