@@ -259,6 +259,7 @@ details[open] summary .pp::after{transform:rotate(180deg)}
 @keyframes cpop{30%{transform:scale(1.18);box-shadow:0 0 24px #ffc83d}}
 .acct,.coins,#mute{transition:opacity .4s}
 body.ingame .acct,body.ingame .coins,body.ingame #sugTop{opacity:0;pointer-events:none}
+#mute{transition:opacity .4s,top .4s}@media(max-width:840px){body.ingame #mute{top:calc(max(10px,env(safe-area-inset-top,0px)) + 64px)}}
 #sugTop{right:calc(max(10px,env(safe-area-inset-right,0px)) + 50px);font-size:19px;line-height:1;transition:opacity .4s}
 .topl{position:fixed;z-index:8;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;gap:8px;max-width:calc(100% - 80px)}
 .topl .acct,.topl .coins{position:static}
@@ -530,6 +531,7 @@ button.pod.sel .step{box-shadow:0 0 0 3px #fff8,0 0 18px #ffffff55}
 .sugact{display:flex;gap:8px;flex-wrap:wrap}.chipbtn.danger{border-color:#ff5a4f88;color:#ffb3a8}
 .plsearch{display:flex;gap:8px;margin:0 0 10px}#plSort{margin:0 0 8px}#plSum{margin:0 0 10px}#plMore{display:block;margin:6px auto 0}#plMore[hidden]{display:none}.plsearch input{flex:1;height:48px;border-radius:10px;border:2px solid var(--edge);background:#140c12;color:#fff;font:600 16px Outfit;padding:0 12px}
 .plrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;margin:0 0 8px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff14}.plrow.banned{border-color:#ff5a4f55;background:#ff5a4f0d}
+.plrow .doing{color:#fff;font-weight:800}.pill.dim{background:#ffffff14;color:var(--dim)}.plrow.guest{opacity:.85}
 .plrow .ch{width:36px;height:auto;aspect-ratio:80/112;flex:none}.plinfo{flex:1 1 180px}.plinfo small{display:block;color:var(--dim);font-weight:600}.plinfo .coin{width:12px;height:12px;vertical-align:-1px}
 .plact{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.setc{display:flex;gap:4px}.setc input{width:100px;height:36px;border-radius:8px;border:1px solid #ffffff33;background:#140c12;color:#fff;padding:0 8px;font:600 14px Outfit}
 /* server-wide effects */
@@ -1029,7 +1031,6 @@ const nextDigDay=k=>{let x=kUTC(k);do{x+=864e5}while([0,6].includes(new Date(x).
 const mdy=k=>{const [y,m,d]=k.split('-');return `${m}-${d}-${y.slice(2)}`};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const DKEY=()=>'churchillion:daily:'+TODAY;
-{const s=store.get(DKEY());if(s&&s.state==='playing'){s.state='done';store.set(DKEY(),s)}}
 function untilReset(){const p=etParts(),left=86400-(+p.hour*3600+ +p.minute*60+ +p.second);return `${Math.floor(left/3600)}h ${String(Math.floor(left%3600/60)).padStart(2,'0')}m`}
 function titleState(){
   if(todayKey()!==TODAY){TODAY=todayKey();loadToday()}
@@ -1038,6 +1039,7 @@ function titleState(){
   if(wk){go.textContent='Daily dig';go.disabled=false}
   else if(!has){go.textContent='Daily dig · under construction';go.disabled=false}
   else if(s&&s.state==='done'){go.textContent=`Today's dig done · ${s.score} pts · view`;go.disabled=false}
+  else if(s&&s.state==='playing'){go.textContent=`▶ Resume daily dig #${DAYNUM(TODAY)}`;go.disabled=false;if(!G&&!RESUMED&&!$('#title').classList.contains('off')&&!document.querySelector('.page.on')){RESUMED=1;setTimeout(()=>{const t=store.get(DKEY());if(!G&&t&&t.state==='playing'&&DAILY[TODAY])resumeDaily(t)},400)}}
   else{go.textContent=`▼ Daily dig #${DAYNUM(TODAY)} ▼`;go.disabled=false}
   const e=store.get('churchillion:endless')||{runs:0,best:0};
   $('#dayline').textContent=(wk?`No daily digs on weekends · next dig ${mdy(nextDigDay(TODAY))}`:`New daily dig in ${untilReset()}`)+(e.runs?` · endless best ${e.best} over ${e.runs} digs`:'');
@@ -1067,12 +1069,12 @@ addEventListener('resize',()=>{if(!G){build();setCam(0)}});
 /* ======================= GAME ======================= */
 let G=null;
 function pickEndless(){const r=rng(Date.now()),a=POOL.map((p,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,LEN).map(i=>POOL[i])}
-$('#go').onclick=()=>{titleState();if($('#go').classList.contains('taped'))return nextDigPop();const s=store.get(DKEY());if(s&&s.state==='done')return showSaved(s);if(DAILY[TODAY])start('daily');else{SFX.click();openM('mBuild')}};
+$('#go').onclick=()=>{titleState();if($('#go').classList.contains('taped'))return nextDigPop();const s=store.get(DKEY());if(s&&s.state==='done')return showSaved(s);if(s&&s.state==='playing'&&DAILY[TODAY]){SFX.click();return resumeDaily(s)}if(DAILY[TODAY])start('daily');else{SFX.click();openM('mBuild')}};
 $('#rndBtn').onclick=()=>start('endless');
 function pips(){$('#pips').innerHTML=G.prompts.map((_,i)=>{const r=G.log[i];return `<i class="${i===G.i&&!r?'cur':''}" style="${r?`background:${r.ti>=0?TIERS[r.ti].c:'#5a5560'};border-color:transparent`:''}"></i>`}).join('');$('#pipl').textContent=`PROMPT ${Math.min(G.i+1,LEN)} OF ${LEN}`}
 function hud(){countTo($('#hDepth'),G.shownDepth,G.depth,'m');countTo($('#hScore'),G.shownScore,G.score,'');G.shownDepth=G.depth;G.shownScore=G.score}
 function countTo(el,a,b,suf,ms=900){const t0=performance.now();const f=n=>{const k=clamp((n-t0)/ms,0,1),e=1-(1-k)**3;el.textContent=fmt(a+(b-a)*e)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-function saveDaily(state){if(G.mode!=='daily')return;const old=store.get('churchillion:daily:'+G.day)||{};store.set('churchillion:daily:'+G.day,{posted:old.posted,tainted:G.tainted||old.tainted,state,score:G.score,depth:G.depth,log:G.log.map(l=>({raw:l.raw,ti:l.ti,pts:l.pts,name:l.name}))})}
+function saveDaily(state){if(G.mode!=='daily')return;const old=store.get('churchillion:daily:'+G.day)||{};store.set('churchillion:daily:'+G.day,{posted:old.posted,tainted:G.tainted||old.tainted,state,at:G.i,ps:G.pstart||null,score:G.score,depth:G.depth,log:G.log.map(l=>({raw:l.raw,ti:l.ti,pts:l.pts,name:l.name}))})}
 
 async function start(mode,list,day){
   SFX.click();ac();build();setCam(0);
@@ -1090,12 +1092,14 @@ function hint(kind,html,ms){const h=$('#hint');h.className='hint '+kind;h.innerH
 const unhint=()=>{clearTimeout(hintT);$('#hint').classList.remove('on')};
 
 function ask(){
-  const P=G.prompts[G.i];G.misses=0;
+  const P=G.prompts[G.i];G.misses=0;pingSoon();
   $('#pNum').textContent=`PROMPT ${G.i+1} OF ${LEN}`;$('#pText').textContent=P.p;
   $('#prompt').classList.add('on');$('#dock').classList.add('on');pips();unhint();
   const inp=$('#ans');inp.value='';inp.disabled=false;$('#dropBtn').disabled=false;setTimeout(()=>inp.focus(),350);
   const C=2*Math.PI*25,fg=$('#ringFg');fg.style.strokeDasharray=C;$('#ring').classList.remove('hurry');
-  let t0=performance.now(),lt=t0,last=SECS;$('#secs').textContent=SECS;
+  /* a resumed daily keeps the clock that was already running for this prompt, so refreshing never buys time */
+  const el=Math.max(0,G.resumeEl||0);G.resumeEl=0;G.pstart=Date.now()-el*1000;saveDaily('playing');
+  let t0=performance.now()-el*1000,lt=performance.now(),last=SECS;$('#secs').textContent=Math.max(0,Math.ceil(SECS-el));
   $('#xray').innerHTML='X-RAY · '+[...P.list[4],...P.list[3].slice(0,2)].map(esc).join(' · ');$('#xray').hidden=!TOY.xray;
   G.timer=setInterval(()=>{const now=performance.now();if(TOY.freeze)t0+=now-lt;lt=now;$('#ring').classList.toggle('frozen',!!TOY.freeze);const left=Math.max(0,SECS-(now-t0)/1000),s=Math.ceil(left);fg.style.strokeDashoffset=C*(1-left/SECS);
     if(s!==last){last=s;$('#secs').textContent=s;if(s<=5&&s>0){SFX.tick();$('#ring').classList.add('hurry')}}
@@ -1182,6 +1186,19 @@ function finish(){
   if(G.mode==='archive')archDone(G.day,G.score,G.tainted);
   if(G.mode==='daily'&&!G.tainted&&ONLINE)rpc('log_answers',{p_visitor:VID,p_token:ME?ME.token:null,p_day:G.day,p_answers:G.log.map(l=>l.ti>=0?l.name:null)}).catch(()=>{}).finally(()=>loadCounts(G.day,true));
   results({mode:G.mode,day:G.day,prompts:G.prompts,log:G.log,score:G.score,depth:G.depth},true);
+}
+let RESUMED=0;
+/* reload in the middle of today's daily: put the player back on the prompt they were on */
+async function resumeDaily(s){
+  if(G)return;RESUMED=1;ac();build();
+  const prompts=DAILY[TODAY],log=(s.log||[]).slice(0,LEN).map((l,i)=>({...l,P:prompts[i]}));
+  G={mode:'daily',day:TODAY,prompts,i:log.length,depth:s.depth||0,score:s.score||0,shownDepth:s.depth||0,shownScore:s.score||0,log,caps:[],lines:[],tainted:!!s.tainted};
+  $('#hDepth').textContent=fmt(G.depth)+'m';$('#hScore').textContent=fmt(G.score);
+  closePages();$('#title').classList.add('off');$('#results').classList.remove('on');setDark(G.depth);
+  await camTo(focusY(G.depth),1100);
+  if(G.i>=LEN)return finish();
+  G.resumeEl=s.at===G.i&&s.ps?(Date.now()-s.ps)/1000:0;
+  $('#hud').classList.add('on');pips();ask();
 }
 function showSaved(s){
   SFX.click();ac();const prompts=DAILY[TODAY];
@@ -1278,7 +1295,7 @@ const MEAN=245,SD=95;
 function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))}
 const pctile=s=>Math.round(clamp(50*(1+erf((s-MEAN)/(SD*Math.SQRT2))),1,99));
 function results(R,fresh){
-  $('#hud').classList.remove('on');if(fresh)SFX.finale();
+  $('#hud').classList.remove('on');if(fresh)SFX.finale();pingSoon();
   const s=R.score,pc=pctile(s),daily=R.mode==='daily';
   const pts=[];for(let x=0;x<=700;x+=10)pts.push([x,Math.exp(-((x-MEAN)**2)/(2*SD*SD))]);
   const path=pts.map(([x,y],i)=>`${i?'L':'M'}${x} ${150-y*130}`).join(''),
@@ -1307,8 +1324,8 @@ function results(R,fresh){
     document.querySelectorAll('.fill').forEach((f,i)=>setTimeout(()=>f.style.height=f.dataset.h+'%',200+i*120))},400);
   if(daily)postScore();
   $('#again').onclick=()=>arch?start('archive',DAILY[R.day],R.day):start('endless');
-  if(arch)$('#toArch').onclick=()=>{$('#results').classList.remove('on');camTo(0,10);setDark(0);G=null;titleState();$('#title').classList.remove('off');openPage('pgArch')};
-  $('#surface').onclick=async()=>{SFX.click();$('#results').classList.remove('on');ambient(false);setDark(0);SFX.rumble(1.6);await camTo(0,1600);G=null;titleState();$('#title').classList.remove('off')};
+  if(arch)$('#toArch').onclick=()=>{$('#results').classList.remove('on');camTo(0,10);setDark(0);G=null;titleState();$('#title').classList.remove('off');placeDigger();openPage('pgArch')};
+  $('#surface').onclick=async()=>{SFX.click();$('#results').classList.remove('on');ambient(false);setDark(0);SFX.rumble(1.6);await camTo(0,1600);G=null;titleState();$('#title').classList.remove('off');placeDigger();pingSoon()};
   $('#copy').onclick=async()=>{const sym=['▫','▪','◆','◉','★'];const txt=`Churchillion ${daily?'Daily #'+DAYNUM(R.day):arch?'Archive #'+DAYNUM(R.day):'Endless'}: ${s} pts, −${fmt(R.depth)}m\n${R.log.map(l=>l.ti>=0?sym[l.ti]:'✕').join(' ')}`;try{await navigator.clipboard.writeText(txt);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Copy blocked'}};
 }
 
@@ -1497,12 +1514,12 @@ function badName(u){
 }
 
 /* ---------- modals + pages ---------- */
-function openM(id){$('#'+id).classList.add('on')}
-function closeM(el){el.classList.remove('on')}
+function openM(id){$('#'+id).classList.add('on');pingSoon()}
+function closeM(el){el.classList.remove('on');pingSoon()}
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeM(m)}));
 const PAGES={pgLb:()=>renderLb(),pgShop:()=>renderShop(),pgLocker:()=>renderLocker(),pgArch:()=>renderArch()};
-function openPage(id){SFX.click();document.querySelectorAll('.page.on').forEach(p=>{if(p.id!==id)p.classList.remove('on')});const p=$('#'+id);p.classList.add('on');p.scrollTop=0;acctUI();PAGES[id]()}
-function closePages(){document.querySelectorAll('.page.on').forEach(p=>p.classList.remove('on'))}
+function openPage(id){SFX.click();pingSoon();document.querySelectorAll('.page.on').forEach(p=>{if(p.id!==id)p.classList.remove('on')});const p=$('#'+id);p.classList.add('on');p.scrollTop=0;acctUI();PAGES[id]()}
+function closePages(){document.querySelectorAll('.page.on').forEach(p=>p.classList.remove('on'));pingSoon()}
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{SFX.click();closePages()});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;const m=document.querySelectorAll('.modal.on');if(m.length)m.forEach(closeM);else closePages()});
 $('#buildEndless').onclick=()=>{closeM($('#mBuild'));start('endless')};
@@ -2157,8 +2174,26 @@ function drawDone(){
 
 /* ======================= LIVE: who's online + server-wide effects ======================= */
 let fxCur=null;
-const where=()=>$('#pgParty').classList.contains('on')?'party':(G&&$('#title').classList.contains('off')&&!$('#results').classList.contains('on'))?G.mode:'menu';
-async function ping(){if(!ONLINE||document.hidden)return;try{handleFx(await rpc('ping',{p_visitor:VID,p_token:ME?ME.token:null,p_place:where()}))}catch(e){}}
+const PAGEPLACE={pgLb:'lb',pgShop:'shop',pgLocker:'locker',pgArch:'archmenu',pgSet:'account',pgStats:'admin',pgInbox:'admin',pgPlayers:'admin'};
+/* where this tab is right now: [place, detail] for the admin "Online now" list */
+function whereNow(){
+  if($('#pgParty').classList.contains('on'))return ['party',PT.code?`${PT.code}${PT.mode==='playing'?' · playing':' · lobby'}`:''];
+  const pg=document.querySelector('.page.on');if(pg&&PAGEPLACE[pg.id])return [PAGEPLACE[pg.id],''];
+  if(G&&$('#title').classList.contains('off')){
+    const d=G.mode==='archive'||G.mode==='practice'?' · '+G.day.slice(5):'';
+    if($('#results').classList.contains('on'))return ['results',G.mode+d+' · '+G.score+' pts'];
+    return [G.mode,`prompt ${Math.min(G.i+1,LEN)}/${LEN} · ${G.score} pts${d}`];
+  }
+  if($('#mSuggest').classList.contains('on'))return ['suggest',''];
+  if($('#mAcct').classList.contains('on'))return ['signin',''];
+  return ['menu',''];
+}
+const where=()=>whereNow()[0];
+let PING2=1,pingT=0;
+function pingSoon(){clearTimeout(pingT);pingT=setTimeout(ping,500)}
+async function ping(){if(!ONLINE||document.hidden)return;const [pl,dt]=whereNow();
+  try{handleFx(PING2?await rpc('ping2',{p_visitor:VID,p_token:ME?ME.token:null,p_place:pl,p_detail:dt||null}):await rpc('ping',{p_visitor:VID,p_token:ME?ME.token:null,p_place:pl}))}
+  catch(e){if(PING2&&e.missing){PING2=0;ping()}}}
 setInterval(ping,15000);setTimeout(ping,1200);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping()});
 function handleFx(d){
   if(!d)return;
@@ -2223,12 +2258,18 @@ let plQ='',plSort='new',plRows=[],plSeq=0;
 async function renderPlayers(more){
   const B=$('#plBody');if(!ADMIN){closePages();return}
   if(!$('#plForm')){B.innerHTML=`<div class="phead"><div><h1>Players</h1><p>Search accounts, ban trolls, pull scores off the leaderboard, fix coins.</p></div></div>
+    <div class="seg" id="plTabs"><button type="button" data-t="all">All accounts</button><button type="button" data-t="online">Online now <span id="plOnN"></span></button></div>
+    <div id="plOnline" hidden></div><div id="plAll">
     <form id="plForm" class="plsearch"><input id="plQ" placeholder="search usernames (blank = everyone)" autocapitalize="off" spellcheck="false"><button class="big sm">Search</button></form>
     <div class="seg three" id="plSort">${[['new','Newest'],['coins','Richest'],['name','A–Z']].map(([k,n])=>`<button type="button" data-s="${k}">${n}</button>`).join('')}</div>
-    <p class="dim small" id="plSum"></p><div id="plList"></div><button type="button" class="chipbtn" id="plMore" hidden>Load more</button>`;
+    <p class="dim small" id="plSum"></p><div id="plList"></div><button type="button" class="chipbtn" id="plMore" hidden>Load more</button></div>`;
+    $('#plTabs').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{plTab=b.dataset.t;SFX.click();renderPlayers()});
     $('#plForm').onsubmit=e=>{e.preventDefault();plQ=$('#plQ').value.trim();renderPlayers()};
     $('#plSort').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{plSort=b.dataset.s;SFX.click();renderPlayers()});
     $('#plMore').onclick=()=>renderPlayers(true)}
+  $('#plTabs').querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===plTab));
+  $('#plAll').hidden=plTab!=='all';$('#plOnline').hidden=plTab!=='online';
+  if(plTab==='online')return renderOnline();
   $('#plSort').querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===plSort));
   if(document.activeElement!==$('#plQ'))$('#plQ').value=plQ;const L=$('#plList'),M=$('#plMore'),seq=++plSeq;if(!more&&!plRows.length)L.innerHTML='<p class="dim">Loading…</p>';
   let d;try{d=await rpc('admin_players2',{p_pw:ADMIN,p_q:plQ,p_sort:plSort,p_off:more?plRows.length:0})}catch(e){L.innerHTML=`<p class="err">${esc(e.missing?'Run supabase/11-admin-players-all.sql first.':e.message)}</p>`;return}
@@ -2249,7 +2290,25 @@ async function renderPlayers(more){
 }
 Object.assign(PAGES,{pgParty:()=>renderParty(),pgInbox:()=>renderInbox(),pgPlayers:()=>{plRows=[];renderPlayers()}});
 /* keep the player list live: refresh every 15s while it's open (skipped while typing or after loading extra pages) */
-setInterval(()=>{const pg=$('#pgPlayers');if(!ADMIN||!pg||!pg.classList.contains('on')||plRows.length>50||document.hidden)return;const a=document.activeElement;if(a&&pg.contains(a)&&a.tagName==='INPUT')return;renderPlayers()},15000);
+/* who's online and what they're doing */
+let plTab='all';
+const PLACE={menu:['🏠','Home screen'],daily:['⛏️','Daily dig'],endless:['∞','Endless dig'],archive:['🗄️','Archive replay'],practice:['⏳','Time machine'],results:['📊','Results screen'],
+  party:['🐶','Dawg Party'],lb:['🏆','Leaderboard'],shop:['🛍️','Shop'],locker:['🎒','Locker'],archmenu:['🗄️','Archive menu'],account:['⚙️','Account settings'],admin:['🔒','Admin panel'],
+  suggest:['💡','Suggesting a question'],signin:['🔑','Signing in / up']};
+const agoS=n=>n<60?`${n}s`:n<3600?`${Math.floor(n/60)}m`:`${Math.floor(n/3600)}h ${Math.floor(n%3600/60)}m`;
+async function renderOnline(){
+  const L=$('#plOnline');if(!L.innerHTML)L.innerHTML='<p class="dim">Loading…</p>';
+  let rows;try{rows=await rpc('admin_online',{p_pw:ADMIN})}catch(e){L.innerHTML=`<p class="err">${esc(e.missing?'Run supabase/13-online.sql first.':e.message)}</p>`;return}
+  if(plTab!=='online')return;
+  $('#plOnN').textContent=`(${rows.length})`;
+  const cnt={};rows.forEach(r=>{const k=(PLACE[r.place]||[,r.place])[1];cnt[k]=(cnt[k]||0)+1});
+  L.innerHTML=`<p class="dim small">${rows.length} online right now · ${rows.filter(r=>r.username).length} signed in${rows.length?' · '+Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${n} ${k.toLowerCase()}`).join(' · '):''} · updates every 5s</p>
+   ${rows.length?rows.map(r=>{const [ic,lab]=PLACE[r.place]||['❔',r.place];return `<div class="plrow onl${r.username?'':' guest'}">${charSVG(r.username?safeEq(r.equipped):DEF_EQ)}
+    <div class="plinfo"><b>${r.username?esc(r.username):`Guest #${esc(r.tag)}`}</b>${r.banned?'<span class="pill bad">banned</span>':''}${!r.username?'<span class="pill dim">not signed in</span>':''}
+    <small><span class="doing">${ic} ${esc(lab)}</span>${r.detail?` · ${esc(r.detail)}`:''} · for ${agoS(r.since)}${r.seen>20?` · last ping ${r.seen}s ago`:''}</small></div></div>`}).join(''):'<p class="dim">Nobody else is online right now.</p>'}`;
+}
+setInterval(()=>{const pg=$('#pgPlayers');if(ADMIN&&pg&&pg.classList.contains('on')&&plTab==='online'&&!document.hidden)renderOnline()},5000);
+setInterval(()=>{const pg=$('#pgPlayers');if(!ADMIN||!pg||!pg.classList.contains('on')||plTab!=='all'||plRows.length>50||document.hidden)return;const a=document.activeElement;if(a&&pg.contains(a)&&a.tagName==='INPUT')return;renderPlayers()},15000);
 $('#partyBtn').onclick=()=>openPage('pgParty');
 {const c0=closePages;closePages=function(){if(PT.code&&$('#pgParty').classList.contains('on'))partyLeave();clearTimeout(PT.pubT);PT.mode='';c0()}}
 
