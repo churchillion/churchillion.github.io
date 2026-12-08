@@ -338,7 +338,7 @@ button.pod.sel .step{box-shadow:0 0 0 3px #fff8,0 0 18px #ffffff55}
 .feature .kick{font:400 12px Bungee;letter-spacing:.16em;color:var(--t4)}
 .feature h2{margin:4px 0 6px;font:400 clamp(22px,4.5vw,32px)/1.05 Bungee;color:#fff}
 .feature p{margin:0;color:var(--dim)}
-@media (max-width:560px){.feature{grid-template-columns:1fr}.feature .ftext{order:-1}.feature .item{width:min(240px,100%);justify-self:center}.phead .bal{display:none}}
+@media (max-width:560px){.shead .bal{display:none}.earn .eico{display:none}.feature{grid-template-columns:1fr}.feature .ftext{order:-1}.feature .item{width:min(240px,100%);justify-self:center}.phead .bal{display:none}}
 .sec2{margin:8px 0 12px;font:400 14px Bungee;letter-spacing:.14em;color:var(--dim)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .item{--rc:var(--t0);position:relative;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:#1d1218;border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);text-align:left;color:inherit;font:inherit}
@@ -619,6 +619,178 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 .cntnote{font-size:13px;color:var(--dim);margin:0 0 10px;text-align:center}
 .pa .same{font:700 12px Outfit;color:var(--dim)}
 .chips button.more{padding:4px 10px;border-radius:999px;font-size:14px}
+/* ---- item shop v2 ---- */
+.shead{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.shead h1{margin:0;font:400 clamp(30px,7vw,46px)/1 Bungee;color:#fff;letter-spacing:.02em;text-shadow:0 4px 0 #2433b5,0 0 24px #5b7cff66;font-style:italic}
+.shead p{margin:6px 0 0;color:var(--dim);font-weight:600}.shead .bal{margin-left:auto}
+.earn{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#ffc83d22,#ff7a2a12);border:1px solid #ffc83d66}
+.earn .eico .coin{width:40px;height:40px;filter:drop-shadow(0 3px 0 #8a5a0b);animation:coinspin 3.2s ease-in-out infinite}
+@keyframes coinspin{0%,70%,100%{transform:rotateY(0)}85%{transform:rotateY(180deg)}}
+.earn .etx{flex:1 1 240px;min-width:0}.earn .etx>b{display:block;font:400 15px Bungee;color:var(--gold);letter-spacing:.04em}.earn .etx>span{color:#f3e4d2;font-weight:600;font-size:14px}
+.earn .ebank{font:800 14px Outfit;color:#3bd16f;white-space:nowrap}
+.goal{margin-top:8px}.goal span{font-size:13px;color:var(--dim);font-weight:600}
+.gbar{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden;margin-top:5px}.gbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffc83d,#ff7a2a)}
+.ssec{margin:0 0 22px}
+.shd{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.shd h3{margin:0;font:400 clamp(18px,4.4vw,24px) Bungee;color:#fff;font-style:italic;letter-spacing:.02em}
+.ssec.adm .shd h3{color:var(--t4)}
+.timer{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:#ffffff14;font:800 13px Outfit;color:#fff;white-space:nowrap}.timer svg{width:15px;height:15px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;grid-auto-flow:dense}
+.sc{--a:#5d6675;--b:#2f343d;position:relative;display:flex;flex-direction:column;min-height:230px;padding:0;border:0;border-radius:12px;overflow:hidden;text-align:left;color:#fff;font:inherit;cursor:pointer;
+  background:radial-gradient(120% 80% at 50% 30%,color-mix(in srgb,var(--a) 85%,#fff 15%),var(--a) 45%,var(--b));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--a) 70%,#fff 30%),0 4px 0 #0006;transition:transform .15s,box-shadow .15s}
+.sc:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 3px #fff,0 8px 18px #0008}.sc:active{transform:translateY(0)}
+.sc.r1{--a:#3fa83a;--b:#1a4f1c}.sc.r2{--a:#2f8de4;--b:#14337a}.sc.r3{--a:#a24ee6;--b:#3c1673}.sc.r4{--a:#ee8a2a;--b:#7a2d0c}
+.sc.wide{grid-column:span 2;min-height:270px}
+@media (max-width:380px){.sc.wide{grid-column:span 1}}
+.rays{position:absolute;inset:0 0 auto;height:75%;background:repeating-conic-gradient(from 0deg at 50% 45%,#ffffff12 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent);pointer-events:none;animation:rays 40s linear infinite}
+@keyframes rays{to{transform:rotate(1turn)}}
+.sc .art{position:relative;flex:1;display:grid;place-items:center;padding:24px 8px 4px;min-height:140px}
+.sc .art .ch,.sc .art .emo{height:150px;width:auto;filter:drop-shadow(0 6px 6px #0006)}
+.sc.wide .art .ch,.sc.wide .art .emo{height:180px}
+.sc .art .emo .ch{height:100%}
+.tagart{padding:30px 10px 10px}
+.tagrow{max-width:100%;padding:10px 12px;border-radius:10px;background:#0b070acc;box-shadow:0 4px 14px #0007;font:800 18px Outfit}
+.sc.wide .tagrow{font-size:24px}
+.rib{position:absolute;top:8px;left:-4px;z-index:2;padding:4px 10px 4px 12px;font:400 11px Bungee;letter-spacing:.03em;color:#2a1600;background:#ffd23d;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%);box-shadow:0 2px 0 #0005}
+.rib.deal{background:#3bd16f;color:#06280f}.rib.fx{background:#5ec8e8;color:#05263a}.rib.new{background:#ff4fb0;color:#fff}.rib.leg{background:#ffd23d}.rib.adm{background:#1b1216;color:#ff4fb0}
+.cnt{position:absolute;top:8px;right:8px;padding:2px 7px;border-radius:6px;background:#0008;font:800 11px Outfit}
+.foot{position:relative;z-index:1;display:flex;flex-direction:column;gap:1px;padding:8px 10px 9px;background:linear-gradient(transparent,#0009 30%,#000c)}
+.foot b{font:400 15px/1.1 Bungee;text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
+.sc.wide .foot b{font-size:19px}
+.foot small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#ffffffaa}
+.foot .pr{display:flex;align-items:center;gap:5px;margin-top:4px;font:400 16px Bungee}.foot .pr .coin{width:18px;height:18px}
+.foot .pr s{font:700 12px Outfit;color:#ffffff88}.foot .pr.can b{color:#9dffb8}
+.foot .own,.foot .eqd{margin-top:4px;font:400 13px Bungee;color:#9dffb8}.foot .eqd{color:var(--gold)}
+.foot .lockp{display:flex;align-items:center;gap:4px;margin-top:4px;font:700 12px Outfit;color:#ffffffbb}.foot .lockp .coin{width:14px;height:14px}
+.sc.have:not(.worn) .art{opacity:.85}
+.sc.locked .art{filter:grayscale(.85) brightness(.6)}.sc.locked{--a:#3b3540;--b:#1b161d}
+.sc.worn{box-shadow:inset 0 0 0 3px var(--gold),0 0 22px #ffc83d55,0 4px 0 #0006}
+.cosnote{margin:18px 0 0;text-align:center;font-size:12px;color:var(--dim);opacity:.8}
+.lgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.lgrid .sc{min-height:200px}.lgrid .sc .art .ch,.lgrid .sc .art .emo{height:120px}
+.ltabs{display:flex;gap:6px;overflow-x:auto;padding:4px;margin:0 0 10px;border-radius:12px;background:#ffffff0d;scrollbar-width:none}
+.ltabs button{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;min-height:46px;padding:4px 12px;border:0;border-radius:8px;background:transparent;font:800 14px Outfit;color:var(--dim)}
+.ltabs button small{font-size:11px;opacity:.8}.ltabs button.on{background:var(--gold);color:#3a1010}
+.lnote{margin:0 0 10px}
+.coll{margin-top:10px;max-width:260px}.coll span{font-size:13px;color:var(--dim);font-weight:700}
+.balb{margin-top:10px;display:inline-flex;cursor:pointer}.balb small{font:800 12px Outfit;color:var(--gold);margin-left:4px}
+.stage.lk2{background:radial-gradient(90% 120% at 20% 100%,#2433b566,transparent),linear-gradient(#2a1a22,#1d1218)}
+.stage .emo{position:relative;z-index:1;width:clamp(110px,28vw,170px)}.stage .emo .ch{width:100%}
+.stagetxt h1 .nt{font:inherit}.stagetxt h1 .ntx{font-size:.8em}
+/* item detail sheet */
+.itemsheet{padding:0;width:min(440px,100%);overflow:hidden auto}
+.ihead{--a:#5d6675;--b:#2f343d;position:relative;display:grid;place-items:center;min-height:230px;padding:30px 16px 16px;background:radial-gradient(120% 90% at 50% 30%,color-mix(in srgb,var(--a) 85%,#fff 15%),var(--a) 45%,var(--b))}
+.ihead.r1{--a:#3fa83a;--b:#1a4f1c}.ihead.r2{--a:#2f8de4;--b:#14337a}.ihead.r3{--a:#a24ee6;--b:#3c1673}.ihead.r4{--a:#ee8a2a;--b:#7a2d0c}
+.ihead.got{animation:got .6s}@keyframes got{40%{filter:brightness(1.8)}}
+.iart .ch,.iart .emo{height:200px;width:auto;filter:drop-shadow(0 8px 8px #0007)}.iart .emo .ch{height:100%}
+.lbmock{position:relative;width:100%;display:grid;gap:6px}
+.lbmock>div{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;background:#140c11e6;font-weight:800}
+.lbmock>div:first-child{font-size:20px;box-shadow:0 0 0 2px #ffc83d88}
+.lbmock b{font:400 14px Bungee;color:var(--dim);text-align:center}.lbmock em{font:400 15px Bungee;font-style:normal}
+.lbmock span{min-width:0}
+.iinfo{padding:16px 20px 22px}
+.rar{display:inline-block;padding:3px 8px;border-radius:6px;font:800 11px Outfit;letter-spacing:.08em;text-transform:uppercase;background:#ffffff1a}
+.rar.r1{background:#3fa83a}.rar.r2{background:#2f8de4}.rar.r3{background:#a24ee6}.rar.r4{background:#ee8a2a}
+.iinfo h2{margin:8px 0 4px;font:400 26px/1.1 Bungee;text-transform:uppercase}
+.iinfo>p{margin:0 0 12px;color:var(--dim);font-weight:600}
+.iact{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.iact .big{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}.iact .big .coin{width:22px;height:22px}
+.iact .big s{opacity:.6;font-size:.8em}.iact p{margin:0}
+.iact .big.poor{filter:grayscale(.7);opacity:.75}
+.need{color:#f3e4d2;font-weight:600;font-size:14px}
+/* home nudges */
+.navt{position:relative}
+.nbadge{position:absolute;top:-8px;right:-6px;padding:2px 7px;border-radius:99px;background:#ff4fb0;color:#fff;font:400 9px Bungee;letter-spacing:.03em;white-space:nowrap;box-shadow:0 2px 0 #0006;animation:bpulse 1.6s ease-in-out infinite}
+@keyframes bpulse{50%{transform:scale(1.08)}}
+.coins.can{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16px #ffc83d66;animation:canglow 2s ease-in-out infinite}
+@keyframes canglow{50%{box-shadow:0 0 0 1px var(--gold),0 0 4px #ffc83d33}}
+/* results: coins */
+.coincard{flex-basis:100%;margin-top:10px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#ffc83d26,#ff7a2a14);border:1px solid #ffc83d88;text-align:left}
+.cctop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cctop .coin{width:30px;height:30px}.cctop>b{font:400 28px Bungee;color:var(--gold)}.cctop span{color:#f3e4d2;font-weight:600}
+.coincard p{margin:8px 0 6px;color:#f3e4d2;font-weight:600}
+.ccrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.ccit{--a:#5d6675;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:0;border-radius:10px;background:linear-gradient(var(--a),color-mix(in srgb,var(--a) 40%,#000));color:#fff;font:inherit;cursor:pointer;min-width:0}
+.ccit.r1{--a:#3fa83a}.ccit.r2{--a:#2f8de4}.ccit.r3{--a:#a24ee6}.ccit.r4{--a:#ee8a2a}
+.ccit .ch{height:64px;width:auto}.ccit .nt{font:800 14px Outfit;margin:18px 0}.ccit small{font-weight:800;font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ccit span{display:flex;gap:3px;align-items:center;font:400 12px Bungee}.ccit span .coin{width:13px;height:13px}
+.coincard .big{width:100%}
+.coinhint{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--gold)}.coinhint .coin{width:16px;height:16px;flex:none}
+
+/* ---- name tags ---- */
+.nt{display:inline-block;max-width:100%;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ntx{position:relative;padding:1px 9px 2px;border-radius:8px;overflow:visible;isolation:isolate;line-height:1.3}
+.ntx .ntt{position:relative;z-index:1;display:block;overflow:hidden;text-overflow:ellipsis}
+.ntp{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:0;pointer-events:none}
+.ntp i{position:absolute;display:block}
+.ntx.solid{color:var(--c);background:color-mix(in srgb,var(--c) 16%,#0000);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 70%,#0000);text-shadow:0 0 10px color-mix(in srgb,var(--c) 45%,#0000)}
+.ntx.grad{background:linear-gradient(#1a1116,#1a1116) padding-box,var(--g) border-box;border:1.5px solid transparent}
+.ntx.grad .ntt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Frostbite */
+.fx-icy{color:#f4fdff;border:1.5px solid #e2f8ff;background:linear-gradient(110deg,#1b5fc4,#4fb6ea,#c8f4ff,#3d8ee6,#7fd6f5,#1b5fc4);background-size:400% 100%;animation:icyshift 5s ease-in-out infinite alternate;text-shadow:0 0 6px #bdf3ff,0 1px 1px #0b3a7a;box-shadow:0 0 12px #5ec8e899,inset 0 0 8px #ffffffaa}
+.fx-icy::after{content:'';position:absolute;left:8%;right:8%;top:100%;height:7px;background:linear-gradient(#f2fcff,#bfeaff);clip-path:polygon(0 0,100% 0,96% 70%,92% 0,85% 100%,78% 0,72% 55%,66% 0,57% 85%,50% 0,43% 60%,36% 0,28% 100%,21% 0,15% 55%,9% 0,4% 80%);filter:drop-shadow(0 1px 1px #5ec8e8)}
+.fx-icy::before{content:'';position:absolute;inset:-3px;border-radius:10px;background:radial-gradient(circle at 6% 20%,#fff 0 1.5px,#0000 2px),radial-gradient(circle at 94% 75%,#fff 0 1.5px,#0000 2px);animation:twk 2.4s ease-in-out infinite;pointer-events:none}
+.fx-icy .ntp i{top:-6px;left:var(--x);width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff;animation:snow 2.6s linear infinite;animation-delay:calc(var(--d) * -1)}
+.fx-icy .ntp i:nth-child(odd){width:auto;height:auto;background:none;box-shadow:none;font-size:8px;line-height:1;color:#fff}.fx-icy .ntp i:nth-child(odd)::before{content:'❄'}
+@keyframes icyshift{to{background-position:100% 0}}
+@keyframes snow{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(6px,2.2em) rotate(180deg);opacity:.2}}
+@keyframes twk{50%{opacity:.2}}
+/* Molten */
+.fx-lava{color:#fff6dc;background:linear-gradient(100deg,#7a1100,#ff3d00,#ff9a1f,#ffd23f,#ff5a00,#7a1100);background-size:400% 100%;animation:icyshift 3.5s ease-in-out infinite alternate,flick 1.3s steps(3) infinite;text-shadow:0 0 6px #ff3d00,0 1px 1px #5a0a00;box-shadow:0 0 14px #ff5a0099,inset 0 -6px 10px #7a110088}
+.fx-lava .ntp i{bottom:-4px;left:var(--x);width:4px;height:4px;border-radius:50%;background:#ffe066;box-shadow:0 0 6px #ff7a00;animation:ember 1.8s ease-in infinite;animation-delay:calc(var(--d) * -1)}
+@keyframes ember{to{transform:translate(-4px,-2.4em) scale(.3);opacity:0}}
+@keyframes flick{50%{filter:brightness(1.15)}}
+/* Galaxy Brain */
+.fx-galaxy{color:#f6ecff;background:radial-gradient(circle at 20% 30%,#ff4fb066,#0000 40%),radial-gradient(circle at 80% 70%,#5ec8e855,#0000 45%),linear-gradient(120deg,#12052e,#3b1580,#1b2f7a,#6b1f8a,#12052e);background-size:200% 200%,200% 200%,400% 100%;animation:galx 8s ease-in-out infinite alternate;text-shadow:0 0 8px #c9a0ff;box-shadow:0 0 14px #8a4fff88,inset 0 0 0 1.5px #b88cff88}
+.fx-galaxy .ntp i{left:var(--x);top:var(--y);width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff;animation:twk 1.6s ease-in-out infinite;animation-delay:calc(var(--d) * -1)}
+@keyframes galx{to{background-position:100% 100%,0 0,100% 0}}
+/* Gold Rush */
+.fx-gold{color:#4a2a00;background:linear-gradient(180deg,#fff2b0,#ffd23d 45%,#e0a520 55%,#ffcf4a);box-shadow:0 0 12px #ffc83d88,inset 0 0 0 1.5px #fff6cc;text-shadow:0 1px 0 #fff6cc}
+.fx-gold .ntp::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,#0000,#ffffffcc,#0000);animation:shine 2.6s ease-in-out infinite}
+.fx-gold .ntp i{left:var(--x);top:var(--y);width:5px;height:5px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twk 1.4s ease-in-out infinite;animation-delay:calc(var(--d) * -1)}
+@keyframes shine{0%,40%{left:-50%}100%{left:120%}}
+/* Toxic Waste */
+.fx-toxic{color:#efffd6;background:linear-gradient(180deg,#9dff3d,#3bd16f 50%,#167a2a);text-shadow:0 0 6px #b6ff3d,0 1px 1px #0b3a12;box-shadow:0 0 14px #7dff3d88,inset 0 0 0 1.5px #d6ff9d;animation:flick 2s ease-in-out infinite}
+.fx-toxic .ntp i{bottom:-6px;left:var(--x);width:5px;height:5px;border-radius:50%;border:1.2px solid #eaffc0;animation:bubble 2.2s ease-in infinite;animation-delay:calc(var(--d) * -1)}
+@keyframes bubble{to{transform:translate(3px,-2.4em) scale(1.3);opacity:0}}
+/* Neon Sign */
+.fx-neon{color:#ffe0f3;background:#16060f;box-shadow:0 0 0 1.5px #ff4fb0,0 0 12px #ff4fb0aa,inset 0 0 10px #ff4fb055;text-shadow:0 0 4px #ff4fb0,0 0 10px #ff4fb0;animation:neon 3s linear infinite}
+@keyframes neon{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.45}}
+/* Overcharged */
+.fx-zap{color:#effcff;background:linear-gradient(90deg,#071433,#0f2f6e,#071433);box-shadow:0 0 0 1.5px #5ec8e8,0 0 14px #5ec8e8aa;text-shadow:0 0 6px #5ec8e8,0 0 2px #fff;animation:zap 2.2s steps(1) infinite}
+.fx-zap .ntp i{left:var(--x);top:var(--y);width:9px;height:2px;background:#ffe866;box-shadow:0 0 5px #ffe866;transform:rotate(-35deg);opacity:0;animation:spark 1.1s steps(1) infinite;animation-delay:calc(var(--d) * -1)}
+@keyframes zap{0%,100%{transform:none}46%{transform:translate(1px,-1px)}48%{transform:translate(-1px,1px)}50%{transform:none}}
+@keyframes spark{0%,70%{opacity:0}75%,90%{opacity:1}}
+/* RGB Gamer */
+.fx-rgb{color:#fff;background:linear-gradient(90deg,#ff3d3d,#ffd23d,#3bd16f,#3dd6ff,#7d5bff,#ff4fb0,#ff3d3d);background-size:300% 100%;animation:rgbslide 3s linear infinite;text-shadow:0 1px 2px #000a,0 0 6px #0006;box-shadow:0 0 14px #ffffff55}
+@keyframes rgbslide{to{background-position:300% 0}}
+.pod .nt{max-width:100%}.pod b{overflow:visible}.pod b .ntx{margin-top:2px}
+.lb li span{overflow:visible}.lb li span .nt{max-width:100%}
+.tah b .ntx{font-size:15px}
+
+/* ---- podium emotes (admin preview) ---- */
+.emo{position:relative;display:inline-block;line-height:0}
+.emo .ch{transform-origin:50% 95%}
+.pod .emo{width:clamp(58px,15vw,92px);margin-bottom:-6px;z-index:1}.pod.p1 .emo{width:clamp(70px,19vw,112px)}.pod .emo .ch{width:100%;margin:0}
+.em_dance .ch{animation:emdance .9s ease-in-out infinite}
+@keyframes emdance{0%,100%{transform:rotate(-9deg) translateX(-4%)}25%{transform:translateY(-6%)}50%{transform:rotate(9deg) translateX(4%)}75%{transform:translateY(-6%)}}
+.em_spin .ch{animation:emspin 2.4s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes emspin{0%{transform:rotateY(0)}45%,100%{transform:rotateY(720deg)}}
+.em_hype .ch{animation:emhype 1s cubic-bezier(.3,0,.5,1) infinite}
+@keyframes emhype{0%,100%{transform:scale(1.08,.9)}15%{transform:scale(.95,1.06) translateY(0)}45%{transform:translateY(-22%)}75%{transform:translateY(0) scale(1.1,.88)}}
+.em_float .ch{animation:emfloat 2.4s ease-in-out infinite;filter:drop-shadow(0 0 8px #b88cff) drop-shadow(0 0 2px #fff)}
+@keyframes emfloat{0%,100%{transform:translateY(-8%)}50%{transform:translateY(-16%)}}
+.em_trophy .ch{animation:emhype 1.6s cubic-bezier(.3,0,.5,1) infinite}
+.emo .tro{position:absolute;left:50%;top:-8%;width:42%;height:auto;transform:translateX(-50%);animation:trophy 1.6s ease-in-out infinite;filter:drop-shadow(0 0 6px #ffd23d)}
+@keyframes trophy{0%,100%{transform:translate(-50%,10%) rotate(-6deg)}45%{transform:translate(-50%,-25%) rotate(6deg)}}
+.emp{position:absolute;inset:0;pointer-events:none}
+.emp i{position:absolute;display:block}
+.em_confetti .ch{animation:emhype 2s cubic-bezier(.3,0,.5,1) infinite}
+.em_confetti .emp i{left:50%;top:38%;width:7px;height:11px;border-radius:2px;background:#ffd23d;animation:conf 2s ease-out infinite;--a:calc(var(--i) * 26deg - 170deg)}
+.em_confetti .emp i:nth-child(4n+1){background:#ff4fb0}.em_confetti .emp i:nth-child(4n+2){background:#5ec8e8}.em_confetti .emp i:nth-child(4n+3){background:#3bd16f}
+@keyframes conf{0%,20%{transform:rotate(var(--a)) translateY(0) scale(.3);opacity:0}25%{opacity:1}85%{opacity:1}100%{transform:rotate(var(--a)) translateY(-70px) rotate(260deg);opacity:0}}
+.em_confetti .emp i{transform-origin:50% 100%}
+.em_fire .emp i{left:calc(14% + var(--i) * 13%);bottom:2%;width:22%;height:30%;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 75%,#fff3a0,#ffb020 40%,#ff3d00 75%,#0000 78%);mix-blend-mode:screen;animation:flame .7s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.23s);transform-origin:50% 100%}
+@keyframes flame{from{transform:scale(.8,.7);opacity:.75}to{transform:scale(1.05,1.25) translateY(-8%);opacity:1}}
+.em_float .emp i{left:calc(10% + var(--i) * 18%);bottom:0;width:5px;height:5px;border-radius:50%;background:#e0c8ff;box-shadow:0 0 6px #b88cff;animation:ember 2.2s ease-in infinite;animation-delay:calc(var(--i) * -.45s)}
+@media (prefers-reduced-motion:reduce){.ntx,.ntx *,.ntx::before,.emo .ch,.emo .tro,.emp i,.rays,.earn .coin,.nbadge,.coins.can{animation:none!important}}
 </style>
 </head>
 <body>
@@ -691,6 +863,7 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 <section class="page" id="pgParty" aria-label="Dawg Party"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>DAWG PARTY</h2><span class="pcoins"></span></div><div class="pbody" id="partyBody"></div></section>
 <section class="page" id="pgInbox" aria-label="Suggestions"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>SUGGESTIONS</h2><span class="pcoins"></span></div><div class="pbody" id="inboxBody"></div></section>
 <section class="page" id="pgPlayers" aria-label="Players"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>PLAYERS</h2><span class="pcoins"></span></div><div class="pbody" id="plBody"></div></section>
+<div class="modal" id="mItem"><div class="sheet itemsheet"><button class="x" data-close>×</button><div id="itemBody"></div></div></div>
 <div class="modal" id="mSuggest"><div class="sheet"><button class="x" data-close>×</button><div id="sugBody"></div></div></div>
 <section class="page" id="pgArch" aria-label="Archive"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>ARCHIVE</h2><span class="pcoins"></span></div><div class="pbody" id="archBody"></div></section>
 <section class="page" id="pgLocker" aria-label="Locker"><div class="pbar"><button class="back" data-back>‹ Back</button><h2>LOCKER</h2><span class="pcoins"></span></div><div class="pbody" id="lockBody"></div></section>
@@ -1309,7 +1482,7 @@ function results(R,fresh){
    <div class="bell"><svg viewBox="0 0 700 150" preserveAspectRatio="none"><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8e8" stop-opacity=".55"/><stop offset="1" stop-color="#5ec8e8" stop-opacity=".05"/></linearGradient></defs><path d="${path}L700 150L0 150Z" fill="#ffffff0c"/>${upTo?`<path d="${upTo}L${Math.min(s,700)} 150L0 150Z" fill="url(#bg1)"/>`:''}<path d="${path}" fill="none" stroke="#5ec8e8" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="you" style="left:${clamp(s/700*100,0,100)}%"></div></div>
    <div class="axis">${[0,100,200,300,400,500,600,700].map(v=>`<span>${v}</span>`).join('')}</div>
    <div class="pct">BETTER THAN ${pc}% OF DIGGERS</div>
-   <p class="note">${daily?`You've played today's dig. A new one unlocks in ${untilReset()}.`:arch?`Replay of the ${longDay(R.day)} dig. Archive runs don't count for the leaderboard.<br><b id="archBest">${archBestLine(R.day)}</b>`:'Endless digs deal 7 random prompts each time.'}</p>${daily?'<div class="post" id="postBox"></div>':''}
+   <p class="note">${daily?`You've played today's dig. A new one unlocks in ${untilReset()}.`:arch?`Replay of the ${longDay(R.day)} dig. Archive runs don't count for the leaderboard.<br><b id="archBest">${archBestLine(R.day)}</b>`:'Endless digs deal 7 random prompts each time.'}${daily?'':`<br><span class="coinhint">${COIN} Only the daily dig pays coins: every point you score there is a coin for the shop.</span>`}</p>${daily?'<div class="post" id="postBox"></div>':''}
    <div class="sec">CORE SAMPLES · DEEPER = RARER</div>
    <div class="cores">${R.log.map((l,i)=>{const c=l.ti>=0?TIERS[l.ti].c:'#5a5560';return `<div class="core"><div class="tube"><div class="fill" data-h="${l.pts}" style="background:linear-gradient(#6e4a2a,${c})">${l.ti>=0?ICON[l.ti](c):''}</div></div><small>${i+1}</small><b style="color:${c}">${l.pts}</b></div>`}).join('')}</div>
    <div class="sec">WHERE YOU LANDED</div>
@@ -1368,8 +1541,54 @@ const ITEMS={
  lax:{k:'tool',n:'Lacrosse Stick',p:400,g:3},
  calc:{k:'tool',n:'Graphing Calculator',p:450,g:3},
  crystal:{k:'tool',n:'Crystal Pick',p:1500,g:3},
+ plain:{k:'tag',n:'Plain name',p:0,g:-2},
+ tag_blue:{k:'tag',n:'Bulldog Blue',p:250,g:-5,c:'#7d9bff'},
+ tag_green:{k:'tag',n:'Bulldog Green',p:250,g:-5,c:'#3bd16f'},
+ tag_red:{k:'tag',n:'Crimson',p:250,g:-5,c:'#ff5a5a'},
+ tag_orange:{k:'tag',n:'Traffic Cone',p:300,g:-5,c:'#ff8a2a'},
+ tag_pink:{k:'tag',n:'Bubblegum',p:300,g:-5,c:'#ff6fc8'},
+ tag_purple:{k:'tag',n:'Grape Soda',p:300,g:-5,c:'#b88cff'},
+ tag_teal:{k:'tag',n:'Pool Day',p:350,g:-5,c:'#3fe0d0'},
+ tag_lime:{k:'tag',n:'Highlighter',p:350,g:-5,c:'#d6ff3d'},
+ tag_chrome:{k:'tag',n:'Chrome',p:500,g:-5,gr:'linear-gradient(180deg,#fff,#aab2be 48%,#f1f4f8 54%,#7c8592)'},
+ tag_school:{k:'tag',n:'School Spirit',p:600,g:-5,gr:'linear-gradient(90deg,#7d9bff,#3bd16f)'},
+ tag_sunset:{k:'tag',n:'Sunset',p:600,g:-5,gr:'linear-gradient(90deg,#ffd23d,#ff6a3d,#ff4fb0)'},
+ tag_gold:{k:'tag',n:'Gold Rush',p:1500,g:0,fx:'gold',d:'Solid gold, with a shine that sweeps across and a few sparkles.'},
+ tag_toxic:{k:'tag',n:'Toxic Waste',p:1800,g:0,fx:'toxic',d:'Glowing green slime with bubbles rising through your name.'},
+ tag_icy:{k:'tag',n:'Frostbite',p:2200,g:1,fx:'icy',d:'Shifting ice blues, icicles hanging off the bottom and snow falling through your name.'},
+ tag_neon:{k:'tag',n:'Neon Sign',p:1200,g:1,fx:'neon',d:'A pink neon sign that buzzes and flickers like it\'s about to burn out.'},
+ tag_lava:{k:'tag',n:'Molten',p:2200,g:2,fx:'lava',d:'Flowing lava colors with embers floating up off your name.'},
+ tag_zap:{k:'tag',n:'Overcharged',p:1800,g:2,fx:'zap',d:'Electric blue with sparks crackling around your name.'},
+ tag_galaxy:{k:'tag',n:'Galaxy Brain',p:2500,g:3,fx:'galaxy',d:'A drifting purple nebula full of twinkling stars.'},
+ tag_rgb:{k:'tag',n:'RGB Gamer',p:3000,g:3,fx:'rgb',d:'Cycles through every color there is. Nothing is louder on the leaderboard.'},
+ noemote:{k:'emote',n:'No emote',p:0,g:-2},
+ em_dance:{k:'emote',n:'Victory Dance',p:800,g:-4,d:'A little side-to-side shuffle on the podium.'},
+ em_spin:{k:'emote',n:'Spin Cycle',p:600,g:-4,d:'Spins in place, then strikes a pose.'},
+ em_hype:{k:'emote',n:'Hype Jump',p:700,g:-4,d:'Jumps for joy, over and over.'},
+ em_confetti:{k:'emote',n:'Confetti Pop',p:1200,g:-4,d:'Bursts of confetti around you.'},
+ em_trophy:{k:'emote',n:'Trophy Lift',p:1500,g:-4,d:'Hoists a golden trophy over your head.'},
+ em_fire:{k:'emote',n:'On Fire',p:2000,g:-4,d:'Flames at your feet. You are on fire.'},
+ em_float:{k:'emote',n:'Levitate',p:1800,g:-4,d:'Floats above the podium in a glowing aura.'},
 };
-const SHOP_GROUPS=4,DEF_EQ={skin:'digger',hat:'hardhat',tool:'shovel'};
+const SHOP_GROUPS=4,DEF_EQ={skin:'digger',hat:'hardhat',tool:'shovel',tag:'plain',emote:'noemote'};
+const RAR=['Common','Uncommon','Rare','Epic','Legendary'];
+/* name tags: a player's name, styled by the tag they wear. Shown on the leaderboard, podium and locker. */
+function nameTag(name,id){
+  const it=ITEMS[id],n=esc(name);
+  if(!it||it.k!=='tag'||id==='plain')return `<span class="nt">${n}</span>`;
+  const N={icy:7,lava:6,galaxy:8,gold:4,toxic:5,zap:4}[it.fx]||0;let parts='';
+  for(let i=0;i<N;i++)parts+=`<i style="--x:${(i*37+11)%92+4}%;--y:${(i*53+17)%80+10}%;--d:${((i*.61)%2.2).toFixed(2)}s"></i>`;
+  const st=it.c?`--c:${it.c}`:it.gr?`--g:${it.gr}`:'';
+  return `<span class="nt ntx ${it.fx?'fx-'+it.fx:it.gr?'grad':'solid'}" style="${st}">${N?`<span class="ntp">${parts}</span>`:''}<span class="ntt">${n}</span></span>`;
+}
+/* podium emotes: secret for now. Only admins with the "Podium emotes" toy on see them. */
+const EMOTES_PUBLIC=false,emotesOn=()=>EMOTES_PUBLIC||!!TOY.emotes;
+const TROPHY='<svg class="tro" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#ffd23d" stroke="#b8860b"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" stroke="#ffd23d" stroke-width="1.6" fill="none"/><path d="M12 13v4" stroke="#e0a520" stroke-width="2.4"/><rect x="8" y="17" width="8" height="3" rx="1" fill="#b8860b"/></svg>';
+function emoteChar(eq,cls=''){
+  const e=emotesOn()&&eq.emote&&eq.emote!=='noemote'&&ITEMS[eq.emote]?eq.emote:'',s=charSVG(eq,cls);if(!e)return s;
+  const n={em_confetti:14,em_fire:6,em_float:5,em_trophy:3}[e]||0;let p='';for(let i=0;i<n;i++)p+=`<i style="--i:${i}"></i>`;
+  return `<span class="emo ${e}">${s}${e==='em_trophy'?TROPHY:''}${p?`<span class="emp">${p}</span>`:''}</span>`;
+}
 const rarity=p=>p<300?0:p<700?1:p<1400?2:p<3000?3:4;
 
 const SKINS={
@@ -1483,6 +1702,7 @@ function acctUI(){
   $('#coins').hidden=!ME;$('#coinN').textContent=fmt(PROF?PROF.coins:0);
   $('#nudge').hidden=!!ME;
   document.querySelectorAll('.pcoins').forEach(el=>el.innerHTML=ME?`${COIN}<b>${fmt(PROF?PROF.coins:0)}</b>`:'');
+  try{shopBadge()}catch(e){}
 }
 function setProf(p,animate){
   const before=PROF?PROF.coins:0;PROF=p;store.set('churchillion:prof',p);acctUI();drawDigger();
@@ -1498,7 +1718,7 @@ const owns=id=>!!ITEMS[id]&&(ITEMS[id].g===-2||(ITEMS[id].g===-3&&!!ME)||(!!PROF
 function EQ(){
   const src=ME?(PROF&&PROF.equipped)||{}:GUEST_EQ,o={...DEF_EQ};
   for(const k in DEF_EQ){const v=src[k];if(v&&ITEMS[v]&&ITEMS[v].k===k&&owns(v))o[k]=v}
-  if(TOY.wardrobe&&TOY.wear)Object.assign(o,TOY.wear);
+  if(TOY.wear)for(const k in TOY.wear)if(TOY.wardrobe||(k==='emote'&&emotesOn()))o[k]=TOY.wear[k];
   if(FXON.jake)o.skin='jake';
   return o;
 }
@@ -1564,13 +1784,17 @@ function wireSignup(root){root.querySelectorAll('[data-signup]').forEach(b=>b.on
 
 /* ---------- leaderboard page ---------- */
 const BOTNAMES=['bulldog_bryce','seven_locks_sam','potomac_pam','tuckerman_tia','quizzard22','apush_survivor','gainsborough_g','cjv_regular','fossil_hunter','bedrock_ben','calc_bc_kid','lunchline_leo'];
+const pick2=(a,r)=>a[Math.floor(r()*a.length)];
 const byKind=k=>Object.keys(ITEMS).filter(id=>ITEMS[id].k===k&&id!=='jake'&&ITEMS[id].g!==-4);
 function botsFor(day){
   const r=rng(DAYNUM(day)*7919+3),names=[...BOTNAMES],pick=a=>a[Math.floor(r()*a.length)];
   for(let i=names.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[names[i],names[j]]=[names[j],names[i]]}
   return names.slice(0,6).map(n=>{let s=0;const tiers=[];for(let i=0;i<7;i++){const x=r(),t=x<.5?0:x<.8?1:x<.94?2:x<.99?3:4;tiers.push(t);s+=TIERS[t].pts}
     while(s>250){const i=tiers.indexOf(Math.max(...tiers));s-=TIERS[tiers[i]].pts-TIERS[tiers[i]-1].pts;tiers[i]--}
-    return {username:n,score:s,bot:true,tiers,equipped:{skin:pick(byKind('skin')),hat:pick(byKind('hat')),tool:pick(byKind('tool'))}}});
+    const eq={skin:pick(byKind('skin')),hat:pick(byKind('hat')),tool:pick(byKind('tool'))};
+    let h=DAYNUM(day)*977;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;const tr=rng(h),x=tr(),tags=byKind('tag').filter(id=>id!=='plain');
+    eq.tag=x<.3?pick2(tags.filter(id=>ITEMS[id].p<1000),tr):x<.36?pick2(tags.filter(id=>ITEMS[id].fx),tr):'plain';eq.emote=pick2(Object.keys(ITEMS).filter(id=>ITEMS[id].k==='emote'&&id!=='noemote'),tr);
+    return {username:n,score:s,bot:true,tiers,equipped:eq}});
 }
 const dayShift=(k,d)=>{const [y,m,dd]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd+d)).toISOString().slice(0,10)};
 let lbDay='today',LBARCH=0;const lbKey=()=>lbDay==='today'?TODAY:lbDay;
@@ -1591,11 +1815,11 @@ async function renderLb(){
   if(day!==lbKey())return;
   const rows=[...real,...botsFor(day)].sort((a,b)=>b.score-a.score||(a.bot?1:0)-(b.bot?1:0)),isMe=r=>ME&&!r.bot&&r.username===ME.username;
   const peek=day!==TODAY||doneToday();
-  const podium=[1,0,2].map(i=>{const r=rows[i];if(!r)return '<div></div>';return `<button type="button" class="pod p${i+1} ${isMe(r)?'me':''} ${peek?'peek':''}" data-top="${i}" ${peek?`aria-label="See ${esc(r.username)}'s answers"`:'disabled'}>${charSVG(isMe(r)?EQ():safeEq(r.equipped))}<b>${esc(r.username)}</b>${r.bot?'<i class="tag">bot</i>':''}<em>${r.score}</em><div class="step"><span>${i+1}</span></div></button>`}).join('');
+  const podium=[1,0,2].map(i=>{const r=rows[i];if(!r)return '<div></div>';return `<button type="button" class="pod p${i+1} ${isMe(r)?'me':''} ${peek?'peek':''}" data-top="${i}" ${peek?`aria-label="See ${esc(r.username)}'s answers"`:'disabled'}>${emoteChar(isMe(r)?EQ():safeEq(r.equipped))}<b>${nameTag(r.username,(isMe(r)?EQ():safeEq(r.equipped)).tag)}</b>${r.bot?'<i class="tag">bot</i>':''}<em>${r.score}</em><div class="step"><span>${i+1}</span></div></button>`}).join('');
   const myIdx=rows.findIndex(isMe);
   $('#lbMain').innerHTML=`<p class="cheatnote">Cheating to get a higher score is discouraged.</p><div class="podium">${podium}</div>
    <p class="dim center small tophint">${rows.length?peek?'Tap someone on the podium to see their answers':"Finish today's dig to see the top 3's answers":''}</p><div id="topAns"></div>
-   <ol class="lb" start="4">${rows.slice(3).map((r,i)=>`<li class="${isMe(r)?'me':''}"><b>${i+4}</b><span>${esc(r.username)}${r.bot?'<i class="tag">bot</i>':''}</span><em>${r.score}</em></li>`).join('')}</ol>
+   <ol class="lb" start="4">${rows.slice(3).map((r,i)=>`<li class="${isMe(r)?'me':''}"><b>${i+4}</b><span>${nameTag(r.username,(isMe(r)?EQ():safeEq(r.equipped)).tag)}${r.bot?'<i class="tag">bot</i>':''}</span><em>${r.score}</em></li>`).join('')}</ol>
    ${ME&&myIdx<0&&isT?`<p class="dim center">Finish today's daily dig and your score lands here automatically.</p>`:''}
    <p class="dim center small">${real.length} real ${real.length===1?'player':'players'} · bot accounts are labeled${note?' · '+note:''}</p>`;
   if(peek)$('#lbMain').querySelectorAll('[data-top]').forEach(b=>b.onclick=()=>showTop(day,rows[+b.dataset.top],+b.dataset.top,isMe(rows[+b.dataset.top])));
@@ -1622,7 +1846,7 @@ async function showTop(day,r,rank,me){
     if(topOpen!==key)return;
   }
   const ps=DAILY[day].map(prepP);
-  box.innerHTML=`<div class="topans"><div class="tah">${charSVG(me?EQ():safeEq(r.equipped))}<div><b>${esc(r.username)}</b>${r.bot?'<i class="tag">bot</i>':''}<small>#${rank+1} · ${r.score} pts</small></div><button type="button" class="tax" aria-label="Close">×</button></div>
+  box.innerHTML=`<div class="topans"><div class="tah">${charSVG(me?EQ():safeEq(r.equipped))}<div><b>${nameTag(r.username,(me?EQ():safeEq(r.equipped)).tag)}</b>${r.bot?'<i class="tag">bot</i>':''}<small>#${rank+1} · ${r.score} pts</small></div><button type="button" class="tax" aria-label="Close">×</button></div>
    ${err?`<p class="dim center">${esc(err)}</p>`:ps.map((P,i)=>{const a=ans[i],hit=a?P.map.get(norm(a)):null,t=hit?hit.ti:-1,c=t>=0?TIERS[t].c:'#9a96a0';
      return `<div class="tar"><span class="n">${i+1}</span><span><span class="tq">${esc(P.p)}</span><span class="ta" style="color:${a?c:'var(--dim)'}">${a?esc(a):'(missed)'}</span></span><span class="tp" style="color:${c}">${t>=0?ICON[t](c).replace('<svg','<svg width="16" height="16"')+TIERS[t].pts:a?'':'0'}</span></div>`}).join('')}</div>`;
   box.querySelector('.tax').onclick=()=>showTop(day,r,rank,me);
@@ -1632,33 +1856,109 @@ async function showTop(day,r,rank,me){
 /* ---------- shop ---------- */
 const shopGroup=()=>{const [y,m,d]=TODAY.split('-').map(Number);const w=Math.floor((Date.UTC(y,m-1,d)-Date.UTC(2026,10,30))/(7*864e5));return ((w%SHOP_GROUPS)+SHOP_GROUPS)%SHOP_GROUPS};
 function untilRestock(){const [y,m,d]=TODAY.split('-').map(Number),dow=new Date(Date.UTC(y,m-1,d)).getUTCDay(),days=(8-dow)%7||7;const p=etParts(),left=(days-1)*86400+86400-(+p.hour*3600+ +p.minute*60+ +p.second);return left>=86400?`${Math.floor(left/86400)}d ${Math.floor(left%86400/3600)}h`:`${Math.floor(left/3600)}h ${Math.floor(left%3600/60)}m`}
-const KIND={skin:'Character',hat:'Hat',tool:'Dig tool'};
+const KIND={skin:'Character',hat:'Hat',tool:'Dig tool',tag:'Name tag',emote:'Podium emote'};
 const tryOn=id=>({...EQ(),[ITEMS[id].k]:id});
-let confirmBuy=null;
-function itemTile(id,big){
-  const it=ITEMS[id],have=owns(id),worn=EQ()[it.k]===id,poor=!PROF||PROF.coins<it.p;
-  const btn=!ME?`<button class="buy" data-signup>Sign up to buy</button>`
-    :have?(worn?`<button class="buy done" disabled>Wearing</button>`:`<button class="buy eq" data-equip="${id}">Owned · wear it</button>`)
-    :confirmBuy===id?`<button class="buy go" data-buy="${id}">Tap again to buy</button>`
-    :`<button class="buy" data-buy="${id}" ${poor?'aria-disabled="true"':''}>${COIN}${fmt(it.p)}</button>`;
-  return `<div class="item r${rarity(it.p)}${big?' feat':''}"><div class="pv">${charSVG(tryOn(id))}</div><div class="iname"><b>${esc(it.n)}</b><small>${KIND[it.k]}${big?' · always in stock':''}</small></div>${btn}</div>`;
+/* what's in the shop today: the weekly rotation from the client, the daily items + deal from the server (shop_today) */
+let SHOPT=null,SHOPT_P=null;
+function loadShopToday(force){if(!ONLINE)return Promise.resolve(null);if(SHOPT_P&&!force)return SHOPT_P;
+  SHOPT_P=rpc('shop_today',{}).then(d=>{SHOPT=d||{missing:1};return SHOPT}).catch(e=>{SHOPT={missing:1};return SHOPT});return SHOPT_P}
+const shopLive=()=>!!SHOPT&&!SHOPT.missing;
+const weekG=()=>shopLive()?SHOPT.group:shopGroup();
+const dealPrice=id=>shopLive()&&SHOPT.deal===id?SHOPT.deal_price:null;
+const priceOf=id=>dealPrice(id)??ITEMS[id].p;
+function inStock(id){const it=ITEMS[id];if(!it||it.g===-2||it.g===-4||it.g===-3)return false;
+  if(it.g===-1)return true;if(it.g===-5)return shopLive()&&(SHOPT.daily||[]).includes(id);
+  if((it.k==='tag'||it.k==='emote')&&!shopLive())return false;
+  return it.g===weekG()||(shopLive()&&SHOPT.deal===id)}
+function stockList(){const L=Object.keys(ITEMS).filter(inStock);return L}
+const affordable=()=>ME&&PROF?stockList().filter(id=>!owns(id)&&priceOf(id)<=PROF.coins):[];
+function tagRow(id,name){return `<div class="tagrow">${nameTag(name,id)}</div>`}
+function itemArt(id,big){
+  const it=ITEMS[id],nm=ME?ME.username:'your_name';
+  if(it.k==='tag')return `<div class="art tagart">${tagRow(id,nm)}</div>`;
+  if(it.k==='emote')return `<div class="art">${emoteChar({...EQ(),emote:id},'')}</div>`;
+  return `<div class="art">${charSVG(tryOn(id))}</div>`;
+}
+function ribbonFor(id){const it=ITEMS[id];
+  if(dealPrice(id)!=null)return ['deal','25% OFF · TODAY ONLY'];
+  if(id==='jake')return ['leg','THE MASCOT'];
+  if(it.k==='emote')return ['adm','ADMIN PREVIEW'];
+  if(it.fx)return ['fx','ANIMATED!'];
+  if(it.k==='tag')return ['new','NEW: NAME TAGS'];
+  return null}
+function card(id,o={}){
+  const it=ITEMS[id],r=rarity(it.p),have=owns(id),worn=EQ()[it.k]===id,pr=priceOf(id),rib=o.rib===false?null:ribbonFor(id),can=ME&&PROF&&!have&&PROF.coins>=pr;
+  const price=o.locker?(have?(worn?'<span class="eqd">✓ EQUIPPED</span>':'<span class="own">OWNED</span>'):`<span class="lockp">🔒 ${inStock(id)?`${COIN}${fmt(pr)}`:'Not in the shop now'}</span>`)
+    :have?`<span class="own">✓ OWNED</span>`:`<span class="pr ${can?'can':''}">${COIN}<b>${fmt(pr)}</b>${dealPrice(id)!=null?`<s>${fmt(it.p)}</s>`:''}</span>`;
+  return `<button type="button" class="sc r${r}${o.wide?' wide':''}${have&&!o.locker?' have':''}${o.locker&&!have?' locked':''}${o.locker&&worn?' worn':''}" data-item="${id}">
+    <span class="rays"></span>${itemArt(id,o.wide)}${rib?`<span class="rib ${rib[0]}">${rib[1]}</span>`:''}${o.count?`<span class="cnt">${o.count}</span>`:''}
+    <span class="foot"><b>${esc(it.n)}</b><small>${RAR[r]} ${KIND[it.k]}</small>${price}</span></button>`;
+}
+function shopSec(title,timer,cards,cls=''){return cards?`<section class="ssec ${cls}"><div class="shd"><h3>${title}</h3>${timer?`<span class="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>${timer}</span>`:''}</div><div class="sgrid">${cards}</div></section>`:''}
+function earnBox(){
+  const done=doneToday(),s=store.get(DKEY());
+  const goal=ME&&PROF?stockList().filter(id=>!owns(id)&&priceOf(id)>PROF.coins).sort((a,b)=>priceOf(a)-priceOf(b))[0]:null;
+  return `<div class="earn"><div class="eico">${COIN}</div><div class="etx"><b>How you get coins</b><span>Every point you score in the <b>daily dig</b> turns into a coin. Score 300, get 300 coins. Endless digs, archive replays and Dawg Party are just for fun.</span>
+   ${goal?`<div class="goal"><span>Next up: <b>${esc(ITEMS[goal].n)}</b> · ${fmt(priceOf(goal)-PROF.coins)} more coins</span><div class="gbar"><i style="width:${Math.min(100,PROF.coins/priceOf(goal)*100).toFixed(1)}%"></i></div></div>`:''}</div>
+   ${done?`<span class="ebank">${s&&s.posted&&ME?'✓ Today\'s coins banked':'✓ Played today'}</span>`:`<button class="big sm" id="earnGo">Play today's dig</button>`}</div>`;
 }
 function renderShop(msg=''){
-  const B=$('#shopBody'),g=shopGroup(),week=Object.keys(ITEMS).filter(id=>ITEMS[id].g===g);
-  B.innerHTML=`<div class="phead"><div><h1>The dig shop</h1><p>New stock in ${untilRestock()} · every daily dig point is a coin</p></div>${ME?`<div class="bal">${COIN}<b>${fmt(PROF?PROF.coins:0)}</b></div>`:''}</div>
-   ${ME?'':guestCard('Coins come from your daily score')}
+  const B=$('#shopBody');store.set('churchillion:shopseen',TODAY);shopBadge();
+  if(!SHOPT&&ONLINE){loadShopToday().then(()=>{if($('#pgShop').classList.contains('on'))renderShop(msg)})}
+  const g=weekG(),week=Object.keys(ITEMS).filter(id=>ITEMS[id].g===g&&(shopLive()||(ITEMS[id].k!=='tag'&&ITEMS[id].k!=='emote'))).sort((a,b)=>ITEMS[b].p-ITEMS[a].p);
+  const feat=week.filter(id=>ITEMS[id].fx||ITEMS[id].k==='skin'),rest=week.filter(id=>!feat.includes(id));
+  const daily=shopLive()?[...(SHOPT.deal?[SHOPT.deal]:[]),...(SHOPT.daily||[])]:[];
+  const aff=affordable().length;
+  B.innerHTML=`<div class="shead"><div><h1>ITEM SHOP</h1><p>${ME?aff?`You can afford <b class="gold">${aff} ${aff===1?'item':'items'}</b> right now`:'Save up your daily dig coins':'Sign up to start earning coins'}</p></div>${ME?`<div class="bal">${COIN}<b>${fmt(PROF?PROF.coins:0)}</b></div>`:''}</div>
+   ${ME?earnBox():guestCard('Coins come from your daily score')}
    ${SHOP_OFF?'<p class="err center">The shop is still being set up. Check back soon.</p>':''}${msg?`<p class="err center">${esc(msg)}</p>`:''}
-   <div class="feature">${itemTile('jake',true)}<div class="ftext"><span class="kick">Legendary</span><h2>Jake the Bulldog</h2><p>The one and only Churchill mascot. Stays in the shop every week, so start saving.</p></div></div>
-   <h3 class="sec2">This week's stock</h3><div class="grid">${week.sort((a,b)=>ITEMS[a].p-ITEMS[b].p).map(id=>itemTile(id)).join('')}</div>`;
+   ${shopSec('FEATURED ITEMS',untilRestock(),feat.map((id,i)=>card(id,{wide:i<2&&feat.length>2})).join('')+rest.map(id=>card(id)).join(''),'feat')}
+   ${daily.length?shopSec('DAILY ITEMS',untilReset(),daily.map(id=>card(id)).join('')):ONLINE&&!SHOPT?'<p class="dim center">Loading today\'s items…</p>':''}
+   ${shopSec('ALWAYS IN STOCK','',card('jake',{wide:true}))}
+   ${TOY.emotes?shopSec('PODIUM EMOTES · ADMIN PREVIEW','',Object.keys(ITEMS).filter(id=>ITEMS[id].k==='emote'&&id!=='noemote').map(id=>card(id)).join(''),'adm'):''}
+   <p class="cosnote">Every item is cosmetic only and gives no advantage in the dig.</p>`;
   wireSignup(B);
-  B.querySelectorAll('[data-equip]').forEach(b=>b.onclick=()=>equip(b.dataset.equip).then(()=>renderShop()));
-  B.querySelectorAll('[data-buy]').forEach(b=>b.onclick=async()=>{
-    const id=b.dataset.buy,it=ITEMS[id];
-    if(PROF&&PROF.coins<it.p){SFX.bad();b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');return}
-    if(confirmBuy!==id){confirmBuy=id;SFX.click();renderShop();return}
-    confirmBuy=null;b.disabled=true;b.textContent='Buying…';
-    try{setProf(await rpc('buy_item',{p_token:ME.token,p_item:id}),true);[784,988,1319].forEach((f,i)=>tone(f,.18,{type:'triangle',vol:.16,when:i*.08}));await equip(id,true);renderShop();coinBurst(b)}
-    catch(e){SFX.bad();renderShop(e.message)}});
+  const eg=$('#earnGo');if(eg)eg.onclick=()=>{closePages();$('#go').click()};
+  B.querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>openItem(b.dataset.item));
+}
+/* item detail: big preview, description and the buy / wear button */
+let ITEM_OPEN=null;
+function itemDesc(id){const it=ITEMS[id];if(it.d)return it.d;
+  return {skin:'A whole new look for your digger.',hat:'Something for your digger to wear on top.',tool:'What your digger digs with.',tag:`Your name on the leaderboard in ${esc(it.n)}${it.gr?' colors':''}.`,emote:'Plays on the podium.'}[it.k]}
+function openItem(id,msg=''){
+  const it=ITEMS[id];if(!it)return;ITEM_OPEN=id;SFX.click();
+  const r=rarity(it.p),have=owns(id),worn=EQ()[it.k]===id,pr=priceOf(id),stock=inStock(id),poor=ME&&PROF&&PROF.coins<pr,adm=it.k==='emote'&&!have;
+  const nm=ME?ME.username:'your_name';
+  const prev=it.k==='tag'?`<div class="lbmock"><div><b>1</b><span>${nameTag(nm,id)}</span><em>312</em></div><div><b>2</b><span>${nameTag('bedrock_ben','tag_blue')}</span><em>288</em></div><div><b>3</b><span>${nameTag('potomac_pam','plain')}</span><em>261</em></div></div>`
+    :`<div class="iart">${it.k==='emote'?emoteChar({...EQ(),emote:id}):charSVG(tryOn(id),'idle')}</div>`;
+  let act;
+  if(have)act=worn?`<button class="big sm" disabled>✓ Equipped</button>${it.g!==-2&&DEF_EQ[it.k]!==id?`<button class="chipbtn" data-unwear>Take it off</button>`:''}`:`<button class="big sm" data-wear>Equip it</button>`;
+  else if(adm)act=`<p class="dim small">Emotes aren't in the shop yet. Admin preview only.</p>`;
+  else if(!stock)act=`<p class="dim small">Not in the shop right now. It comes back when the shop rotates.</p>`;
+  else if(!ME)act=`<button class="big sm" data-signup>Sign up free to buy</button><p class="dim small">Coins come from your daily dig score.</p>`;
+  else if(poor)act=`<button class="big sm poor" data-buy>${COIN} ${fmt(pr)}</button><p class="need">You need <b>${fmt(pr-PROF.coins)}</b> more coins. Every daily dig point is a coin${doneToday()?', so come back tomorrow':''}.</p>${doneToday()?'':`<button class="chipbtn" data-play>Play today's dig</button>`}`;
+  else act=`<button class="big sm buyb" data-buy>Buy for ${COIN} ${fmt(pr)}${dealPrice(id)!=null?` <s>${fmt(it.p)}</s>`:''}</button><p class="dim small">You'll have ${fmt(PROF.coins-pr)} coins left.</p>`;
+  $('#itemBody').innerHTML=`<div class="ihead r${r}"><span class="rays"></span>${prev}</div>
+   <div class="iinfo"><span class="rar r${r}">${RAR[r]} ${KIND[it.k]}</span><h2>${esc(it.n)}</h2><p>${itemDesc(id)}</p>${msg?`<p class="err">${esc(msg)}</p>`:''}<div class="iact">${act}</div></div>`;
+  const M=$('#mItem');if(!M.classList.contains('on'))openM('mItem');
+  wireSignup(M);
+  const q=s=>M.querySelector(s);
+  if(q('[data-play]'))q('[data-play]').onclick=()=>{closeM(M);closePages();$('#go').click()};
+  if(q('[data-wear]'))q('[data-wear]').onclick=async()=>{await equip(id);openItem(id);rerenderPages()};
+  if(q('[data-unwear]'))q('[data-unwear]').onclick=async()=>{await equip(DEF_EQ[it.k]);openItem(id);rerenderPages()};
+  const bb=q('[data-buy]');if(bb)bb.onclick=async()=>{
+    if(PROF.coins<pr){SFX.bad();bb.classList.remove('nope');void bb.offsetWidth;bb.classList.add('nope');return}
+    bb.disabled=true;bb.textContent='Buying…';
+    try{setProf(await rpc('buy_item',{p_token:ME.token,p_item:id}),true);[784,988,1319].forEach((f,i)=>tone(f,.18,{type:'triangle',vol:.16,when:i*.08}));coinBurst(bb);await equip(id,true);openItem(id);M.querySelector('.ihead').classList.add('got');rerenderPages()}
+    catch(e){SFX.bad();openItem(id,e.message)}};
+}
+/* coin nudges: a badge on the shop button and a glow on the coin counter when you can afford something */
+function shopBadge(){
+  const b=$('#shopBtn');if(!b)return;let n=b.querySelector('.nbadge');
+  const aff=affordable().length,fresh=store.get('churchillion:shopseen')!==TODAY;
+  const txt=ME&&aff?`CAN BUY ${aff}`:fresh?'NEW ITEMS':'';
+  if(!txt){if(n)n.remove();}else{if(!n){n=document.createElement('span');n.className='nbadge';b.appendChild(n)}n.textContent=txt}
+  $('#coins').classList.toggle('can',!!(ME&&aff));
 }
 function coinBurst(el){const r=(el&&el.getBoundingClientRect())||{left:innerWidth/2,top:innerHeight/2,width:0};for(let i=0;i<14;i++){const c=document.createElement('div');c.className='fcoin';c.innerHTML=COIN;c.style.cssText=`left:${r.left+r.width/2}px;top:${r.top}px;--dx:${(Math.random()*160-80)|0}px;--dy:${-(60+Math.random()*120)|0}px`;document.body.appendChild(c);setTimeout(()=>c.remove(),900)}}
 
@@ -1666,25 +1966,31 @@ function coinBurst(el){const r=(el&&el.getBoundingClientRect())||{left:innerWidt
 let lockTab='skin';
 async function equip(id,quiet){
   const k=ITEMS[id].k;
-  if(TOY.wardrobe&&!owns(id)){TOY.wear={...(TOY.wear||{}),[k]:id};drawDigger();return}
+  if((TOY.wardrobe||(k==='emote'&&emotesOn()))&&!owns(id)){TOY.wear={...(TOY.wear||{}),[k]:id};drawDigger();return}
   if(TOY.wear)delete TOY.wear[k];
   if(!ME){GUEST_EQ={...GUEST_EQ,[k]:id};store.set('churchillion:guesteq',GUEST_EQ);drawDigger();if(!quiet)SFX.click();return}
   const old=PROF.equipped;PROF={...PROF,equipped:{...(PROF.equipped||{}),[k]:id}};drawDigger();if(!quiet)tone(660,.08,{type:'triangle',vol:.15});
   try{setProf(await rpc('equip',{p_token:ME.token,p_slot:k,p_item:id}))}catch(e){PROF={...PROF,equipped:old};drawDigger()}
 }
 function renderLocker(){
-  const B=$('#lockBody'),eq=EQ();
-  const list=Object.keys(ITEMS).filter(id=>ITEMS[id].k===lockTab&&(owns(id)||TOY.wardrobe));
-  const missing=Object.keys(ITEMS).filter(id=>ITEMS[id].k===lockTab&&!owns(id)&&ITEMS[id].g!==-4).length;
-  B.innerHTML=`<div class="stage"><div class="spot"></div>${charSVG(eq,'idle')}<div class="stagetxt"><h1>${ME?esc(ME.username):'Your locker'}</h1><p>${ITEMS[eq.skin].n} · ${ITEMS[eq.hat].n} · ${ITEMS[eq.tool].n}</p>${ME?`<p class="bal">${COIN}<b>${fmt(PROF?PROF.coins:0)}</b></p>`:''}</div></div>
+  const B=$('#lockBody'),eq=EQ();if(!SHOPT&&ONLINE)loadShopToday().then(()=>{if($('#pgLocker').classList.contains('on'))renderLocker()});
+  const kinds=['skin','hat','tool','tag',...(emotesOn()?['emote']:[])];if(!kinds.includes(lockTab))lockTab='skin';
+  const visible=id=>ITEMS[id].g!==-4||owns(id)||TOY.wardrobe||(ITEMS[id].k==='emote'&&emotesOn());
+  const all=Object.keys(ITEMS).filter(id=>ITEMS[id].k!=='emote'&&ITEMS[id].g!==-4&&ITEMS[id].g!==-2),got=all.filter(owns).length;
+  const list=Object.keys(ITEMS).filter(id=>ITEMS[id].k===lockTab&&visible(id)).sort((a,b)=>(owns(b)-owns(a))||(inStock(b)-inStock(a))||ITEMS[a].p-ITEMS[b].p);
+  const cnt=k=>{const L=Object.keys(ITEMS).filter(id=>ITEMS[id].k===k&&ITEMS[id].g!==-4);return `${L.filter(owns).length}/${L.length}`};
+  B.innerHTML=`<div class="stage lk2"><div class="spot"></div>${emoteChar(eq,'idle')}<div class="stagetxt"><h1>${ME?nameTag(ME.username,eq.tag):'Your locker'}</h1><p>${[eq.skin,eq.hat,eq.tool].map(i=>esc(ITEMS[i].n)).join(' · ')}</p>
+     <div class="coll"><span>Collection <b>${got}/${all.length}</b></span><div class="gbar"><i style="width:${(got/all.length*100).toFixed(1)}%"></i></div></div>
+     ${ME?`<button class="bal balb" id="lkShop">${COIN}<b>${fmt(PROF?PROF.coins:0)}</b><small>Shop →</small></button>`:''}</div></div>
    ${ME?'':`<div class="cta gift"><div class="pv">${charSVG({...eq,hat:'dawgears'},'idle')}</div><div><b>🎁 Free hat: Dawg Ears</b><span>Earn this hat for free by signing up for an account. Your locker, coins and unlocks get saved too.</span></div><button class="big" data-signup>Sign up free</button></div>`}
-   <div class="seg three">${['skin','hat','tool'].map(k=>`<button data-k="${k}" class="${lockTab===k?'on':''}">${{skin:'Characters',hat:'Hats',tool:'Dig tools'}[k]}</button>`).join('')}</div>
-   <div class="grid">${list.map(id=>`<button class="item lk r${rarity(ITEMS[id].p)} ${eq[lockTab]===id?'worn':''}" data-wear="${id}"><div class="pv">${charSVG({...eq,[lockTab]:id})}</div><div class="iname"><b>${esc(ITEMS[id].n)}</b><small>${eq[lockTab]===id?'Equipped':owns(id)?'Tap to wear':'Admin try-on'}</small></div></button>`).join('')}
-   ${missing&&!TOY.wardrobe?`<button class="item more" id="toShop"><span>+${missing}</span><small>more in the shop</small></button>`:''}</div>`;
+   <div class="ltabs" role="tablist">${kinds.map(k=>`<button role="tab" data-k="${k}" class="${lockTab===k?'on':''}">${{skin:'Characters',hat:'Hats',tool:'Tools',tag:'Name tags',emote:'Emotes'}[k]}<small>${cnt(k)}</small></button>`).join('')}</div>
+   ${lockTab==='tag'?'<p class="dim small lnote">Your name tag shows up on the leaderboard and the podium.</p>':lockTab==='emote'?'<p class="dim small lnote">Admin preview: emotes play on the podium. Not public yet.</p>':''}
+   <div class="sgrid lgrid">${list.map(id=>card(id,{locker:1,rib:false})).join('')}</div>
+   <p class="dim small center">Locked items can be bought in the shop when they're in stock. The shop changes every day and every week.</p>`;
   wireSignup(B);
   B.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{lockTab=b.dataset.k;SFX.click();renderLocker()});
-  B.querySelectorAll('[data-wear]').forEach(b=>b.onclick=async()=>{await equip(b.dataset.wear);renderLocker()});
-  const ts=$('#toShop');if(ts)ts.onclick=()=>openPage('pgShop');
+  B.querySelectorAll('[data-item]').forEach(b=>b.onclick=async()=>{const id=b.dataset.item;if(owns(id)||TOY.wardrobe||(ITEMS[id].k==='emote'&&emotesOn())){await equip(id);renderLocker()}else openItem(id)});
+  const ls=$('#lkShop');if(ls)ls.onclick=()=>openPage('pgShop');
 }
 
 /* ---------- posting the daily score ---------- */
@@ -1701,6 +2007,15 @@ async function postScore(){
     catch(e){if(/sign in/i.test(e.message))setMe(null);return show(`<span>${esc(e.message)}</span>`)}
   }
   show(`<span>${s.dup?'Only your first dig of the day counts on the leaderboard.':s.synced?'You played this dig on another device.':`Posted as <b>${esc(ME.username)}</b>${s.earned?` · <b class="gold">+${s.earned} coins</b>`:''}`}</span><button class="chipbtn" id="pLb">See leaderboard</button>`);
+  if(s.earned&&box)loadShopToday().then(()=>{if(!box.isConnected||box.querySelector('.coincard'))return;box.insertAdjacentHTML('beforeend',coinCard(s.earned));const b=$('#ccShop');if(b)b.onclick=()=>openPage('pgShop');box.querySelectorAll('[data-item]').forEach(x=>x.onclick=()=>{openPage('pgShop');openItem(x.dataset.item)})});
+}
+/* after a posted daily: what your new coins can buy */
+function coinCard(earned){
+  const bal=PROF?PROF.coins:0,aff=affordable().sort((a,b)=>priceOf(b)-priceOf(a)),next=stockList().filter(id=>!owns(id)&&priceOf(id)>bal).sort((a,b)=>priceOf(a)-priceOf(b))[0];
+  const mini=id=>`<button type="button" class="ccit r${rarity(ITEMS[id].p)}" data-item="${id}">${ITEMS[id].k==='tag'?nameTag(ME?ME.username:'you',id):charSVG(tryOn(id))}<small>${esc(ITEMS[id].n)}</small><span>${COIN}${fmt(priceOf(id))}</span></button>`;
+  return `<div class="coincard"><div class="cctop">${COIN}<b>+${fmt(earned)}</b><span>coins banked · you have <b>${fmt(bal)}</b></span></div>
+   ${aff.length?`<p>That's enough for <b>${aff.length} ${aff.length===1?'item':'items'}</b> in the shop right now:</p><div class="ccrow">${aff.slice(0,3).map(mini).join('')}</div>`:next?`<p><b>${fmt(priceOf(next)-bal)}</b> more coins until <b>${esc(ITEMS[next].n)}</b>.</p><div class="gbar"><i style="width:${Math.min(100,bal/priceOf(next)*100).toFixed(1)}%"></i></div>`:''}
+   <button class="big sm" id="ccShop">Spend coins in the shop →</button></div>`;
 }
 
 /* ======================= THE DIGGER: stands by the school, digs down beside you ======================= */
@@ -1742,7 +2057,7 @@ $('#admForm').onsubmit=async e=>{e.preventDefault();const pw=$('#admPw').value,e
     if(!ok){er.textContent='ACCESS DENIED';SFX.bad();$('#mAdmin .sheet').classList.remove('denied');void $('#mAdmin .sheet').offsetWidth;$('#mAdmin .sheet').classList.add('denied');return}
     ADMIN=pw;sessionStorage.setItem('churchillion:adm',pw);closeM($('#mAdmin'));[523,659,784,1047].forEach((f,i)=>tone(f,.2,{type:'square',vol:.07,when:i*.07}));showAdmin()}
   catch(x){er.textContent=x.message}};
-const TOYS=[['rig','Rig the dig','every answer lands as One in a Churchillion',1],['freeze','Freeze the timer','the clock stops ticking',1],['xray','X-ray goggles','see the rarest answers on each prompt',1],['wardrobe','Wardrobe hack','try on anything in the locker (just on this screen)'],['giant','Giant digger','he gets big'],['disco','Disco dig','the whole world does a hue spin'],['flip','Upside-down world','Australia mode']];
+const TOYS=[['rig','Rig the dig','every answer lands as One in a Churchillion',1],['freeze','Freeze the timer','the clock stops ticking',1],['xray','X-ray goggles','see the rarest answers on each prompt',1],['wardrobe','Wardrobe hack','try on anything in the locker (just on this screen)'],['giant','Giant digger','he gets big'],['disco','Disco dig','the whole world does a hue spin'],['flip','Upside-down world','Australia mode'],['emotes','Podium emotes','preview emotes on the podium, locker and shop (not public yet)']];
 function showAdmin(){
   let a=$('#adm');
   if(!a){a=document.createElement('aside');a.className='adm';a.id='adm';document.body.appendChild(a);
@@ -1864,8 +2179,9 @@ async function renderStats(){
   if(!ADMIN){closePages();return}
   B.innerHTML='<p class="dim center">Loading stats…</p>';
   const archP=rpc('admin_archive_stats',{p_pw:ADMIN,p_days:statDays}).catch(e=>({err:e.missing?'Run supabase/12-archive.sql to turn on archive stats.':e.message}));
+  const shopP=rpc('admin_shop_stats',{p_pw:ADMIN,p_days:statDays}).catch(e=>({err:e.missing?'Run supabase/14-shop-revamp.sql to turn on shop stats.':e.message}));
   let d;try{d=await rpc('admin_stats',{p_pw:ADMIN,p_days:statDays})}catch(e){B.innerHTML=`<p class="err center">${esc(e.message)}</p>`;return}
-  const A=await archP,AT=A.totals||{},AD=A.days||[],atd=AD[AD.length-1]||{},ayd=AD[AD.length-2]||{};
+  const S=await shopP;  const A=await archP,AT=A.totals||{},AD=A.days||[],atd=AD[AD.length-1]||{},ayd=AD[AD.length-2]||{};
   const days=(d.days||[]).map(x=>({...x,archive_plays:+((AD.find(y=>String(y.day).slice(0,10)===String(x.day).slice(0,10))||{}).plays||0)})),T=d.totals||{},N=d.now||{},td=days[days.length-1]||{},yd=days[days.length-2]||{};
   const delta=(a,b)=>{const x=(a||0)-(b||0);return x===0?'<small class="dim">same as yesterday</small>':`<small class="${x>0?'up':'down'}">${x>0?'▲':'▼'} ${fmt(Math.abs(x))} vs yesterday</small>`};
   const tile=(n,l,k)=>`<div class="stat"><b>${fmt(n||0)}</b><span>${l}</span>${k?delta(td[k],yd[k]):''}</div>`;
@@ -1891,6 +2207,10 @@ async function renderStats(){
    <div class="stats">${tile(AT.accounts,'accounts that replayed')}${tile(AT.avg,'avg replay score')}${tile(AT.top,'best replay score')}${tile((A.by_day||[]).length,'days replayed')}</div>
    ${(A.by_day||[]).length?`<details class="tbl"><summary>Replays by dig</summary><div class="tscroll"><table><thead><tr><th>Dig</th><th>Day</th><th>Replays</th><th>Players</th><th>Avg</th><th>Top</th></tr></thead>
     <tbody>${A.by_day.map(x=>`<tr><td>#${DAYNUM(x.day)}</td><td>${md(x.day)}</td><td>${x.plays}</td><td>${x.players}</td><td>${x.avg}</td><td>${x.top}</td></tr>`).join('')}</tbody></table></div></details>`:''}`}
+   <h3 class="sec2">Shop</h3>
+   ${S.err?`<p class="dim">${esc(S.err)}</p>`:`<div class="stats">${tile(S.buys,`items bought (${statDays}d)`)}${tile(S.buyers,`players who bought (${statDays}d)`)}${tile(S.spent,`coins spent (${statDays}d)`)}${tile(S.players?Math.round(S.ever_bought/S.players*100):0,'% of accounts that ever bought')}</div>
+   <div class="stats">${tile(S.can_afford,'accounts with 250+ coins')}${tile(S.banked,'coins sitting unspent')}${tile(S.ever_bought,'accounts that ever bought')}${tile(S.players,'accounts')}</div>
+   ${(S.top||[]).length?`<details class="tbl"><summary>Best sellers</summary><div class="tscroll"><table><thead><tr><th>Item</th><th>Kind</th><th>Sold</th></tr></thead><tbody>${S.top.map(x=>`<tr><td>${esc((ITEMS[x.item]||{n:x.item}).n)}</td><td>${ITEMS[x.item]?KIND[ITEMS[x.item].k]:''}</td><td>${x.n}</td></tr>`).join('')}</tbody></table></div></details>`:''}`}
    <h3 class="sec2">Last ${statDays} days</h3>
    <div class="minis">${chart('visitors','Visitors')}${chart('daily_started','Daily digs')}${chart('endless_started','Endless digs')}${chart('party_games','Dawg Party games')}${A.err?'':chart('archive_plays','Archive replays')}</div>
    <h3 class="sec2">All time</h3>
@@ -2348,6 +2668,7 @@ async function renderArch(){
   if($('#pgArch').classList.contains('on'))draw();
 }
 
+loadShopToday().then(shopBadge);
 acctUI();refreshProfile();
 }
 </script>

@@ -10,7 +10,9 @@
 - Presence: each tab calls `ping2` with a place + detail (`whereNow()`); the admin Players page has an "Online now" tab (`admin_online`).
 - Time machine runs (admin) play in "practice" mode and never post scores or answer counts.
 - No daily digs on weekends: the Daily dig button gets construction tape and shows the next weekday. Dig numbers (`DAYNUM`) count weekdays only.
-- Item groups: -2 default, -3 free with an account, -4 secret (never sold, admin-only via the player list or admin panel).
+- Item groups: -2 default, -3 free with an account, -4 secret (never sold, admin-only via the player list or admin panel), -1 always in stock, 0..3 weekly rotation, -5 daily rotation (3 a day, picked by `_shop_daily()`). `shop_today()` also picks a daily deal: one rotated-out item at 25% off.
+- Item kinds: skin, hat, tool, tag (name tags, drawn by `nameTag()` on the leaderboard/podium/locker), emote.
+- Podium emotes are NOT public yet: `EMOTES_PUBLIC=false` in index.html; admins preview them with the "Podium emotes" toy. Emote items are grp -4 until the owner says to release them.
 
 ## Writing prompts
 - Prompts with lots of possible answers (animals, countries, foods…): **500–750 answers max**. Don't go bigger, it takes too long.
