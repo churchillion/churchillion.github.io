@@ -13,7 +13,9 @@
 - Item groups: -2 default, -3 free with an account, -4 secret (never sold, admin-only via the player list or admin panel), -1 always in stock, 0..3 weekly rotation, -5 daily rotation (3 a day, picked by `_shop_daily()`). `shop_today()` also picks a daily deal: one rotated-out item at 25% off.
 - Item kinds: skin, hat, tool, tag (name tags, drawn by `nameTag()` on the leaderboard/podium/locker), emote.
 - Secret admin-only name tags (grp -4): Hollow Purple, Super Saiyan, The Upside Down (`supabase/15-admin-tags.sql`). Admins give them to themselves from the admin panel item list.
-- Podium emotes are NOT public yet: `EMOTES_PUBLIC=false` in index.html; admins preview them with the "Podium emotes" toy. Emote items are grp -4 until the owner says to release them.
+- Victory poses (kind `emote`, grp -4) are never sold. An admin gives one with the per-player Give/Take in the admin Players list (or `admin_give`). The locker's "Victory poses" tab only shows up for people who own one, and an equipped pose plays on the podium for everyone. The admin "All victory poses" toy previews every pose locally.
+- More admin-only tags (`supabase/16-more-admin-tags.sql`): Infinite Void, Bankai, Sharingan, Kamehameha, Gear 5, Avatar State, Spider-Verse, The Matrix, Lightsaber, Nether Portal.
+- Dawg Party: players can pre-type while waiting. The input is shown to every living player; Enter only checks the answer locally until it's their turn, then the kept text is sent with Enter.
 
 ## Writing prompts
 - Prompts with lots of possible answers (animals, countries, foods…): **500–750 answers max**. Don't go bigger, it takes too long.

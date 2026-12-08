@@ -793,6 +793,8 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 @media (prefers-reduced-motion:reduce){.ntx,.ntx *,.ntx::before,.emo .ch,.emo .tro,.emp i,.rays,.earn .coin,.nbadge,.coins.can{animation:none!important}}
 
 b:has(> .ntx),h1:has(> .ntx){overflow:visible!important}.pwin h1 .ntx{font-size:.7em}.pslot b .ntx,.prow b .ntx{margin:2px 0 4px}
+.pdock:not(.mine) input{border-style:dashed;opacity:.85}.pdock:not(.mine) .drop{background:#ffffff1f;color:var(--dim);box-shadow:none}#ptAns.taken{box-shadow:0 0 0 2px #ff5a5a;text-decoration:line-through}.pstatus.good{color:#9dffb8}
+.giveit select{max-width:170px;min-height:34px;border-radius:8px;background:#1d1218;color:#fff;border:1px solid #ffffff33}
 /* ---- admin-only name tags ---- */
 .fxo{position:absolute;pointer-events:none}
 /* Hollow Purple: red and blue fly in from both sides, collide, and blow out a purple shockwave */
@@ -835,6 +837,80 @@ b:has(> .ntx),h1:has(> .ntx){overflow:visible!important}.pwin h1 .ntx{font-size:
 @keyframes bolt{0%,57%{opacity:0}58%{opacity:1}59%{opacity:0}60%{opacity:.85}62%,100%{opacity:0}}
 .lb li .fx-upside,.pod .fx-upside{margin-bottom:8px}.pod .fx-ssj,.lb li .fx-ssj{margin-top:10px}
 @media (prefers-reduced-motion:reduce){.fx-ssj::before,.fxo,.ntp::before,.ntp::after,.fx-hollow::before,.fx-hollow::after,.ntt,.refl{animation:none!important}}
+/* ---- admin tags, set 2 ---- */
+/* Infinite Void */
+.fx-void{color:#fff;letter-spacing:.06em;background:radial-gradient(circle at 50% 50%,#000 0 30%,#0b1033 62%,#1b2a6b);box-shadow:0 0 0 1.5px #dfe8ff,0 0 16px #8fb0ff,0 0 34px #3d5bff88;text-shadow:0 0 6px #fff,0 0 14px #8fb0ff}
+.fx-void .ntp::before{content:'';position:absolute;inset:-200% -30%;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff26 0 1deg,#0000 1deg 12deg);animation:hspin 14s linear infinite}
+.fx-void .ntp i{left:50%;top:50%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff;--a:calc(var(--i) * 37deg);animation:warp 1.6s ease-in infinite;animation-delay:calc(var(--d) * -.7)}
+@keyframes warp{from{transform:rotate(var(--a)) translateX(0) scale(.3);opacity:0}30%{opacity:1}to{transform:rotate(var(--a)) translateX(3.2em) scale(1.4);opacity:0}}
+.fx-void .fxo{left:50%;top:50%;width:1em;height:1em;margin:-.5em;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 10px #8fb0ff,inset 0 0 8px #8fb0ff;animation:vring 2.4s ease-out infinite}
+@keyframes vring{0%{transform:scale(.2);opacity:1}100%{transform:scale(7);opacity:0}}
+.fx-void .ntt{animation:vbreath 2.4s ease-in-out infinite}@keyframes vbreath{50%{transform:scale(1.05);filter:drop-shadow(0 0 6px #fff)}}
+/* Bankai */
+.fx-bankai{color:#fff;font-style:italic;letter-spacing:.04em;background:linear-gradient(180deg,#151515,#000);box-shadow:0 0 0 1.5px #ff1e1e,0 0 14px #ff1e1e99;text-shadow:0 0 2px #000,0 0 8px #ff1e1e,0 0 16px #b00000}
+.fx-bankai .ntp::after{content:'';position:absolute;top:-70%;left:0;width:55%;height:240%;border-radius:50%;border-right:3px solid #fff;box-shadow:7px 0 10px -2px #ff1e1e,inset -7px 0 9px -4px #ff1e1e;animation:getsuga 2.2s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes getsuga{0%,50%{transform:skewX(-20deg) translateX(-130%);opacity:0}55%{opacity:1}75%{transform:skewX(-20deg) translateX(210%);opacity:1}76%,100%{opacity:0;transform:skewX(-20deg) translateX(210%)}}
+.fx-bankai .ntp i{bottom:-6px;left:var(--x);width:6px;height:10px;border-radius:50% 50% 40% 40%;background:radial-gradient(#ff3b3b,#5a0000 60%,#0000 72%);animation:ember 1.4s ease-in infinite;animation-delay:calc(var(--d) * -1)}
+.fx-bankai .ntt{animation:btxt 2.2s linear infinite}@keyframes btxt{0%,62%,80%,100%{filter:none}66%{filter:brightness(1.8) drop-shadow(0 0 6px #ff1e1e)}}
+/* Sharingan */
+.fx-sharingan{padding-left:1.45em;padding-right:1.45em;color:#fff;background:radial-gradient(ellipse at 50% 50%,#7a0000,#2a0000 72%);box-shadow:0 0 0 1.5px #000,0 0 0 3px #c00000,0 0 16px #ff0000aa;text-shadow:0 0 2px #000,0 0 8px #ff2a2a}
+.fx-sharingan::before,.fx-sharingan::after{content:'';position:absolute;z-index:2;top:50%;left:.22em;width:1em;height:1em;margin-top:-.5em;border-radius:50%;background:radial-gradient(circle at 50% 21%,#000 0 11%,#0000 12%),radial-gradient(circle at 79% 67%,#000 0 11%,#0000 12%),radial-gradient(circle at 21% 67%,#000 0 11%,#0000 12%),radial-gradient(circle,#000 0 15%,#e00000 16% 30%,#000 31% 34%,#e00000 35% 66%,#000 67%);box-shadow:0 0 8px #ff0000;animation:sspin 3s linear infinite}
+.fx-sharingan::after{left:auto;right:.22em}
+@keyframes sspin{0%{transform:rotate(0)}65%{transform:rotate(300deg)}85%{transform:rotate(1400deg)}100%{transform:rotate(1440deg)}}
+/* Kamehameha */
+.fx-kame{padding-left:1.25em;color:#eafcff;background:linear-gradient(90deg,#03122e,#062a5e);box-shadow:0 0 0 1.5px #7fe3ff,0 0 14px #2ab7ff;text-shadow:0 0 6px #7fe3ff,0 0 14px #2ab7ff}
+.fx-kame::before{content:'';position:absolute;z-index:3;left:.2em;top:50%;width:.85em;height:.85em;margin-top:-.425em;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,#7fe3ff 45%,#2ab7ff00 72%);box-shadow:0 0 12px 4px #2ab7ffaa;animation:kcharge 2.4s ease-in infinite}
+@keyframes kcharge{0%{transform:scale(.3)}60%{transform:scale(1.3)}66%{transform:scale(.8)}100%{transform:scale(.3)}}
+.fx-kame .fxo{z-index:2;left:.6em;top:50%;height:.75em;margin-top:-.375em;width:calc(100% - .6em);border-radius:0 99px 99px 0;background:linear-gradient(180deg,#2ab7ff00,#7fe3ffcc 28%,#fff 50%,#7fe3ffcc 72%,#2ab7ff00);transform-origin:0 50%;transform:scaleX(0);animation:kbeam 2.4s ease-out infinite;mix-blend-mode:screen;filter:drop-shadow(0 0 6px #2ab7ff)}
+@keyframes kbeam{0%,60%{transform:scaleX(0);opacity:1}72%{transform:scaleX(1.3);opacity:1}100%{transform:scaleX(1.3);opacity:0}}
+.fx-kame .ntp i{left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#bff3ff;box-shadow:0 0 4px #2ab7ff;animation:kin 1.2s ease-in infinite;animation-delay:calc(var(--d) * -.5)}
+@keyframes kin{to{left:.6em;top:50%;opacity:0}}
+/* Gear 5 */
+.fx-gear5{color:#2a1a3a;font-weight:900;background:#fff;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #e4d6ff,0 0 18px #ffffffcc;animation:drum .9s cubic-bezier(.3,1.8,.5,1) infinite}
+@keyframes drum{0%,100%{transform:scale(1)}10%{transform:scale(1.08)}}
+.fx-gear5::before{content:'';position:absolute;z-index:-1;inset:-.5em -.6em;background:radial-gradient(circle .5em at .55em 50%,#fff 97%,#0000),radial-gradient(circle .5em at 24% .5em,#fff 97%,#0000),radial-gradient(circle .5em at 50% .45em,#fff 97%,#0000),radial-gradient(circle .5em at 76% .5em,#fff 97%,#0000),radial-gradient(circle .5em at calc(100% - .55em) 50%,#fff 97%,#0000),radial-gradient(circle .5em at 74% calc(100% - .5em),#fff 97%,#0000),radial-gradient(circle .5em at 50% calc(100% - .45em),#fff 97%,#0000),radial-gradient(circle .5em at 26% calc(100% - .5em),#fff 97%,#0000),linear-gradient(#fff,#fff) .5em .5em/calc(100% - 1em) calc(100% - 1em) no-repeat;filter:drop-shadow(0 0 5px #d9c8ff);animation:puff 1.8s ease-in-out infinite alternate}
+@keyframes puff{to{transform:scale(1.06,1.14) rotate(1.5deg)}}
+.fx-gear5 .ntt{overflow:visible}.fx-gear5 .ntt b{display:inline-block;font-weight:inherit;animation:g5 .9s ease-in-out infinite;animation-delay:calc(var(--k) * -.08s)}
+@keyframes g5{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-.2em) rotate(5deg) scale(1.12,.9)}}
+/* Avatar State */
+.fx-avatar{color:#fff;background:linear-gradient(90deg,#062b2b,#0b4a4a);box-shadow:0 0 0 1.5px #b8fff6,0 0 16px #6ff7ff;text-shadow:0 0 6px #fff,0 0 14px #6ff7ff,0 0 24px #6ff7ff;animation:avglow 2s ease-in-out infinite}
+@keyframes avglow{50%{box-shadow:0 0 0 1.5px #fff,0 0 28px #b8fff6,0 0 44px #6ff7ff88}}
+.fx-avatar .ntp{overflow:visible;z-index:2}
+.fx-avatar .ntp i{left:50%;top:50%;width:0;height:0;animation:ox 1.6s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.8s)}
+.fx-avatar .ntp i b{display:block;width:.42em;height:.42em;margin:-.21em;border-radius:50%;animation:oy 1.6s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.8s - .8s)}
+.fx-avatar .ntp i:nth-child(1) b{background:radial-gradient(#fff3a0,#ff7a1a 60%);box-shadow:0 0 8px #ff7a1a}
+.fx-avatar .ntp i:nth-child(2) b{background:radial-gradient(#e6fbff,#2a9dff 60%);box-shadow:0 0 8px #2a9dff}
+.fx-avatar .ntp i:nth-child(3) b{background:radial-gradient(#d8ffb0,#3a9a2a 60%);box-shadow:0 0 8px #3a9a2a;border-radius:25%}
+.fx-avatar .ntp i:nth-child(4) b{background:radial-gradient(#fff,#cfe3e8 60%);box-shadow:0 0 8px #fff}
+@keyframes ox{from{transform:translateX(calc(var(--w,5em) / -2 - .4em))}to{transform:translateX(calc(var(--w,5em) / 2 + .4em))}}
+@keyframes oy{from{transform:translateY(-.85em)}to{transform:translateY(.85em)}}
+/* Spider-Verse */
+.fx-spidey{color:#fff;font-style:italic;background:radial-gradient(circle,#ff2a6d99 0 1px,#0000 1.6px) 0 0/5px 5px,linear-gradient(135deg,#1a0b3d,#3a0b4d);box-shadow:0 0 0 1.5px #000,3px 3px 0 #ff2a6d,-3px -3px 0 #2af5ff;animation:svjit .5s steps(1) infinite,svbg 2s steps(8) infinite}
+@keyframes svjit{0%{text-shadow:2px 0 #ff2a6d,-2px 0 #2af5ff;transform:none}25%{text-shadow:-3px 1px #ff2a6d,3px -1px #2af5ff;transform:translateX(1px) skewX(-4deg)}50%{text-shadow:1px -1px #ff2a6d,-1px 1px #2af5ff;transform:none}75%{text-shadow:3px 0 #ffe23d,-3px 0 #2af5ff;transform:translateX(-1px) skewX(3deg)}}
+@keyframes svbg{to{background-position:20px 10px,0 0}}
+.fx-spidey .fxo{inset:0;z-index:2;border-radius:inherit;background:linear-gradient(#0000 28%,#2af5ff66 28% 38%,#0000 38% 60%,#ff2a6d77 60% 70%,#0000 70%);mix-blend-mode:screen;animation:svslice 1.3s steps(1) infinite}
+@keyframes svslice{0%,60%,100%{opacity:0;transform:none}62%{opacity:1;transform:translateX(5px)}70%{opacity:1;transform:translateX(-6px)}78%{opacity:0}}
+/* The Matrix */
+.fx-matrix{color:#e2ffe4;font-family:ui-monospace,Menlo,Consolas,monospace;background:#010a03;box-shadow:0 0 0 1.5px #1aff4a,0 0 14px #1aff4a88;text-shadow:0 0 4px #1aff4a,0 0 10px #1aff4a,0 0 2px #000}
+.fx-matrix .ntp i{top:0;left:var(--x);animation:mrain 1.9s linear infinite;animation-delay:calc(var(--d) * -1)}
+.fx-matrix .ntp i b{display:block;font:700 9px/1.05 ui-monospace,Menlo,monospace;color:#1aff4a;writing-mode:vertical-lr;text-orientation:upright;opacity:1;text-shadow:0 0 4px #1aff4a;-webkit-mask:linear-gradient(#0000,#000);mask:linear-gradient(#0000,#000)}
+@keyframes mrain{from{transform:translateY(-100%)}to{transform:translateY(2.8em)}}
+/* Lightsaber */
+.fx-saber{color:#fff;background:#05070d;box-shadow:0 0 0 1px #2a3550;text-shadow:0 0 6px #7fd0ff;padding-bottom:.5em}
+.fx-saber::before{content:'';position:absolute;z-index:2;left:.3em;bottom:.08em;width:.8em;height:.3em;border-radius:2px;background:linear-gradient(#f2f5f8,#8a93a0 50%,#3a3f47);box-shadow:inset -3px 0 0 #222,inset -6px 0 0 #b0b8c2}
+.fx-saber .fxo{z-index:1;left:1.1em;right:.45em;bottom:.15em;height:3px;border-radius:3px;background:#fff;box-shadow:0 0 4px 1px #6fd0ff,0 0 10px 3px #2a8dff,0 0 18px 5px #2a8dff88;transform-origin:0 50%;animation:ignite 4s ease-out infinite,hum .09s steps(2) infinite,sabhue 16s linear infinite}
+@keyframes ignite{0%{transform:scaleX(0)}10%{transform:scaleX(1)}86%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}
+@keyframes hum{50%{opacity:.82}}
+@keyframes sabhue{0%,24.9%{filter:none}25%,49.9%{filter:hue-rotate(-100deg)}50%,74.9%{filter:hue-rotate(150deg)}75%,100%{filter:hue-rotate(60deg)}}
+.fx-saber .ntp i{bottom:.05em;left:var(--x);width:2px;height:2px;background:#fff;box-shadow:0 0 4px #7fd0ff;opacity:0;animation:spark 1.3s steps(1) infinite;animation-delay:calc(var(--d) * -1)}
+/* Nether Portal */
+.fx-nether{color:#fff;border-radius:3px;background:conic-gradient(from 0deg at 50% 50%,#2a0a5a,#7a1fd0,#3a0a7a,#b04cff,#2a0a5a);box-shadow:0 0 0 2.5px #140a24,0 0 0 4px #3a2a5a,0 0 16px #a040ff99;text-shadow:0 0 3px #000,0 0 10px #d08cff}
+.fx-nether .ntp::before{content:'';position:absolute;inset:-150% -20%;background:repeating-conic-gradient(#d08cff33 0 10deg,#0000 10deg 22deg);animation:hspin 6s linear infinite reverse;filter:blur(1px)}
+.fx-nether .ntp::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff12 0 3px,#0000 3px 8px);animation:nwave 1.2s linear infinite}
+@keyframes nwave{to{background-position:16px 0}}
+.fx-nether .ntp i{left:var(--x);bottom:-3px;width:3px;height:3px;background:#e2a8ff;box-shadow:0 0 3px #b04cff;animation:nrise 2.4s linear infinite;animation-delay:calc(var(--d) * -1)}
+@keyframes nrise{0%{transform:translate(0,0)}25%{transform:translate(3px,-.6em)}50%{transform:translate(-3px,-1.2em)}75%{transform:translate(2px,-1.8em)}100%{transform:translate(0,-2.4em);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fx-sharingan::before,.fx-sharingan::after,.fx-kame::before,.fx-gear5::before,.fx-saber .fxo,.ntt b,.ntp i b{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1608,6 +1684,16 @@ const ITEMS={
  tag_hollow:{k:'tag',n:'Hollow Purple',p:99999,g:-4,fx:'hollow',d:'Red and blue collide into a void of purple. Admin only: never sold.'},
  tag_ssj:{k:'tag',n:'Super Saiyan',p:99999,g:-4,fx:'ssj',d:'A golden aura that flares up around your name, crackling with lightning. Admin only: never sold.'},
  tag_upside:{k:'tag',n:'The Upside Down',p:99999,g:-4,fx:'upside',d:'Red neon from the other side, with ash drifting up and your name reflected upside down. Admin only: never sold.'},
+ tag_void:{k:'tag',n:'Infinite Void',p:99999,g:-4,fx:'void',d:'A domain of endless light: stars warp past and rings pulse out from the center. Admin only: never sold.'},
+ tag_bankai:{k:'tag',n:'Bankai',p:99999,g:-4,fx:'bankai',d:'Black and crimson, with a red crescent slash that cuts across your name. Admin only: never sold.'},
+ tag_sharingan:{k:'tag',n:'Sharingan',p:99999,g:-4,fx:'sharingan',d:'Two spinning red eyes guard your name, and every few seconds they spin out of control. Admin only: never sold.'},
+ tag_kame:{k:'tag',n:'Kamehameha',p:99999,g:-4,fx:'kame',d:'Charges up a ball of blue energy, then fires a beam straight through your name. Admin only: never sold.'},
+ tag_gear5:{k:'tag',n:'Gear 5',p:99999,g:-4,fx:'gear5',d:'Pure white, cloud-puffed and bouncing to a drumbeat, one cartoon letter at a time. Admin only: never sold.'},
+ tag_avatar:{k:'tag',n:'Avatar State',p:99999,g:-4,fx:'avatar',d:'Glowing white with fire, water, earth and air orbiting your name. Admin only: never sold.'},
+ tag_spidey:{k:'tag',n:'Spider-Verse',p:99999,g:-4,fx:'spidey',d:'Comic halftone, off-register colors and glitches, animated on twos. Admin only: never sold.'},
+ tag_matrix:{k:'tag',n:'The Matrix',p:99999,g:-4,fx:'matrix',d:'Green code rains down behind your name. Admin only: never sold.'},
+ tag_saber:{k:'tag',n:'Lightsaber',p:99999,g:-4,fx:'saber',d:'A humming blade ignites under your name and switches color every time it relights. Admin only: never sold.'},
+ tag_nether:{k:'tag',n:'Nether Portal',p:99999,g:-4,fx:'nether',d:'A swirling purple portal in an obsidian frame, with particles drifting out. Admin only: never sold.'},
  noemote:{k:'emote',n:'No emote',p:0,g:-2},
  em_dance:{k:'emote',n:'Victory Dance',p:800,g:-4,d:'A little side-to-side shuffle on the podium.'},
  em_spin:{k:'emote',n:'Spin Cycle',p:600,g:-4,d:'Spins in place, then strikes a pose.'},
@@ -1623,17 +1709,21 @@ const RAR=['Common','Uncommon','Rare','Epic','Legendary'];
 function nameTag(name,id){
   const it=ITEMS[id],n=esc(name);
   if(!it||it.k!=='tag'||id==='plain')return `<span class="nt">${n}</span>`;
-  const N={icy:7,lava:6,galaxy:8,gold:4,toxic:5,zap:4,hollow:8,ssj:9,upside:8}[it.fx]||0;let parts='';
-  for(let i=0;i<N;i++)parts+=`<i style="--x:${(i*37+11)%92+4}%;--y:${(i*53+17)%80+10}%;--d:${((i*.61)%2.2).toFixed(2)}s"></i>`;
+  const fx=it.fx,N={icy:7,lava:6,galaxy:8,gold:4,toxic:5,zap:4,hollow:8,ssj:9,upside:8,void:10,bankai:7,kame:8,avatar:4,matrix:8,saber:4,nether:9}[fx]||0;let parts='';
+  const MX='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789';
+  for(let i=0;i<N;i++)parts+=`<i style="--i:${i};--x:${(i*37+11)%92+4}%;--y:${(i*53+17)%80+10}%;--d:${((i*.61)%2.2).toFixed(2)}s"><b>${fx==='matrix'?Array.from({length:7},(_,j)=>MX[(i*7+j*13)%MX.length]).join(''):''}</b></i>`;
   let st=it.c?`--c:${it.c}`:it.gr?`--g:${it.gr}`:'';
-  if(it.fx==='hollow')st=`--w:${(String(name).length*.56+1.1).toFixed(2)}em`;
-  return `<span class="nt ntx ${it.fx?'fx-'+it.fx:it.gr?'grad':'solid'}" style="${st}">${N?`<span class="ntp">${parts}</span>`:''}<span class="ntt">${n}</span>${it.fx==='upside'?`<span class="refl" aria-hidden="true">${n}</span>`:''}${it.fx==='hollow'||it.fx==='ssj'?'<span class="fxo"></span>':''}</span>`;
+  if(fx==='hollow'||fx==='avatar')st=`--w:${(String(name).length*.56+1.1).toFixed(2)}em`;
+  const txt=fx==='gear5'?[...String(name)].map((c,k)=>`<b style="--k:${k}">${esc(c)}</b>`).join(''):n;
+  const FXO=['hollow','ssj','void','kame','saber','spidey'];
+  return `<span class="nt ntx ${fx?'fx-'+fx:it.gr?'grad':'solid'}" style="${st}">${N||fx==='bankai'||fx==='nether'?`<span class="ntp">${parts}</span>`:''}<span class="ntt">${txt}</span>${fx==='upside'?`<span class="refl" aria-hidden="true">${n}</span>`:''}${FXO.includes(fx)?'<span class="fxo"></span>':''}</span>`;
 }
 /* podium emotes: secret for now. Only admins with the "Podium emotes" toy on see them. */
-const EMOTES_PUBLIC=false,emotesOn=()=>EMOTES_PUBLIC||!!TOY.emotes;
+const emotesOn=()=>!!TOY.emotes;
 const TROPHY='<svg class="tro" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#ffd23d" stroke="#b8860b"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" stroke="#ffd23d" stroke-width="1.6" fill="none"/><path d="M12 13v4" stroke="#e0a520" stroke-width="2.4"/><rect x="8" y="17" width="8" height="3" rx="1" fill="#b8860b"/></svg>';
+const itemOpts=()=>Object.keys(KIND).map(k=>`<optgroup label="${KIND[k]}s">${Object.keys(ITEMS).filter(id=>ITEMS[id].k===k&&ITEMS[id].g!==-2).sort((a,b)=>(ITEMS[a].g===-4)-(ITEMS[b].g===-4)).map(id=>`<option value="${id}">${esc(ITEMS[id].n)}${ITEMS[id].g===-4?' ★ secret':''}</option>`).join('')}</optgroup>`).join('');
 function emoteChar(eq,cls=''){
-  const e=emotesOn()&&eq.emote&&eq.emote!=='noemote'&&ITEMS[eq.emote]?eq.emote:'',s=charSVG(eq,cls);if(!e)return s;
+  const e=eq.emote&&eq.emote!=='noemote'&&ITEMS[eq.emote]?eq.emote:'',s=charSVG(eq,cls);if(!e)return s;
   const n={em_confetti:14,em_fire:6,em_float:5,em_trophy:3}[e]||0;let p='';for(let i=0;i<n;i++)p+=`<i style="--i:${i}"></i>`;
   return `<span class="emo ${e}">${s}${e==='em_trophy'?TROPHY:''}${p?`<span class="emp">${p}</span>`:''}</span>`;
 }
@@ -1841,7 +1931,7 @@ function botsFor(day){
     while(s>250){const i=tiers.indexOf(Math.max(...tiers));s-=TIERS[tiers[i]].pts-TIERS[tiers[i]-1].pts;tiers[i]--}
     const eq={skin:pick(byKind('skin')),hat:pick(byKind('hat')),tool:pick(byKind('tool'))};
     let h=DAYNUM(day)*977;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;const tr=rng(h),x=tr(),tags=byKind('tag').filter(id=>id!=='plain');
-    eq.tag=x<.3?pick2(tags.filter(id=>ITEMS[id].p<1000),tr):x<.36?pick2(tags.filter(id=>ITEMS[id].fx),tr):'plain';eq.emote=pick2(Object.keys(ITEMS).filter(id=>ITEMS[id].k==='emote'&&id!=='noemote'),tr);
+    eq.tag=x<.3?pick2(tags.filter(id=>ITEMS[id].p<1000),tr):x<.36?pick2(tags.filter(id=>ITEMS[id].fx),tr):'plain';const em=pick2(Object.keys(ITEMS).filter(id=>ITEMS[id].k==='emote'&&id!=='noemote'),tr);eq.emote=TOY.emotes?em:'noemote';
     return {username:n,score:s,bot:true,tiers,equipped:eq}});
 }
 const dayShift=(k,d)=>{const [y,m,dd]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd+d)).toISOString().slice(0,10)};
@@ -1904,7 +1994,7 @@ async function showTop(day,r,rank,me){
 /* ---------- shop ---------- */
 const shopGroup=()=>{const [y,m,d]=TODAY.split('-').map(Number);const w=Math.floor((Date.UTC(y,m-1,d)-Date.UTC(2026,10,30))/(7*864e5));return ((w%SHOP_GROUPS)+SHOP_GROUPS)%SHOP_GROUPS};
 function untilRestock(){const [y,m,d]=TODAY.split('-').map(Number),dow=new Date(Date.UTC(y,m-1,d)).getUTCDay(),days=(8-dow)%7||7;const p=etParts(),left=(days-1)*86400+86400-(+p.hour*3600+ +p.minute*60+ +p.second);return left>=86400?`${Math.floor(left/86400)}d ${Math.floor(left%86400/3600)}h`:`${Math.floor(left/3600)}h ${Math.floor(left%3600/60)}m`}
-const KIND={skin:'Character',hat:'Hat',tool:'Dig tool',tag:'Name tag',emote:'Podium emote'};
+const KIND={skin:'Character',hat:'Hat',tool:'Dig tool',tag:'Name tag',emote:'Victory pose'};
 const tryOn=id=>({...EQ(),[ITEMS[id].k]:id});
 /* what's in the shop today: the weekly rotation from the client, the daily items + deal from the server (shop_today) */
 let SHOPT=null,SHOPT_P=null;
@@ -1964,7 +2054,7 @@ function renderShop(msg=''){
    ${shopSec('FEATURED ITEMS',untilRestock(),feat.map((id,i)=>card(id,{wide:i<2&&feat.length>2})).join('')+rest.map(id=>card(id)).join(''),'feat')}
    ${daily.length?shopSec('DAILY ITEMS',untilReset(),daily.map(id=>card(id)).join('')):ONLINE&&!SHOPT?'<p class="dim center">Loading today\'s items…</p>':''}
    ${shopSec('ALWAYS IN STOCK','',card('jake',{wide:true}))}
-   ${TOY.emotes?shopSec('PODIUM EMOTES · ADMIN PREVIEW','',Object.keys(ITEMS).filter(id=>ITEMS[id].k==='emote'&&id!=='noemote').map(id=>card(id)).join(''),'adm'):''}
+   ${TOY.emotes?shopSec('VICTORY POSES · ADMIN PREVIEW','',Object.keys(ITEMS).filter(id=>ITEMS[id].k==='emote'&&id!=='noemote').map(id=>card(id)).join(''),'adm'):''}
    <p class="cosnote">Every item is cosmetic only and gives no advantage in the dig.</p>`;
   wireSignup(B);
   const eg=$('#earnGo');if(eg)eg.onclick=()=>{closePages();$('#go').click()};
@@ -2024,17 +2114,18 @@ async function equip(id,quiet){
 }
 function renderLocker(){
   const B=$('#lockBody'),eq=EQ();if(!SHOPT&&ONLINE)loadShopToday().then(()=>{if($('#pgLocker').classList.contains('on'))renderLocker()});
-  const kinds=['skin','hat','tool','tag',...(emotesOn()?['emote']:[])];if(!kinds.includes(lockTab))lockTab='skin';
-  const visible=id=>ITEMS[id].g!==-4||owns(id)||TOY.wardrobe||(ITEMS[id].k==='emote'&&emotesOn());
+  const hasPose=Object.keys(ITEMS).some(id=>ITEMS[id].k==='emote'&&id!=='noemote'&&owns(id));
+  const kinds=['skin','hat','tool','tag',...(emotesOn()||hasPose?['emote']:[])];if(!kinds.includes(lockTab))lockTab='skin';
+  const visible=id=>ITEMS[id].k==='emote'?owns(id)||emotesOn():ITEMS[id].g!==-4||owns(id)||TOY.wardrobe;
   const all=Object.keys(ITEMS).filter(id=>ITEMS[id].k!=='emote'&&ITEMS[id].g!==-4&&ITEMS[id].g!==-2),got=all.filter(owns).length;
   const list=Object.keys(ITEMS).filter(id=>ITEMS[id].k===lockTab&&visible(id)).sort((a,b)=>(owns(b)-owns(a))||(inStock(b)-inStock(a))||ITEMS[a].p-ITEMS[b].p);
-  const cnt=k=>{const L=Object.keys(ITEMS).filter(id=>ITEMS[id].k===k&&ITEMS[id].g!==-4);return `${L.filter(owns).length}/${L.length}`};
+  const cnt=k=>{const L=Object.keys(ITEMS).filter(id=>ITEMS[id].k===k&&(k==='emote'?owns(id)&&id!=='noemote':ITEMS[id].g!==-4));return `${L.filter(owns).length}/${L.length}`};
   B.innerHTML=`<div class="stage lk2"><div class="spot"></div>${emoteChar(eq,'idle')}<div class="stagetxt"><h1>${ME?nameTag(ME.username,eq.tag):'Your locker'}</h1><p>${[eq.skin,eq.hat,eq.tool].map(i=>esc(ITEMS[i].n)).join(' · ')}</p>
      <div class="coll"><span>Collection <b>${got}/${all.length}</b></span><div class="gbar"><i style="width:${(got/all.length*100).toFixed(1)}%"></i></div></div>
      ${ME?`<button class="bal balb" id="lkShop">${COIN}<b>${fmt(PROF?PROF.coins:0)}</b><small>Shop →</small></button>`:''}</div></div>
    ${ME?'':`<div class="cta gift"><div class="pv">${charSVG({...eq,hat:'dawgears'},'idle')}</div><div><b>🎁 Free hat: Dawg Ears</b><span>Earn this hat for free by signing up for an account. Your locker, coins and unlocks get saved too.</span></div><button class="big" data-signup>Sign up free</button></div>`}
-   <div class="ltabs" role="tablist">${kinds.map(k=>`<button role="tab" data-k="${k}" class="${lockTab===k?'on':''}">${{skin:'Characters',hat:'Hats',tool:'Tools',tag:'Name tags',emote:'Emotes'}[k]}<small>${cnt(k)}</small></button>`).join('')}</div>
-   ${lockTab==='tag'?'<p class="dim small lnote">Your name tag shows up on the leaderboard and the podium.</p>':lockTab==='emote'?'<p class="dim small lnote">Admin preview: emotes play on the podium. Not public yet.</p>':''}
+   <div class="ltabs" role="tablist">${kinds.map(k=>`<button role="tab" data-k="${k}" class="${lockTab===k?'on':''}">${{skin:'Characters',hat:'Hats',tool:'Tools',tag:'Name tags',emote:'Victory poses'}[k]}<small>${cnt(k)}</small></button>`).join('')}</div>
+   ${lockTab==='tag'?'<p class="dim small lnote">Your name tag shows up on the leaderboard and the podium.</p>':lockTab==='emote'?`<p class="dim small lnote">Your victory pose plays whenever you're on the leaderboard podium. Everyone can see it.${emotesOn()?' (Admin toy on: poses you don\'t own are only a preview.)':''}</p>`:''}
    <div class="sgrid lgrid">${list.map(id=>card(id,{locker:1,rib:false})).join('')}</div>
    <p class="dim small center">Locked items can be bought in the shop when they're in stock. The shop changes every day and every week.</p>`;
   wireSignup(B);
@@ -2107,7 +2198,7 @@ $('#admForm').onsubmit=async e=>{e.preventDefault();const pw=$('#admPw').value,e
     if(!ok){er.textContent='ACCESS DENIED';SFX.bad();$('#mAdmin .sheet').classList.remove('denied');void $('#mAdmin .sheet').offsetWidth;$('#mAdmin .sheet').classList.add('denied');return}
     ADMIN=pw;sessionStorage.setItem('churchillion:adm',pw);closeM($('#mAdmin'));[523,659,784,1047].forEach((f,i)=>tone(f,.2,{type:'square',vol:.07,when:i*.07}));showAdmin()}
   catch(x){er.textContent=x.message}};
-const TOYS=[['rig','Rig the dig','every answer lands as One in a Churchillion',1],['freeze','Freeze the timer','the clock stops ticking',1],['xray','X-ray goggles','see the rarest answers on each prompt',1],['wardrobe','Wardrobe hack','try on anything in the locker (just on this screen)'],['giant','Giant digger','he gets big'],['disco','Disco dig','the whole world does a hue spin'],['flip','Upside-down world','Australia mode'],['emotes','Podium emotes','preview emotes on the podium, locker and shop (not public yet)']];
+const TOYS=[['rig','Rig the dig','every answer lands as One in a Churchillion',1],['freeze','Freeze the timer','the clock stops ticking',1],['xray','X-ray goggles','see the rarest answers on each prompt',1],['wardrobe','Wardrobe hack','try on anything in the locker (just on this screen)'],['giant','Giant digger','he gets big'],['disco','Disco dig','the whole world does a hue spin'],['flip','Upside-down world','Australia mode'],['emotes','All victory poses','try every victory pose in the locker and preview them on bots (poses you own work without this)']];
 function showAdmin(){
   let a=$('#adm');
   if(!a){a=document.createElement('aside');a.className='adm';a.id='adm';document.body.appendChild(a);
@@ -2125,7 +2216,7 @@ function showAdmin(){
     <div class="admsec">Account · ${ME?`<b>${esc(ME.username)}</b> · ${COIN}<b id="admBal">${fmt(PROF?PROF.coins:0)}</b>`:'sign in to give yourself stuff'}</div>
     ${ME?`<div class="admrow"><input id="admAmt" type="number" value="1000" step="100" aria-label="Coins"><button data-c="1">Give</button><button data-c="-1">Take</button></div>
     <div class="admrow">${[100,1000,10000,100000].map(n=>`<button data-q="${n}">+${fmt(n)}</button>`).join('')}</div>
-    <div class="admrow"><select id="admItem" aria-label="Item"><option value="*">★ Everything</option>${Object.keys(KIND).map(k=>`<optgroup label="${KIND[k]}s">${Object.keys(ITEMS).filter(id=>ITEMS[id].k===k&&ITEMS[id].g!==-2).map(id=>`<option value="${id}">${esc(ITEMS[id].n)}${ITEMS[id].g===-4?' ★ secret':''}</option>`).join('')}</optgroup>`).join('')}</select></div>
+    <div class="admrow"><select id="admItem" aria-label="Item"><option value="*">★ Everything</option>${itemOpts()}</select></div>
     <div class="admrow"><button data-i="give">Give item</button><button data-i="take">Take item</button></div>`:''}
     <div class="admmsg" id="admMsg"></div>
     <div class="admsec">Game toys · only on this screen</div>
@@ -2386,7 +2477,7 @@ function drawRoom(prev){
       <div class="pwatch" id="ptWatch"></div>
       <div class="pbtns"><button class="chipbtn" id="ptLeave">Leave game</button><button class="chipbtn" id="ptMgrBtn" hidden>👑 Manage players</button></div>
       <div class="pmgr" id="ptMgr" hidden></div></div>`;
-      $('#ptDock').onsubmit=partyAnswer;$('#ptAns').oninput=sendTyping;
+      $('#ptDock').onsubmit=partyAnswer;$('#ptAns').oninput=()=>{sendTyping();markTaken()};
       $('#ptLeave').onclick=()=>{if(confirm('Leave the game? You\'ll be knocked out.')){partyLeave()}};
       $('#ptMgrBtn').onclick=()=>{const m=$('#ptMgr');m.hidden=!m.hidden;drawMgr()};
       cancelAnimationFrame(PT.raf);PT.raf=requestAnimationFrame(partyTick)}
@@ -2437,6 +2528,10 @@ function drawType(){
   const t=cleanTx(PT.typing),w=st.turn||'';
   el.innerHTML=`<b>${esc(w)}</b>${t?`<span class="tx">${esc(t)}</span><i class="caret"></i>`:`<span class="dim">is thinking<i class="dots"><i>.</i><i>.</i><i>.</i></i></span>`}`;
 }
+function markTaken(){
+  const st=PT.st,inp=$('#ptAns');if(!st||!inp)return;
+  if(st.turn!==st.me&&inp.value.trim()){const P=findP(P0()),r=P&&judge(P,inp.value.trim());inp.classList.toggle('taken',!!r&&st.said.some(x=>x.k===r.name.toLowerCase().trim()))}else inp.classList.remove('taken');
+}
 function sendTyping(){
   const st=PT.st;if(!st||st.turn!==st.me)return;
   if(PT.typeT)return;
@@ -2459,9 +2554,14 @@ function drawTable(prev){
   const watch=st.members.filter(m=>!m.playing);
   $('#ptWatch').innerHTML=watch.length?`👀 Watching: ${watch.map(m=>esc(m.name)).join(', ')} · they play next game`:'';
   $('#ptMgrBtn').hidden=!isHost();drawMgr();
-  const me=meM(),mine=st.turn===st.me&&me&&me.alive,dock=$('#ptDock'),was=!dock.hidden;
-  dock.hidden=!mine;
-  if(mine&&!was){$('#ptAns').value='';setTimeout(()=>{const i=$('#ptAns');if(i&&!dock.hidden)i.focus({preventScroll:true})},60);tone(880,.08,{type:'triangle',vol:.12});tone(1320,.1,{type:'triangle',vol:.1,when:.08})}
+  const me=meM(),mine=st.turn===st.me&&me&&me.alive,dock=$('#ptDock'),was=dock.classList.contains('mine')&&!dock.hidden,inp=$('#ptAns');
+  const canType=st.status==='playing'&&me&&me.alive&&me.playing;
+  if(PT.preIdx!==st.pidx){if(PT.preIdx!=null)inp.value='';PT.preIdx=st.pidx}
+  dock.hidden=!canType;dock.classList.toggle('mine',!!mine);
+  inp.placeholder=mine?'Type an answer…':'Pre-type your answer while you wait…';dock.querySelector('button').textContent=mine?'PASS':'READY';
+  markTaken();
+  if(mine&&!was){setTimeout(()=>{const i=$('#ptAns');if(i&&!dock.hidden){i.focus({preventScroll:true});const n=i.value.length;try{i.setSelectionRange(n,n)}catch(x){}}},60);tone(880,.08,{type:'triangle',vol:.12});tone(1320,.1,{type:'triangle',vol:.1,when:.08});
+    if(inp.value.trim()){sendTyping();setTimeout(()=>pStatus('Your answer is ready. Hit <b>Enter</b> to send it!','good'),80)}}
   drawType();pStatus();
 }
 function pStatus(msg,kind){
@@ -2487,9 +2587,15 @@ function partyTick(){
   const inp=$('#ptAns');if(inp)inp.disabled=held<0;
   PT.raf=requestAnimationFrame(partyTick);
 }
+const P0=()=>{const st=PT.st;return st.prompts[st.pidx%Math.max(1,st.prompts.length)]||''};
 async function partyAnswer(e){
   e.preventDefault();const st=PT.st,inp=$('#ptAns'),raw=inp.value.trim();
-  if(!raw||PT.busy||!st||st.turn!==st.me)return;
+  if(!raw||PT.busy||!st)return;
+  if(st.turn!==st.me){const P=findP(P0()),r=P&&judge(P,raw);SFX.click();
+    if(!r)pStatus(`<b>${esc(raw)}</b> isn't in the database. Try something else.`,'bad');
+    else if(st.said.some(s=>s.k===r.name.toLowerCase().trim()))pStatus(`<b>${esc(r.name)}</b> was already said this prompt`,'bad');
+    else pStatus(`✓ <b>${esc(r.name)}</b> is ready. Hit Enter when the Dawg gets to you.`,'good');
+    return}
   if(pNow()<st.turn_started)return;
   const P=findP(st.prompts[st.pidx%st.prompts.length]),r=P&&judge(P,raw);
   const nope=t=>{SFX.bad();inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');pStatus(t,'bad');inp.select()};
@@ -2652,9 +2758,12 @@ async function renderPlayers(more){
      <div class="plact"><button class="chipbtn ${p.banned?'':'danger'}" data-ban="${esc(p.username)}" data-v="${p.banned?0:1}">${p.banned?'Unban':'Ban'}</button>
      <button class="chipbtn" data-rgb="${esc(p.username)}" data-v="${p.rgb?1:0}">${p.rgb?'Take RGB Dawg':'🌈 Give RGB Dawg'}</button>
      ${p.today!=null?`<button class="chipbtn" data-rm="${esc(p.username)}">Remove today's score</button>`:''}
+     <span class="setc giveit"><select aria-label="Item for ${esc(p.username)}">${itemOpts()}</select><button class="chipbtn" data-give="${esc(p.username)}">Give</button><button class="chipbtn" data-take="${esc(p.username)}">Take</button></span>
      <span class="setc"><input type="number" min="0" value="${p.coins}" aria-label="Coins for ${esc(p.username)}"><button class="chipbtn" data-set="${esc(p.username)}">Set coins</button></span></div></div>`).join(''):'<p class="dim">No players found.</p>';
   L.querySelectorAll('[data-ban]').forEach(b=>b.onclick=async()=>{const on=b.dataset.v==='1';if(on&&!confirm(`Ban ${b.dataset.ban}? They'll be signed out, kicked from Dawg Party and hidden from leaderboards.`))return;try{await rpc('admin_ban',{p_pw:ADMIN,p_name:b.dataset.ban,p_ban:on});renderPlayers()}catch(e){b.textContent=e.message}});
   L.querySelectorAll('[data-rgb]').forEach(b=>b.onclick=async()=>{const take=b.dataset.v==='1';try{await rpc('admin_give',{p_pw:ADMIN,p_name:b.dataset.rgb,p_item:'rgbdawg',p_take:take});if(ME&&b.dataset.rgb===ME.username)await refreshProfile(true);renderPlayers()}catch(e){b.textContent=e.missing?'Run 9-top-answers-rgb.sql first':e.message}});
+  const giveTake=async(b,take)=>{const u=take?b.dataset.take:b.dataset.give,it=b.parentElement.querySelector('select').value;b.textContent='…';try{const d=await rpc('admin_give',{p_pw:ADMIN,p_name:u,p_item:it,p_take:take});b.textContent=d.owned?'✓ has it':'✓ removed';if(ME&&u===ME.username)refreshProfile(true)}catch(e){b.textContent=e.message}setTimeout(()=>{b.textContent=take?'Take':'Give'},1800)};
+  L.querySelectorAll('[data-give]').forEach(b=>b.onclick=()=>giveTake(b,false));L.querySelectorAll('[data-take]').forEach(b=>b.onclick=()=>giveTake(b,true));
   L.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{if(!confirm(`Remove ${b.dataset.rm}'s score from today's leaderboard?`))return;try{await rpc('admin_remove_score',{p_pw:ADMIN,p_name:b.dataset.rm,p_day:null});renderPlayers()}catch(e){b.textContent=e.message}});
   L.querySelectorAll('[data-set]').forEach(b=>b.onclick=async()=>{const v=parseInt(b.previousElementSibling.value,10);if(!(v>=0))return;try{await rpc('admin_set_coins',{p_pw:ADMIN,p_name:b.dataset.set,p_coins:v});b.textContent='Saved';if(ME&&b.dataset.set===ME.username)refreshProfile(true)}catch(e){b.textContent=e.message}});
 }
