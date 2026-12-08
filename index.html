@@ -793,7 +793,7 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 @media (prefers-reduced-motion:reduce){.ntx,.ntx *,.ntx::before,.emo .ch,.emo .tro,.emp i,.rays,.earn .coin,.nbadge,.coins.can{animation:none!important}}
 
 b:has(> .ntx),h1:has(> .ntx){overflow:visible!important}.pwin h1 .ntx{font-size:.7em}.pslot b .ntx,.prow b .ntx{margin:2px 0 4px}
-.pdock:not(.mine) input{border-style:dashed;opacity:.85}.pdock:not(.mine) .drop{background:#ffffff1f;color:var(--dim);box-shadow:none}#ptAns.taken{box-shadow:0 0 0 2px #ff5a5a;text-decoration:line-through}.pstatus.good{color:#9dffb8}
+.pdock:not(.mine) input{border-style:dashed;opacity:.85}.pdock:not(.mine) .drop{display:none}.pstatus.good{color:#9dffb8}
 .giveit select{max-width:170px;min-height:34px;border-radius:8px;background:#1d1218;color:#fff;border:1px solid #ffffff33}
 /* ---- admin-only name tags ---- */
 .fxo{position:absolute;pointer-events:none}
@@ -2477,7 +2477,7 @@ function drawRoom(prev){
       <div class="pwatch" id="ptWatch"></div>
       <div class="pbtns"><button class="chipbtn" id="ptLeave">Leave game</button><button class="chipbtn" id="ptMgrBtn" hidden>👑 Manage players</button></div>
       <div class="pmgr" id="ptMgr" hidden></div></div>`;
-      $('#ptDock').onsubmit=partyAnswer;$('#ptAns').oninput=()=>{sendTyping();markTaken()};
+      $('#ptDock').onsubmit=partyAnswer;$('#ptAns').oninput=sendTyping;
       $('#ptLeave').onclick=()=>{if(confirm('Leave the game? You\'ll be knocked out.')){partyLeave()}};
       $('#ptMgrBtn').onclick=()=>{const m=$('#ptMgr');m.hidden=!m.hidden;drawMgr()};
       cancelAnimationFrame(PT.raf);PT.raf=requestAnimationFrame(partyTick)}
@@ -2528,10 +2528,6 @@ function drawType(){
   const t=cleanTx(PT.typing),w=st.turn||'';
   el.innerHTML=`<b>${esc(w)}</b>${t?`<span class="tx">${esc(t)}</span><i class="caret"></i>`:`<span class="dim">is thinking<i class="dots"><i>.</i><i>.</i><i>.</i></i></span>`}`;
 }
-function markTaken(){
-  const st=PT.st,inp=$('#ptAns');if(!st||!inp)return;
-  if(st.turn!==st.me&&inp.value.trim()){const P=findP(P0()),r=P&&judge(P,inp.value.trim());inp.classList.toggle('taken',!!r&&st.said.some(x=>x.k===r.name.toLowerCase().trim()))}else inp.classList.remove('taken');
-}
 function sendTyping(){
   const st=PT.st;if(!st||st.turn!==st.me)return;
   if(PT.typeT)return;
@@ -2558,10 +2554,9 @@ function drawTable(prev){
   const canType=st.status==='playing'&&me&&me.alive&&me.playing;
   if(PT.preIdx!==st.pidx){if(PT.preIdx!=null)inp.value='';PT.preIdx=st.pidx}
   dock.hidden=!canType;dock.classList.toggle('mine',!!mine);
-  inp.placeholder=mine?'Type an answer…':'Pre-type your answer while you wait…';dock.querySelector('button').textContent=mine?'PASS':'READY';
-  markTaken();
+  inp.placeholder=mine?'Type an answer…':'Pre-type your answer while you wait…';
   if(mine&&!was){setTimeout(()=>{const i=$('#ptAns');if(i&&!dock.hidden){i.focus({preventScroll:true});const n=i.value.length;try{i.setSelectionRange(n,n)}catch(x){}}},60);tone(880,.08,{type:'triangle',vol:.12});tone(1320,.1,{type:'triangle',vol:.1,when:.08});
-    if(inp.value.trim()){sendTyping();setTimeout(()=>pStatus('Your answer is ready. Hit <b>Enter</b> to send it!','good'),80)}}
+    if(inp.value.trim())sendTyping()}
   drawType();pStatus();
 }
 function pStatus(msg,kind){
@@ -2587,15 +2582,10 @@ function partyTick(){
   const inp=$('#ptAns');if(inp)inp.disabled=held<0;
   PT.raf=requestAnimationFrame(partyTick);
 }
-const P0=()=>{const st=PT.st;return st.prompts[st.pidx%Math.max(1,st.prompts.length)]||''};
 async function partyAnswer(e){
   e.preventDefault();const st=PT.st,inp=$('#ptAns'),raw=inp.value.trim();
   if(!raw||PT.busy||!st)return;
-  if(st.turn!==st.me){const P=findP(P0()),r=P&&judge(P,raw);SFX.click();
-    if(!r)pStatus(`<b>${esc(raw)}</b> isn't in the database. Try something else.`,'bad');
-    else if(st.said.some(s=>s.k===r.name.toLowerCase().trim()))pStatus(`<b>${esc(r.name)}</b> was already said this prompt`,'bad');
-    else pStatus(`✓ <b>${esc(r.name)}</b> is ready. Hit Enter when the Dawg gets to you.`,'good');
-    return}
+  if(st.turn!==st.me)return;
   if(pNow()<st.turn_started)return;
   const P=findP(st.prompts[st.pidx%st.prompts.length]),r=P&&judge(P,raw);
   const nope=t=>{SFX.bad();inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');pStatus(t,'bad');inp.select()};
