@@ -792,6 +792,7 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 .em_float .emp i{left:calc(10% + var(--i) * 18%);bottom:0;width:5px;height:5px;border-radius:50%;background:#e0c8ff;box-shadow:0 0 6px #b88cff;animation:ember 2.2s ease-in infinite;animation-delay:calc(var(--i) * -.45s)}
 @media (prefers-reduced-motion:reduce){.ntx,.ntx *,.ntx::before,.emo .ch,.emo .tro,.emp i,.rays,.earn .coin,.nbadge,.coins.can{animation:none!important}}
 
+b:has(> .ntx),h1:has(> .ntx){overflow:visible!important}.pwin h1 .ntx{font-size:.7em}.pslot b .ntx,.prow b .ntx{margin:2px 0 4px}
 /* ---- admin-only name tags ---- */
 .fxo{position:absolute;pointer-events:none}
 /* Hollow Purple: red and blue fly in from both sides, collide, and blow out a purple shockwave */
@@ -2399,7 +2400,7 @@ function drawLobby(){
   R.innerHTML=`<div class="pcode"><small>ROOM CODE</small><b>${esc(st.code)}</b><button class="chipbtn" id="pCopy">Copy code</button></div>
    ${host?`<div class="seg"><button data-pub="0" class="${st.public?'':'on'}">🔒 Private</button><button data-pub="1" class="${st.public?'on':''}">🌎 Public</button></div>`:`<p class="dim center">${st.public?'Public room: anyone can join from the room list.':'Private room: friends join with the code.'}</p>`}
    ${setHTML(st,host)}
-   <div class="pslots">${Array.from({length:6},(_,i)=>{const m=st.members[i];return m?`<div class="pslot ${m.name===st.me?'me':''}">${charSVG(eqOf(m.equipped))}<b>${m.host?'👑 ':''}${esc(m.name)}</b>${host&&!m.host?`<button class="kick" data-kick="${esc(m.name)}" aria-label="Kick ${esc(m.name)}">×</button>`:''}</div>`:`<div class="pslot empty"><span>open seat</span></div>`}).join('')}</div>
+   <div class="pslots">${Array.from({length:6},(_,i)=>{const m=st.members[i];return m?`<div class="pslot ${m.name===st.me?'me':''}">${charSVG(eqOf(m.equipped))}<b>${m.host?'👑 ':''}${nameTag(m.name,eqOf(m.equipped).tag)}</b>${host&&!m.host?`<button class="kick" data-kick="${esc(m.name)}" aria-label="Kick ${esc(m.name)}">×</button>`:''}</div>`:`<div class="pslot empty"><span>open seat</span></div>`}).join('')}</div>
    ${host?`<button class="big" id="pStart" ${n<2?'disabled':''}>${n<2?'Need 2+ players':'Start game'} (${n}/6)</button>`:`<p class="center pwait">Waiting for <b>${esc(st.host)}</b> to start… (${n}/6)</p>`}
    <div class="center"><button class="chipbtn" id="pLeave">Leave room</button></div>${partyRules()}`;
   $('#pCopy').onclick=()=>{try{navigator.clipboard.writeText(st.code)}catch(e){}$('#pCopy').textContent='Copied!'};
@@ -2452,7 +2453,7 @@ function drawTable(prev){
   if($('#ptPrompt').textContent!==P){$('#ptPrompt').textContent=P;const pr=$('#ptPrompt');pr.classList.remove('new');void pr.offsetWidth;pr.classList.add('new')}
   $('#ptSaid').innerHTML=st.said.slice().reverse().slice(0,10).map(s=>`<span style="--c:${TIERS[s.ti].c}">${esc(s.name)}</span>`).join('')+(st.said.length>10?`<span class="more">+${st.said.length-10}</span>`:'');
   $('#ptSeats').innerHTML=pl.map(m=>{const p=PT.pos[m.name];return `<div class="pseat ${m.alive?'':'dead'} ${m.name===st.turn?'hold':''} ${m.name===st.me?'me':''} ${m.name===st.victim?'vic':''}" style="left:${p.x}%;top:${p.y}%" data-who="${esc(m.name)}">
-     ${charSVG(eqOf(m.equipped),'idle')}<b>${m.alive?'':'👻 '}${esc(m.name)}</b>${m.alive?hearts(m.hearts):'<span class="hrts out">spectating</span>'}${c.earn&&m.alive?`<i class="bone" title="${m.bone}/${m.need||100} bones to an extra heart"><i style="width:${Math.min(100,100*m.bone/(m.need||100))}%"></i></i>`:''}</div>`}).join('');
+     ${charSVG(eqOf(m.equipped),'idle')}<b>${m.alive?'':'👻 '}${nameTag(m.name,eqOf(m.equipped).tag)}</b>${m.alive?hearts(m.hearts):'<span class="hrts out">spectating</span>'}${c.earn&&m.alive?`<i class="bone" title="${m.bone}/${m.need||100} bones to an extra heart"><i style="width:${Math.min(100,100*m.bone/(m.need||100))}%"></i></i>`:''}</div>`}).join('');
   const h=PT.pos[st.turn],d=$('#ptDawg');
   if(h){d.style.left=(50+(h.x-50)*.22)+'%';d.style.top=(50+(h.y-50)*.22)+'%'}
   const watch=st.members.filter(m=>!m.playing);
@@ -2530,8 +2531,8 @@ function drawDone(){
   const st=PT.st,R=$('#pRoom'),host=isHost();
   const pl=st.members.filter(m=>m.playing).sort((a,b)=>(b.out_order||0)-(a.out_order||0)),w=pl[0];
   const place=i=>['🥇','🥈','🥉'][i]||`#${i+1}`;
-  R.innerHTML=`<div class="pwin">${w?charSVG(eqOf(w.equipped),'idle')+`<div><small>WINNER</small><h1>${esc(st.winner||w.name)}</h1><p>Last digger standing${w.best_name?` · rarest answer: <b style="color:${TIERS[w.best_ti].c}">${esc(w.best_name)}</b>`:''}</p></div>`:'<h1>Game over</h1>'}</div>
-   <div class="pstand">${pl.map((m,i)=>`<div class="prow ${m.name===st.me?'me':''}"><span class="pl">${place(i)}</span>${charSVG(eqOf(m.equipped))}<div><b>${esc(m.name)}</b><small>${m.answers} answer${m.answers===1?'':'s'} · ${fmt(m.points)} pts${m.best_name?` · rarest: <span style="color:${TIERS[m.best_ti].c}">${esc(m.best_name)}</span>`:''}</small></div></div>`).join('')}</div>
+  R.innerHTML=`<div class="pwin">${w?charSVG(eqOf(w.equipped),'idle')+`<div><small>WINNER</small><h1>${nameTag(st.winner||w.name,eqOf(w.equipped).tag)}</h1><p>Last digger standing${w.best_name?` · rarest answer: <b style="color:${TIERS[w.best_ti].c}">${esc(w.best_name)}</b>`:''}</p></div>`:'<h1>Game over</h1>'}</div>
+   <div class="pstand">${pl.map((m,i)=>`<div class="prow ${m.name===st.me?'me':''}"><span class="pl">${place(i)}</span>${charSVG(eqOf(m.equipped))}<div><b>${nameTag(m.name,eqOf(m.equipped).tag)}</b><small>${m.answers} answer${m.answers===1?'':'s'} · ${fmt(m.points)} pts${m.best_name?` · rarest: <span style="color:${TIERS[m.best_ti].c}">${esc(m.best_name)}</span>`:''}</small></div></div>`).join('')}</div>
    ${st.members.some(m=>!m.playing)?`<p class="dim center">Joined during the game: ${st.members.filter(m=>!m.playing).map(m=>esc(m.name)).join(', ')} · they're in next round</p>`:''}
    ${setHTML(st,host)}
    ${host?`<button class="big" id="pStart" ${st.members.length<2?'disabled':''}>${st.members.length<2?'Need 2+ players':'↻ Run it back'}</button>`:`<p class="center pwait">Waiting for <b>${esc(st.host)}</b> to run it back…</p>`}
@@ -2673,7 +2674,7 @@ async function renderOnline(){
   const cnt={};rows.forEach(r=>{const k=(PLACE[r.place]||[,r.place])[1];cnt[k]=(cnt[k]||0)+1});
   L.innerHTML=`<p class="dim small">${rows.length} online right now · ${rows.filter(r=>r.username).length} signed in${rows.length?' · '+Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${n} ${k.toLowerCase()}`).join(' · '):''} · updates every 5s</p>
    ${rows.length?rows.map(r=>{const [ic,lab]=PLACE[r.place]||['❔',r.place];return `<div class="plrow onl${r.username?'':' guest'}">${charSVG(r.username?safeEq(r.equipped):DEF_EQ)}
-    <div class="plinfo"><b>${r.username?esc(r.username):`Guest #${esc(r.tag)}`}</b>${r.banned?'<span class="pill bad">banned</span>':''}${!r.username?'<span class="pill dim">not signed in</span>':''}
+    <div class="plinfo"><b>${r.username?nameTag(r.username,safeEq(r.equipped).tag):`Guest #${esc(r.tag)}`}</b>${r.banned?'<span class="pill bad">banned</span>':''}${!r.username?'<span class="pill dim">not signed in</span>':''}
     <small><span class="doing">${ic} ${esc(lab)}</span>${r.detail?` · ${esc(r.detail)}`:''} · for ${agoS(r.since)}${r.seen>20?` · last ping ${r.seen}s ago`:''}</small></div></div>`}).join(''):'<p class="dim">Nobody else is online right now.</p>'}`;
 }
 setInterval(()=>{const pg=$('#pgPlayers');if(ADMIN&&pg&&pg.classList.contains('on')&&plTab==='online'&&!document.hidden)renderOnline()},5000);
