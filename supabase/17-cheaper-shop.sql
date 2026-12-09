@@ -8,7 +8,7 @@ from (values
   ('fan', 540),
   ('skeleton', 960),
   ('gym', 420),
-  ('robot', 750),
+  ('robot', 600),
   ('lab', 600),
   ('astro', 1080),
   ('night', 480),
