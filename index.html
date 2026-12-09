@@ -709,9 +709,9 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 .cctop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cctop .coin{width:30px;height:30px}.cctop>b{font:400 28px Bungee;color:var(--gold)}.cctop span{color:#f3e4d2;font-weight:600}
 .coincard p{margin:8px 0 6px;color:#f3e4d2;font-weight:600}
 .ccrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.ccit{--a:#5d6675;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:0;border-radius:10px;background:linear-gradient(var(--a),color-mix(in srgb,var(--a) 40%,#000));color:#fff;font:inherit;cursor:pointer;min-width:0}
-.ccit.r1{--a:#3fa83a}.ccit.r2{--a:#2f8de4}.ccit.r3{--a:#a24ee6}.ccit.r4{--a:#ee8a2a}
-.ccit .ch{height:64px;width:auto}.ccit .nt{font:800 14px Outfit;margin:18px 0}.ccit small{font-weight:800;font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ccit span{display:flex;gap:3px;align-items:center;font:400 12px Bungee}.ccit span .coin{width:13px;height:13px}
+.ccit{--a:#8a93a3;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px 9px;border:1px solid color-mix(in srgb,var(--a) 40%,transparent);border-radius:12px;background:radial-gradient(110% 75% at 50% 0%,color-mix(in srgb,var(--a) 26%,transparent),transparent 72%),#ffffff08;color:#fff;font:inherit;cursor:pointer;min-width:0;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s}.ccit::after{content:'';position:absolute;left:18%;right:18%;top:0;height:2px;border-radius:0 0 2px 2px;background:var(--a);box-shadow:0 0 10px var(--a)}.ccit:hover,.ccit:focus-visible{transform:translateY(-2px);border-color:var(--a);box-shadow:0 6px 18px -8px var(--a)}.ccit em{font:700 9.5px Outfit;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--a) 75%,#fff)}
+.ccit.r1{--a:#4cc046}.ccit.r2{--a:#2f8de4}.ccit.r3{--a:#a24ee6}.ccit.r4{--a:#ee8a2a}
+.ccit .ch{height:64px;width:auto}.ccit .nt{font:800 14px Outfit;margin:14px 0 12px}.ccit small{font-weight:800;font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ccit span{display:flex;gap:3px;align-items:center;font:400 12px Bungee}.ccit span .coin{width:13px;height:13px}
 .coincard .big{width:100%}
 .coinhint{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--gold)}.coinhint .coin{width:16px;height:16px;flex:none}
 
@@ -1722,7 +1722,7 @@ const ITEMS={
  calc:{k:'tool',n:'Graphing Calculator',p:270,g:3},
  crystal:{k:'tool',n:'Crystal Pick',p:900,g:3},
  plain:{k:'tag',n:'Plain name',p:0,g:-2},
- tag_c_red:{k:'tag',n:'Red',p:100,g:-1,c:'#ff5a5a'},
+ tag_c_red:{k:'tag',n:'Red',p:100,g:-1,c:'#ff2626'},
  tag_c_orange:{k:'tag',n:'Orange',p:100,g:-1,c:'#ff8a2a'},
  tag_c_yellow:{k:'tag',n:'Yellow',p:100,g:-1,c:'#ffd23d'},
  tag_c_lime:{k:'tag',n:'Lime',p:100,g:-1,c:'#b8f53d'},
@@ -1737,7 +1737,7 @@ const ITEMS={
  tag_c_brown:{k:'tag',n:'Brown',p:100,g:-1,c:'#c98d5b'},
  tag_blue:{k:'tag',n:'Bulldog Blue',p:200,g:-5,gr:'linear-gradient(90deg,#4f6dff,#7dd3ff)'},
  tag_green:{k:'tag',n:'Bulldog Green',p:200,g:-5,gr:'linear-gradient(90deg,#1fa85a,#9dff8a)'},
- tag_red:{k:'tag',n:'Crimson',p:200,g:-5,gr:'linear-gradient(90deg,#d01a3a,#ff7a6a)'},
+ tag_red:{k:'tag',n:'Crimson',p:200,g:-5,gr:'linear-gradient(90deg,#c8102e,#ff1f45,#d4142f)'},
  tag_orange:{k:'tag',n:'Traffic Cone',p:240,g:-5,gr:'linear-gradient(90deg,#ff5a1f,#ffc23d)'},
  tag_pink:{k:'tag',n:'Bubblegum',p:240,g:-5,gr:'linear-gradient(90deg,#ff5fbf,#ffb3e6,#c88cff)'},
  tag_purple:{k:'tag',n:'Grape Soda',p:240,g:-5,gr:'linear-gradient(90deg,#7a3cff,#d08cff)'},
@@ -2232,7 +2232,7 @@ async function postScore(){
 /* after a posted daily: what your new coins can buy */
 function coinCard(earned){
   const bal=PROF?PROF.coins:0,aff=affordable().sort((a,b)=>priceOf(b)-priceOf(a)),next=stockList().filter(id=>!owns(id)&&priceOf(id)>bal).sort((a,b)=>priceOf(a)-priceOf(b))[0];
-  const mini=id=>`<button type="button" class="ccit r${rarity(ITEMS[id].p)}" data-item="${id}">${ITEMS[id].k==='tag'?nameTag(ME?ME.username:'you',id):charSVG(tryOn(id))}<small>${esc(ITEMS[id].n)}</small><span>${COIN}${fmt(priceOf(id))}</span></button>`;
+  const mini=id=>`<button type="button" class="ccit r${rarity(ITEMS[id].p)}" data-item="${id}">${ITEMS[id].k==='tag'?nameTag(ME?ME.username:'you',id):charSVG(tryOn(id))}<small>${esc(ITEMS[id].n)}</small><em>${RAR[rarity(ITEMS[id].p)]}</em><span>${COIN}${fmt(priceOf(id))}</span></button>`;
   return `<div class="coincard"><div class="cctop">${COIN}<b>+${fmt(earned)}</b><span>coins banked · you have <b>${fmt(bal)}</b></span></div>
    ${aff.length?`<p>That's enough for <b>${aff.length} ${aff.length===1?'item':'items'}</b> in the shop right now:</p><div class="ccrow">${aff.slice(0,3).map(mini).join('')}</div>`:next?`<p><b>${fmt(priceOf(next)-bal)}</b> more coins until <b>${esc(ITEMS[next].n)}</b>.</p><div class="gbar"><i style="width:${Math.min(100,bal/priceOf(next)*100).toFixed(1)}%"></i></div>`:''}
    <button class="big sm" id="ccShop">Spend coins in the shop →</button></div>`;
