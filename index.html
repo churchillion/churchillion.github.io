@@ -168,6 +168,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lb li em{font:400 15px Bungee;font-style:normal;color:#fff;white-space:nowrap}
 .lb li.me{background:#ffc83d1c;border-radius:8px}
 .big.alt{background:#ffffff1f;color:#f3e4d2;box-shadow:0 6px 0 #0006}
+.botm{margin-left:4px;font-size:10px;font-style:normal;opacity:.4;filter:grayscale(.5);vertical-align:1px}.pod .botm{margin:1px 0 0}
 .tag{margin-left:6px;padding:1px 6px;border-radius:5px;background:#ffffff1a;font:600 11px Outfit;color:var(--dim);vertical-align:2px}
 .post{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#ffffff0d;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .daystat{font:600 14px Outfit;color:#e9d3b8;text-align:center}
@@ -1721,14 +1722,27 @@ const ITEMS={
  calc:{k:'tool',n:'Graphing Calculator',p:270,g:3},
  crystal:{k:'tool',n:'Crystal Pick',p:900,g:3},
  plain:{k:'tag',n:'Plain name',p:0,g:-2},
- tag_blue:{k:'tag',n:'Bulldog Blue',p:150,g:-5,c:'#7d9bff'},
- tag_green:{k:'tag',n:'Bulldog Green',p:150,g:-5,c:'#3bd16f'},
- tag_red:{k:'tag',n:'Crimson',p:150,g:-5,c:'#ff5a5a'},
- tag_orange:{k:'tag',n:'Traffic Cone',p:180,g:-5,c:'#ff8a2a'},
- tag_pink:{k:'tag',n:'Bubblegum',p:180,g:-5,c:'#ff6fc8'},
- tag_purple:{k:'tag',n:'Grape Soda',p:180,g:-5,c:'#b88cff'},
- tag_teal:{k:'tag',n:'Pool Day',p:210,g:-5,c:'#3fe0d0'},
- tag_lime:{k:'tag',n:'Highlighter',p:210,g:-5,c:'#d6ff3d'},
+ tag_c_red:{k:'tag',n:'Red',p:100,g:-1,c:'#ff5a5a'},
+ tag_c_orange:{k:'tag',n:'Orange',p:100,g:-1,c:'#ff8a2a'},
+ tag_c_yellow:{k:'tag',n:'Yellow',p:100,g:-1,c:'#ffd23d'},
+ tag_c_lime:{k:'tag',n:'Lime',p:100,g:-1,c:'#b8f53d'},
+ tag_c_green:{k:'tag',n:'Green',p:100,g:-1,c:'#3bd16f'},
+ tag_c_teal:{k:'tag',n:'Teal',p:100,g:-1,c:'#3fe0d0'},
+ tag_c_sky:{k:'tag',n:'Sky Blue',p:100,g:-1,c:'#5cc8ff'},
+ tag_c_blue:{k:'tag',n:'Blue',p:100,g:-1,c:'#7d9bff'},
+ tag_c_purple:{k:'tag',n:'Purple',p:100,g:-1,c:'#b88cff'},
+ tag_c_pink:{k:'tag',n:'Pink',p:100,g:-1,c:'#ff6fc8'},
+ tag_c_white:{k:'tag',n:'White',p:100,g:-1,c:'#f4f4f6'},
+ tag_c_silver:{k:'tag',n:'Silver',p:100,g:-1,c:'#b8bcc6'},
+ tag_c_brown:{k:'tag',n:'Brown',p:100,g:-1,c:'#c98d5b'},
+ tag_blue:{k:'tag',n:'Bulldog Blue',p:200,g:-5,gr:'linear-gradient(90deg,#4f6dff,#7dd3ff)'},
+ tag_green:{k:'tag',n:'Bulldog Green',p:200,g:-5,gr:'linear-gradient(90deg,#1fa85a,#9dff8a)'},
+ tag_red:{k:'tag',n:'Crimson',p:200,g:-5,gr:'linear-gradient(90deg,#d01a3a,#ff7a6a)'},
+ tag_orange:{k:'tag',n:'Traffic Cone',p:240,g:-5,gr:'linear-gradient(90deg,#ff5a1f,#ffc23d)'},
+ tag_pink:{k:'tag',n:'Bubblegum',p:240,g:-5,gr:'linear-gradient(90deg,#ff5fbf,#ffb3e6,#c88cff)'},
+ tag_purple:{k:'tag',n:'Grape Soda',p:240,g:-5,gr:'linear-gradient(90deg,#7a3cff,#d08cff)'},
+ tag_teal:{k:'tag',n:'Pool Day',p:270,g:-5,gr:'linear-gradient(90deg,#2ab7ff,#3fe0d0,#b8fff4)'},
+ tag_lime:{k:'tag',n:'Highlighter',p:270,g:-5,gr:'linear-gradient(90deg,#d6ff3d,#3dffb8)'},
  tag_chrome:{k:'tag',n:'Chrome',p:300,g:-5,gr:'linear-gradient(180deg,#fff,#aab2be 48%,#f1f4f8 54%,#7c8592)'},
  tag_school:{k:'tag',n:'School Spirit',p:360,g:-5,gr:'linear-gradient(90deg,#7d9bff,#3bd16f)'},
  tag_sunset:{k:'tag',n:'Sunset',p:360,g:-5,gr:'linear-gradient(90deg,#ffd23d,#ff6a3d,#ff4fb0)'},
@@ -1996,7 +2010,7 @@ function botsFor(day){
     while(s>250){const i=tiers.indexOf(Math.max(...tiers));s-=TIERS[tiers[i]].pts-TIERS[tiers[i]-1].pts;tiers[i]--}
     const eq={skin:pick(byKind('skin')),hat:pick(byKind('hat')),tool:pick(byKind('tool'))};
     let h=DAYNUM(day)*977;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;const tr=rng(h),x=tr(),tags=byKind('tag').filter(id=>id!=='plain');
-    eq.tag=x<.3?pick2(tags.filter(id=>ITEMS[id].p<1000),tr):x<.36?pick2(tags.filter(id=>ITEMS[id].fx),tr):'plain';const em=pick2(Object.keys(ITEMS).filter(id=>ITEMS[id].k==='emote'&&id!=='noemote'),tr);eq.emote=TOY.emotes?em:'noemote';
+    eq.tag=pick2(tags.filter(id=>rarity(ITEMS[id].p)===(x<.6?0:1)),tr);const em=pick2(Object.keys(ITEMS).filter(id=>ITEMS[id].k==='emote'&&id!=='noemote'),tr);eq.emote=TOY.emotes?em:'noemote';
     return {username:n,score:s,bot:true,tiers,equipped:eq}});
 }
 const dayShift=(k,d)=>{const [y,m,dd]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd+d)).toISOString().slice(0,10)};
@@ -2018,11 +2032,11 @@ async function renderLb(){
   if(day!==lbKey())return;
   const rows=[...real,...botsFor(day)].sort((a,b)=>b.score-a.score||(a.bot?1:0)-(b.bot?1:0)),isMe=r=>ME&&!r.bot&&r.username===ME.username;
   const peek=day!==TODAY||doneToday();
-  const podium=[1,0,2].map(i=>{const r=rows[i];if(!r)return '<div></div>';return `<button type="button" class="pod p${i+1} ${isMe(r)?'me':''} ${peek?'peek':''}" data-top="${i}" ${peek?`aria-label="See ${esc(r.username)}'s answers"`:'disabled'}>${emoteChar(isMe(r)?EQ():safeEq(r.equipped))}<b>${nameTag(r.username,(isMe(r)?EQ():safeEq(r.equipped)).tag)}</b>${r.bot?'<i class="tag">bot</i>':''}<em>${r.score}</em><div class="step"><span>${i+1}</span></div></button>`}).join('');
+  const podium=[1,0,2].map(i=>{const r=rows[i];if(!r)return '<div></div>';return `<button type="button" class="pod p${i+1} ${isMe(r)?'me':''} ${peek?'peek':''}" data-top="${i}" ${peek?`aria-label="See ${esc(r.username)}'s answers"`:'disabled'}>${emoteChar(isMe(r)?EQ():safeEq(r.equipped))}<b>${nameTag(r.username,(isMe(r)?EQ():safeEq(r.equipped)).tag)}</b>${r.bot?'<i class="botm" title="Bot" aria-label="bot">🤖</i>':''}<em>${r.score}</em><div class="step"><span>${i+1}</span></div></button>`}).join('');
   const myIdx=rows.findIndex(isMe);
   $('#lbMain').innerHTML=`<p class="cheatnote">Cheating to get a higher score is discouraged.</p><div class="podium">${podium}</div>
    <p class="dim center small tophint">${rows.length?peek?'Tap someone on the podium to see their answers':"Finish today's dig to see the top 3's answers":''}</p><div id="topAns"></div>
-   <ol class="lb" start="4">${rows.slice(3).map((r,i)=>`<li class="${isMe(r)?'me':''}"><b>${i+4}</b><span>${nameTag(r.username,(isMe(r)?EQ():safeEq(r.equipped)).tag)}${r.bot?'<i class="tag">bot</i>':''}</span><em>${r.score}</em></li>`).join('')}</ol>
+   <ol class="lb" start="4">${rows.slice(3).map((r,i)=>`<li class="${isMe(r)?'me':''}"><b>${i+4}</b><span>${nameTag(r.username,(isMe(r)?EQ():safeEq(r.equipped)).tag)}${r.bot?'<i class="botm" title="Bot" aria-label="bot">🤖</i>':''}</span><em>${r.score}</em></li>`).join('')}</ol>
    ${ME&&myIdx<0&&isT?`<p class="dim center">Finish today's daily dig and your score lands here automatically.</p>`:''}
    <p class="dim center small">${real.length} real ${real.length===1?'player':'players'} · bot accounts are labeled${note?' · '+note:''}</p>`;
   if(peek)$('#lbMain').querySelectorAll('[data-top]').forEach(b=>b.onclick=()=>showTop(day,rows[+b.dataset.top],+b.dataset.top,isMe(rows[+b.dataset.top])));
@@ -2049,7 +2063,7 @@ async function showTop(day,r,rank,me){
     if(topOpen!==key)return;
   }
   const ps=DAILY[day].map(prepP);
-  box.innerHTML=`<div class="topans"><div class="tah">${charSVG(me?EQ():safeEq(r.equipped))}<div><b>${nameTag(r.username,(me?EQ():safeEq(r.equipped)).tag)}</b>${r.bot?'<i class="tag">bot</i>':''}<small>#${rank+1} · ${r.score} pts</small></div><button type="button" class="tax" aria-label="Close">×</button></div>
+  box.innerHTML=`<div class="topans"><div class="tah">${charSVG(me?EQ():safeEq(r.equipped))}<div><b>${nameTag(r.username,(me?EQ():safeEq(r.equipped)).tag)}</b>${r.bot?'<i class="botm" title="Bot" aria-label="bot">🤖</i>':''}<small>#${rank+1} · ${r.score} pts</small></div><button type="button" class="tax" aria-label="Close">×</button></div>
    ${err?`<p class="dim center">${esc(err)}</p>`:ps.map((P,i)=>{const a=ans[i],hit=a?P.map.get(norm(a)):null,t=hit?hit.ti:-1,c=t>=0?TIERS[t].c:'#9a96a0';
      return `<div class="tar"><span class="n">${i+1}</span><span><span class="tq">${esc(P.p)}</span><span class="ta" style="color:${a?c:'var(--dim)'}">${a?esc(a):'(missed)'}</span></span><span class="tp" style="color:${c}">${t>=0?ICON[t](c).replace('<svg','<svg width="16" height="16"')+TIERS[t].pts:a?'':'0'}</span></div>`}).join('')}</div>`;
   box.querySelector('.tax').onclick=()=>showTop(day,r,rank,me);
@@ -2118,7 +2132,7 @@ function renderShop(msg=''){
    ${SHOP_OFF?'<p class="err center">The shop is still being set up. Check back soon.</p>':''}${msg?`<p class="err center">${esc(msg)}</p>`:''}
    ${shopSec('FEATURED ITEMS',untilRestock(),feat.map((id,i)=>card(id,{wide:i<2&&feat.length>2})).join('')+rest.map(id=>card(id)).join(''),'feat')}
    ${daily.length?shopSec('DAILY ITEMS',untilReset(),daily.map(id=>card(id)).join('')):ONLINE&&!SHOPT?'<p class="dim center">Loading today\'s items…</p>':''}
-   ${shopSec('ALWAYS IN STOCK','',card('jake',{wide:true}))}
+   ${shopSec('ALWAYS IN STOCK','',card('jake',{wide:true})+Object.keys(ITEMS).filter(id=>ITEMS[id].g===-1&&id!=='jake').map(id=>card(id)).join(''))}
    ${TOY.emotes?shopSec('VICTORY POSES · ADMIN PREVIEW','',Object.keys(ITEMS).filter(id=>ITEMS[id].k==='emote'&&id!=='noemote').map(id=>card(id)).join(''),'adm'):''}
    <p class="cosnote">Every item is cosmetic only and gives no advantage in the dig.</p>`;
   wireSignup(B);

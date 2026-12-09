@@ -12,6 +12,7 @@
 - No daily digs on weekends: the Daily dig button gets construction tape and shows the next weekday. Dig numbers (`DAYNUM`) count weekdays only.
 - Shop prices were cut 40% in `supabase/17-cheaper-shop.sql`; rarity thresholds in `rarity()` were scaled to match, so prices and the database must stay in sync.
 - Item groups: -2 default, -3 free with an account, -4 secret (never sold, admin-only via the player list or admin panel), -1 always in stock, 0..3 weekly rotation, -5 daily rotation (3 a day, picked by `_shop_daily()`). `shop_today()` also picks a daily deal: one rotated-out item at 25% off.
+- Name tags: common tags are plain colors (`c`), 100 coins, always in stock (grp -1, `tag_c_*`, `supabase/19-basic-tags.sql`). Every tag in the daily/weekly rotation is uncommon or higher (gradient `gr` or animated `fx`). Bots wear a random common or uncommon tag and get a faint 🤖 (`.botm`) after their name.
 - Item kinds: skin, hat, tool, tag (name tags, drawn by `nameTag()` on the leaderboard/podium/locker), emote.
 - Secret admin-only name tags (grp -4): Hollow Purple, Super Saiyan, The Upside Down (`supabase/15-admin-tags.sql`). Admins give them to themselves from the admin panel item list.
 - Victory poses (kind `emote`, grp -4) are never sold. An admin gives one with the per-player Give/Take in the admin Players list (or `admin_give`). The locker's "Victory poses" tab only shows up for people who own one, and an equipped pose plays on the podium for everyone. The admin "All victory poses" toy previews every pose locally.
