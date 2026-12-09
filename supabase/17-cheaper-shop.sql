@@ -1,4 +1,5 @@
--- Churchillion update 17: everything in the shop is 40% cheaper (rounded to the nearest 10 coins).
+-- Churchillion update 17: everything in the shop is 40% cheaper (rounded to the nearest 10 coins),
+-- a few hand-set prices, and Spider-Verse goes on sale.
 -- Run AFTER 16-more-admin-tags.sql: Supabase → SQL Editor → New query → paste this whole file → Run. Safe to run again.
 
 update public.items i set price = v.price
@@ -7,7 +8,7 @@ from (values
   ('fan', 540),
   ('skeleton', 960),
   ('gym', 420),
-  ('robot', 900),
+  ('robot', 750),
   ('lab', 600),
   ('astro', 1080),
   ('night', 480),
@@ -46,14 +47,17 @@ from (values
   ('tag_sunset', 360),
   ('tag_gold', 900),
   ('tag_toxic', 1080),
-  ('tag_icy', 1320),
-  ('tag_neon', 720),
+  ('tag_icy', 1250),
+  ('tag_neon', 650),
   ('tag_lava', 1320),
   ('tag_zap', 1080),
   ('tag_galaxy', 1500),
   ('tag_rgb', 1800)
 ) as v(id, price)
 where i.id = v.id;
+
+-- Spider-Verse leaves the admin-only list and joins the weekly shop (same week as Frostbite) as an epic tag.
+update public.items set price = 1250, grp = 1 where id = 'tag_spidey';
 
 ------------------------------------------------------------------ permissions
 revoke execute on all functions in schema public from public, anon, authenticated;
