@@ -16,6 +16,7 @@
 - Secret admin-only name tags (grp -4): Hollow Purple, Super Saiyan, The Upside Down (`supabase/15-admin-tags.sql`). Admins give them to themselves from the admin panel item list.
 - Victory poses (kind `emote`, grp -4) are never sold. An admin gives one with the per-player Give/Take in the admin Players list (or `admin_give`). The locker's "Victory poses" tab only shows up for people who own one, and an equipped pose plays on the podium for everyone. The admin "All victory poses" toy previews every pose locally.
 - More admin-only tags (`supabase/16-more-admin-tags.sql`): Infinite Void, Bankai, Sharingan, Kamehameha, Gear 5, Avatar State, The Matrix, Lightsaber, Nether Portal. Spider-Verse was moved into the shop (weekly group 1, 1,250 coins) by migration 17.
+- Third set of admin-only tags (`supabase/18-admin-tags-3.sql`): Supernova, Prism, Aurora, Event Horizon, Holo Foil, Light Cycle.
 - Dawg Party: players can pre-type while waiting. The input is shown to every living player. Enter does nothing until it's their turn; the text stays in the box so they can send it right away.
 
 ## Writing prompts

@@ -915,6 +915,61 @@ b:has(> .ntx),h1:has(> .ntx){overflow:visible!important}.pwin h1 .ntx{font-size:
 .fx-nether .ntp i:nth-child(3n){background:#f0d0ff;width:2px;height:2px}.fx-nether .ntp i:nth-child(3n+1){background:#7a2fd0}
 @keyframes nfloat{0%{transform:translate(0,0);opacity:0}15%{opacity:1}70%{opacity:.85}100%{transform:translate(calc(var(--dx) * 1.5em),calc(var(--dy) * 1.1em - .5em));opacity:0}}
 @media (prefers-reduced-motion:reduce){.fx-sharingan::before,.fx-sharingan::after,.fx-kame::before,.fx-gear5::before,.fx-saber .fxo,.ntt b,.ntp i b{animation:none!important}}
+/* ---- admin tags, set 3 ---- */
+@property --cy{syntax:'<angle>';inherits:false;initial-value:0deg}
+/* Supernova */
+.fx-nova{color:#fff;background:radial-gradient(circle at 50% 50%,#2a1300,#0b0612 72%);box-shadow:0 0 0 1.5px #ffb347,0 0 14px #ff7b0099;text-shadow:0 0 2px #000,0 0 8px #ffb347;animation:nbuild 4s ease-in infinite}
+@keyframes nbuild{0%{box-shadow:0 0 0 1.5px #ffb347,0 0 10px #ff7b0066}58%{box-shadow:0 0 0 2px #ffe0a0,0 0 26px #ff9a2acc,inset 0 0 14px #ff7b0088}63%{box-shadow:0 0 0 1px #ffb347,0 0 6px #ff7b0044}66%{box-shadow:0 0 0 2.5px #fff,0 0 40px #fff2c0}100%{box-shadow:0 0 0 1.5px #ffb347,0 0 10px #ff7b0066}}
+.fx-nova .ntp{overflow:visible}
+.fx-nova .ntp::before{content:'';position:absolute;left:50%;top:50%;width:.7em;height:.7em;margin:-.35em;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,#ffd27a 45%,#ff7b0000 72%);animation:nstar 4s ease-in infinite}
+@keyframes nstar{0%{transform:scale(.5);opacity:.8}55%{transform:scale(1.6);opacity:1}62%{transform:scale(.15);opacity:1}64%{transform:scale(4.5);opacity:1}82%{transform:scale(6);opacity:0}100%{transform:scale(.5);opacity:.8}}
+.fx-nova .ntp::after{content:'';position:absolute;left:50%;top:50%;width:9em;height:9em;margin:-4.5em;border-radius:50%;background:repeating-conic-gradient(#ffe6b0 0 2deg,#0000 2deg 15deg);-webkit-mask:radial-gradient(circle,#000 8%,#0000 60%);mask:radial-gradient(circle,#000 8%,#0000 60%);opacity:0;animation:nrays 4s ease-out infinite}
+@keyframes nrays{0%,62%{opacity:0;transform:rotate(0) scale(.3)}65%{opacity:.9}90%,100%{opacity:0;transform:rotate(25deg) scale(1)}}
+.fx-nova .fxo{left:50%;top:50%;width:1em;height:1em;margin:-.5em;border-radius:50%;border:2px solid #fff3d6;box-shadow:0 0 10px #ffb347,inset 0 0 8px #ff7b00;opacity:0;animation:nwave2 4s ease-out infinite}
+@keyframes nwave2{0%,63%{transform:scale(.2);opacity:0}64%{opacity:1}95%,100%{transform:scale(9);opacity:0}}
+.fx-nova .ntp i{left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:#fff1c8;box-shadow:0 0 4px #ffb347;opacity:0;animation:ndebris 4s ease-out infinite}
+@keyframes ndebris{0%,63%{transform:translate(0,0);opacity:0}64%{opacity:1}100%{transform:translate(calc(var(--dx) * 3.5em),calc(var(--dy) * 1.8em));opacity:0}}
+.fx-nova .ntt{animation:nflash 4s linear infinite}@keyframes nflash{0%,62%,78%,100%{filter:none}64%{filter:brightness(2.2) drop-shadow(0 0 8px #fff)}}
+/* Prism */
+.fx-prism{color:#fff;background:linear-gradient(135deg,#ffffff1c,#ffffff05 45%,#ffffff14),#0e1020;box-shadow:inset 0 0 0 1px #ffffff55,inset 0 1px 0 #ffffffaa,0 0 16px #b5d6ff44}
+.fx-prism .ntt{background:linear-gradient(100deg,#fff 0 38%,#ff5f6d 42%,#ffc371 45%,#c6ff6d 48%,#5ff5ff 51%,#6d8bff 54%,#c46dff 57%,#fff 61% 100%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 4px #ffffff66);animation:psweep 3.6s linear infinite}
+@keyframes psweep{from{background-position:100% 0}to{background-position:-50% 0}}
+.fx-prism .fxo{inset:0;border-radius:inherit;overflow:hidden;z-index:0}
+.fx-prism .fxo::before{content:'';position:absolute;top:-50%;bottom:-50%;width:2.2em;left:-3em;background:linear-gradient(90deg,#0000,#ff5f6d55,#ffc37155,#c6ff6d55,#5ff5ff55,#6d8bff55,#c46dff55,#0000);transform:skewX(-25deg);filter:blur(2px);animation:pbeam 3.6s linear infinite}
+@keyframes pbeam{from{left:-3em}to{left:calc(100% + 3em)}}
+.fx-prism .ntp i{left:var(--x);top:var(--y);width:6px;height:6px;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:hue-rotate(calc(var(--i) * 60deg)) drop-shadow(0 0 2px #ff5f6d);opacity:0;animation:psprk 2.4s ease-in-out infinite;animation-delay:calc(var(--d) * -1)}
+@keyframes psprk{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(90deg);opacity:1}}
+/* Aurora */
+.fx-aurora{color:#fff;background:linear-gradient(#020812,#061a2a);box-shadow:0 0 0 1px #6dffc455,0 0 16px #3affb033;text-shadow:0 0 3px #001,0 0 10px #6dffc4}
+.fx-aurora .ntp::before,.fx-aurora .ntp::after{content:'';position:absolute;inset:-40% -30%;filter:blur(5px);mix-blend-mode:screen}
+.fx-aurora .ntp::before{background:radial-gradient(ellipse 22% 70% at 18% 75%,#3affb0,#0000 72%),radial-gradient(ellipse 18% 80% at 48% 70%,#2ad8ffdd,#0000 70%),radial-gradient(ellipse 22% 70% at 80% 78%,#3affb0dd,#0000 72%);animation:aur1 6s ease-in-out infinite alternate}
+.fx-aurora .ntp::after{background:radial-gradient(ellipse 20% 75% at 32% 72%,#9a6dffdd,#0000 72%),radial-gradient(ellipse 18% 70% at 66% 76%,#ff6dd9aa,#0000 70%);animation:aur2 7.5s ease-in-out infinite alternate}
+@keyframes aur1{0%{transform:translateX(-12%) skewX(-12deg) scaleY(.9)}100%{transform:translateX(12%) skewX(14deg) scaleY(1.15)}}
+@keyframes aur2{0%{transform:translateX(14%) skewX(10deg);opacity:.6}100%{transform:translateX(-14%) skewX(-14deg);opacity:1}}
+.fx-aurora .ntp i{z-index:1;left:var(--x);top:calc(var(--y) * .5);width:1.5px;height:1.5px;border-radius:50%;background:#fff;box-shadow:0 0 3px #fff;animation:atwk 2.2s ease-in-out infinite;animation-delay:calc(var(--d) * -1)}
+@keyframes atwk{50%{opacity:.15}}
+/* Event Horizon */
+.fx-bhole{color:#fff;background:radial-gradient(ellipse at 50% 50%,#160800,#000 70%);box-shadow:0 0 0 1px #ffb86b66,0 0 18px #ff8a3d44;text-shadow:0 0 3px #000,0 0 3px #000,0 0 10px #ffb86b}
+.fx-bhole .ntp::before{content:'';position:absolute;left:50%;top:50%;width:7em;height:7em;border-radius:50%;background:conic-gradient(#fff4d6,#ffb347,#ff5a00 25%,#3a0d00 45%,#ff6a00 60%,#ffd27a 80%,#fff4d6);-webkit-mask:radial-gradient(circle,#0000 30%,#000 34%,#000 52%,#0000 70%);mask:radial-gradient(circle,#0000 30%,#000 34%,#000 52%,#0000 70%);filter:blur(1px);animation:bdisk 2.6s linear infinite;opacity:.95}
+@keyframes bdisk{from{transform:translate(-50%,-50%) scaleY(.22) rotate(0)}to{transform:translate(-50%,-50%) scaleY(.22) rotate(360deg)}}
+.fx-bhole .ntp::after{content:'';position:absolute;left:50%;top:50%;width:1.25em;height:1.25em;margin:-.625em;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px #ffe6c0,0 0 8px 2px #ff9a4a,0 0 18px 4px #ff6a0066;animation:bpulse 2.6s ease-in-out infinite}
+@keyframes bpulse{50%{box-shadow:0 0 0 2px #fff2dc,0 0 12px 3px #ffb06a,0 0 24px 6px #ff6a0088}}
+.fx-bhole .ntp i{left:var(--x);top:var(--y);width:2px;height:2px;border-radius:50%;background:#ffe0b0;box-shadow:0 0 3px #ff9a4a;animation:bsuck 1.8s cubic-bezier(.6,0,1,1) infinite;animation-delay:calc(var(--d) * -1)}
+@keyframes bsuck{0%{opacity:0}20%{opacity:1}100%{left:50%;top:50%;opacity:0;transform:scale(.2)}}
+/* Holo Foil */
+.fx-holo{color:#2a1450;background:linear-gradient(115deg,#ff9ad5,#9ad8ff,#b9ff9a,#ffe39a,#d59aff,#ff9ad5) 0 0/400% 400%;box-shadow:0 0 0 1.5px #ffffffcc,0 0 16px #c8a8ff88;text-shadow:0 0 3px #fff,0 0 8px #ffffffaa;animation:hshift 6s linear infinite,htilt 4s ease-in-out infinite}
+@keyframes hshift{to{background-position:400% 400%}}
+@keyframes htilt{0%,100%{transform:perspective(220px) rotateY(-10deg) rotateX(3deg)}50%{transform:perspective(220px) rotateY(10deg) rotateX(-3deg)}}
+.fx-holo .ntp::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(60deg,#ffffff2a 0 1px,#0000 1px 4px),repeating-linear-gradient(-60deg,#ffffff1a 0 1px,#0000 1px 5px);mix-blend-mode:overlay}
+.fx-holo .ntp::after{content:'';position:absolute;top:-20%;bottom:-20%;width:40%;background:linear-gradient(90deg,#fff0,#ffffffcc,#fff0);transform:skewX(-20deg);animation:hglare 4s ease-in-out infinite}
+@keyframes hglare{0%,100%{left:-60%}50%{left:120%}}
+.fx-holo .ntp i{left:var(--x);top:var(--y);width:7px;height:7px;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:psprk 2s ease-in-out infinite;animation-delay:calc(var(--d) * -1)}
+/* Light Cycle */
+.fx-cycle{color:#e6fdff;border-radius:6px;background:linear-gradient(#00f0ff1c 1px,#0000 1px) 0 0/9px 9px,linear-gradient(90deg,#00f0ff1c 1px,#0000 1px) 0 0/9px 9px,linear-gradient(#020a14,#041624);box-shadow:0 0 0 1px #00f0ff33,0 0 14px #00b4ff33;text-shadow:0 0 4px #4ff8ff,0 0 12px #00b4ff;animation:cgrid 1.6s linear infinite}
+@keyframes cgrid{to{background-position:0 9px,9px 0,0 0}}
+.fx-cycle .fxo{inset:-2.5px;border-radius:8px;padding:2.5px;z-index:2;background:conic-gradient(from var(--cy),#0000 0 50%,#00f0ff44 66%,#7ffcff 83%,#fff 85%,#0000 85.5%),conic-gradient(from calc(var(--cy) + 180deg),#0000 0 50%,#ff8a1a44 66%,#ffc27a 83%,#fff 85%,#0000 85.5%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);filter:drop-shadow(0 0 3px #00f0ff) drop-shadow(0 0 2px #ff8a1a);animation:cyc 2.6s linear infinite}
+@keyframes cyc{to{--cy:360deg}}
+@media (prefers-reduced-motion:reduce){.fx-nova .ntp::before,.fx-nova .ntp::after,.fx-nova .fxo,.fx-bhole .ntp::before,.fx-holo,.fx-cycle .fxo,.fx-aurora .ntp::before,.fx-aurora .ntp::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1698,6 +1753,12 @@ const ITEMS={
  tag_matrix:{k:'tag',n:'The Matrix',p:99999,g:-4,fx:'matrix',d:'Green code rains down behind your name. Admin only: never sold.'},
  tag_saber:{k:'tag',n:'Lightsaber',p:99999,g:-4,fx:'saber',d:'A humming blade ignites under your name and switches color every time it relights. Admin only: never sold.'},
  tag_nether:{k:'tag',n:'Nether Portal',p:99999,g:-4,fx:'nether',d:'A swirling purple portal in an obsidian frame, with particles drifting out. Admin only: never sold.'},
+ tag_nova:{k:'tag',n:'Supernova',p:99999,g:-4,fx:'nova',d:'A star at the heart of your name swells, collapses, then explodes in a shockwave of light. Admin only: never sold.'},
+ tag_prism:{k:'tag',n:'Prism',p:99999,g:-4,fx:'prism',d:'Clear glass that splits light into a rainbow, sweeping across your name. Admin only: never sold.'},
+ tag_aurora:{k:'tag',n:'Aurora',p:99999,g:-4,fx:'aurora',d:'Northern lights ripple behind your name under a sky full of stars. Admin only: never sold.'},
+ tag_bhole:{k:'tag',n:'Event Horizon',p:99999,g:-4,fx:'bhole',d:'A black hole with a blazing, spinning disk that pulls everything in. Admin only: never sold.'},
+ tag_holo:{k:'tag',n:'Holo Foil',p:99999,g:-4,fx:'holo',d:'A shiny holographic trading card that tilts and catches the light. Admin only: never sold.'},
+ tag_cycle:{k:'tag',n:'Light Cycle',p:99999,g:-4,fx:'cycle',d:'Two light trails race around your name on a neon grid. Admin only: never sold.'},
  noemote:{k:'emote',n:'No emote',p:0,g:-2},
  em_dance:{k:'emote',n:'Victory Dance',p:800,g:-4,d:'A little side-to-side shuffle on the podium.'},
  em_spin:{k:'emote',n:'Spin Cycle',p:600,g:-4,d:'Spins in place, then strikes a pose.'},
@@ -1713,13 +1774,13 @@ const RAR=['Common','Uncommon','Rare','Epic','Legendary'];
 function nameTag(name,id){
   const it=ITEMS[id],n=esc(name);
   if(!it||it.k!=='tag'||id==='plain')return `<span class="nt">${n}</span>`;
-  const fx=it.fx,N={icy:7,lava:6,galaxy:8,gold:4,toxic:5,zap:4,hollow:8,ssj:9,upside:8,void:10,bankai:7,kame:8,avatar:4,matrix:8,saber:4,nether:14}[fx]||0;let parts='';
+  const fx=it.fx,N={icy:7,lava:6,galaxy:8,gold:4,toxic:5,zap:4,hollow:8,ssj:9,upside:8,void:10,bankai:7,kame:8,avatar:4,matrix:8,saber:4,nether:14,nova:12,prism:6,aurora:9,bhole:9,holo:5}[fx]||0;let parts='';
   const MX='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789';
   for(let i=0;i<N;i++)parts+=`<i style="--i:${i};--dx:${(((i*29)%21-10)/10).toFixed(1)};--dy:${(((i*17)%21-10)/10).toFixed(1)};--x:${(i*37+11)%92+4}%;--y:${(i*53+17)%80+10}%;--d:${((i*.61)%2.2).toFixed(2)}s"><b>${fx==='matrix'?Array.from({length:7},(_,j)=>MX[(i*7+j*13)%MX.length]).join(''):''}</b></i>`;
   let st=it.c?`--c:${it.c}`:it.gr?`--g:${it.gr}`:'';
   if(fx==='hollow'||fx==='avatar')st=`--w:${(String(name).length*.56+1.1).toFixed(2)}em`;
   const txt=fx==='gear5'?[...String(name)].map((c,k)=>`<b style="--k:${k}">${esc(c)}</b>`).join(''):n;
-  const FXO=['hollow','ssj','void','kame','saber','spidey'];
+  const FXO=['hollow','ssj','void','kame','saber','spidey','nova','cycle','prism'];
   return `<span class="nt ntx ${fx?'fx-'+fx:it.gr?'grad':'solid'}" style="${st}">${N||fx==='bankai'||fx==='nether'?`<span class="ntp">${parts}</span>`:''}<span class="ntt">${txt}</span>${fx==='upside'?`<span class="refl" aria-hidden="true">${n}</span>`:''}${FXO.includes(fx)?'<span class="fxo"></span>':''}</span>`;
 }
 /* podium emotes: secret for now. Only admins with the "Podium emotes" toy on see them. */
