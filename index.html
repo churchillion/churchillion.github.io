@@ -2005,12 +2005,16 @@ const pick2=(a,r)=>a[Math.floor(r()*a.length)];
 const byKind=k=>Object.keys(ITEMS).filter(id=>ITEMS[id].k===k&&id!=='jake'&&ITEMS[id].g!==-4);
 function botsFor(day){
   const r=rng(DAYNUM(day)*7919+3),names=[...BOTNAMES],pick=a=>a[Math.floor(r()*a.length)];
-  for(let i=names.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[names[i],names[j]]=[names[j],names[i]]}
-  return names.slice(0,6).map(n=>{let s=0;const tiers=[];for(let i=0;i<7;i++){const x=r(),t=x<.5?0:x<.8?1:x<.94?2:x<.99?3:4;tiers.push(t);s+=TIERS[t].pts}
-    while(s>250){const i=tiers.indexOf(Math.max(...tiers));s-=TIERS[tiers[i]].pts-TIERS[tiers[i]-1].pts;tiers[i]--}
-    const eq={skin:pick(byKind('skin')),hat:pick(byKind('hat')),tool:pick(byKind('tool'))};
-    let h=DAYNUM(day)*977;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;const tr=rng(h),x=tr(),tags=byKind('tag').filter(id=>id!=='plain');
-    eq.tag=pick2(tags.filter(id=>rarity(ITEMS[id].p)===(x<.6?0:1)),tr);const em=pick2(Object.keys(ITEMS).filter(id=>ITEMS[id].k==='emote'&&id!=='noemote'),tr);eq.emote=TOY.emotes?em:'noemote';
+  const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const nm=shuf(names).slice(0,6),tags=byKind('tag').filter(id=>id!=='plain');
+  /* six score bands spread from 120 to 260; 2 bots wear distinct uncommon tags, 4 wear distinct common ones */
+  const lo=shuf([0,1,2,3,4,5]),pool=[...shuf(tags.filter(id=>rarity(ITEMS[id].p)===1)).slice(0,2),...shuf(tags.filter(id=>rarity(ITEMS[id].p)===0)).slice(0,4)],tg=shuf(pool);
+  return nm.map((n,k)=>{const a=120+lo[k]*140/6,b=a+140/6;let tiers,s,best=null;
+    for(let tries=0;tries<400;tries++){tiers=[];s=0;for(let i=0;i<7;i++){const x=r(),t=x<.42?0:x<.74?1:x<.92?2:x<.985?3:4;tiers.push(t);s+=TIERS[t].pts}
+      if(s>=a&&s<=b)break;if(!best||Math.abs(s-(a+b)/2)<Math.abs(best.s-(a+b)/2))best={tiers,s};if(tries===399)({tiers,s}=best)}
+    const eq={skin:pick(byKind('skin')),hat:pick(byKind('hat')),tool:pick(byKind('tool')),tag:tg[k]};
+    let h=DAYNUM(day)*977;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;const tr=rng(h);
+    const em=pick2(Object.keys(ITEMS).filter(id=>ITEMS[id].k==='emote'&&id!=='noemote'),tr);eq.emote=TOY.emotes?em:'noemote';
     return {username:n,score:s,bot:true,tiers,equipped:eq}});
 }
 const dayShift=(k,d)=>{const [y,m,dd]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd+d)).toISOString().slice(0,10)};
