@@ -1611,7 +1611,7 @@ function allAnsHTML(R){
      const arr=l.P.list[t].slice().sort((a,b)=>(cc[b.toLowerCase()]||0)-(cc[a.toLowerCase()]||0)),a=arr.slice(0,48);
      if(l.ti===t&&!a.includes(l.name)&&arr.includes(l.name))a.unshift(l.name);
      const rest=arr.length-a.length;
-     return `<h4 style="color:${TIERS[t].c}">${ICON[t](TIERS[t].c)}${TIERS[t].n.toUpperCase()} · ${TIERS[t].pts}</h4><div class="chips" style="--c:${TIERS[t].c}">${a.map(n=>chip(n,(l.ti===t&&n===l.name?'mine':'')+(t===4?' why':''),cc[n.toLowerCase()],t===4?` data-i="${i}" data-n="${esc(n)}" tabindex="0" role="button" aria-label="${esc(n)}: why it's One in a Churchillion"`:'')).join('')}${rest>0?`<button type="button" class="more" data-i="${i}" data-t="${t}" aria-haspopup="true">+${fmt(rest)} more</button>`:''}</div>`}).join('')}</div></details>`}).join('');
+     return `<h4 style="color:${TIERS[t].c}">${ICON[t](TIERS[t].c)}${TIERS[t].n.toUpperCase()} · ${TIERS[t].pts}</h4><div class="chips" style="--c:${TIERS[t].c}">${a.map(n=>chip(n,(l.ti===t&&n===l.name?'mine':'')+(t===4&&(l.P||{}).x!==false?' why':''),cc[n.toLowerCase()],t===4&&(l.P||{}).x!==false?` data-i="${i}" data-n="${esc(n)}" tabindex="0" role="button" aria-label="${esc(n)}: why it's One in a Churchillion"`:'')).join('')}${rest>0?`<button type="button" class="more" data-i="${i}" data-t="${t}" aria-haspopup="true">+${fmt(rest)} more</button>`:''}</div>`}).join('')}</div></details>`}).join('');
 }
 /* "+N more": hover (or tap) for a scrollable list of the rest */
 let morePop=null,moreT=0;
