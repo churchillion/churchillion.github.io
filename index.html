@@ -973,6 +973,12 @@ b:has(> .ntx),h1:has(> .ntx){overflow:visible!important}.pwin h1 .ntx{font-size:
 .fx-tgold .ntp i,.fx-tsilver .ntp i,.fx-tbronze .ntp i{left:var(--x);top:var(--y);width:7px;height:7px;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 2px var(--gl));opacity:0;animation:psprk 2.2s ease-in-out infinite;animation-delay:calc(var(--d) * -1)}
 .mglint{transform-box:fill-box;transform-origin:center;animation:mglint 2.4s ease-in-out infinite}
 @keyframes mglint{0%,60%,100%{transform:scale(0);opacity:0}75%{transform:scale(1) rotate(45deg);opacity:1}}
+.fx-sea{color:#eaffff;background:linear-gradient(180deg,#0b5f8a,#073a63 60%,#04223f);box-shadow:0 0 0 1.5px #3fd2ff88,0 0 12px #1aa7e066;text-shadow:0 1px 2px #001a33,0 0 6px #3fd2ff88;overflow:hidden}
+.fx-sea::after{content:'';position:absolute;z-index:-1;left:0;right:0;bottom:-2px;height:55%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5Q5 1 10 5T20 5T30 5T40 5V10H0Z' fill='%2333c6e8' fill-opacity='.55'/%3E%3C/svg%3E") 0 100%/40px 100% repeat-x;animation:seawave 3.2s linear infinite}
+.fx-sea::before{content:'';position:absolute;z-index:-1;left:0;right:0;bottom:-2px;height:40%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5Q5 9 10 5T20 5T30 5T40 5V10H0Z' fill='%2378f0ff' fill-opacity='.4'/%3E%3C/svg%3E") 0 100%/30px 100% repeat-x;animation:seawave2 4.6s linear infinite}
+@keyframes seawave{to{background-position:40px 100%}}@keyframes seawave2{to{background-position:-30px 100%}}
+.fx-sea .ntp i{left:var(--x);bottom:0;width:5px;height:5px;border-radius:50%;border:1px solid #bff6ff;background:#bff6ff33;opacity:0;animation:seabub 3.4s ease-in infinite;animation-delay:calc(var(--d) * -1.5)}
+@keyframes seabub{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-1.6em) translateX(3px) scale(1.1);opacity:0}}
 /* Aurora */
 .fx-aurora{color:#fff;background:linear-gradient(#020812,#061a2a);box-shadow:0 0 0 1px #6dffc455,0 0 16px #3affb033;text-shadow:0 0 3px #001,0 0 10px #6dffc4}
 .fx-aurora .ntp::before,.fx-aurora .ntp::after{content:'';position:absolute;inset:-40% -30%;filter:blur(5px);mix-blend-mode:screen}
@@ -1787,12 +1793,13 @@ const ITEMS={
  tag_gold:{k:'tag',n:'Gold Rush',p:900,g:0,fx:'gold',d:'Solid gold, with a shine that sweeps across and a few sparkles.'},
  tag_toxic:{k:'tag',n:'Toxic Waste',p:1080,g:0,fx:'toxic',d:'Glowing green slime with bubbles rising through your name.'},
  tag_icy:{k:'tag',n:'Frostbite',p:1250,g:1,fx:'icy',d:'Shifting ice blues, icicles hanging off the bottom and snow falling through your name.'},
+ tag_sea:{k:'tag',n:'Deep Sea',p:600,g:-5,fx:'sea',d:'Deep ocean blue with a rolling wave along the bottom and bubbles drifting up.'},
  tag_candy:{k:'tag',n:'Cotton Candy',p:540,g:-5,fx:'candy',d:'A pastel pink, purple and blue swirl that slowly drifts, with little puffs floating up.'},
  tag_neon:{k:'tag',n:'Neon Sign',p:650,g:1,fx:'neon',d:'A pink neon sign that buzzes and flickers like it\'s about to burn out.'},
  tag_lava:{k:'tag',n:'Molten',p:1320,g:2,fx:'lava',d:'Flowing lava colors with embers floating up off your name.'},
  tag_zap:{k:'tag',n:'Overcharged',p:1080,g:2,fx:'zap',d:'Electric blue with sparks crackling around your name.'},
  tag_galaxy:{k:'tag',n:'Galaxy Brain',p:1500,g:3,fx:'galaxy',d:'A drifting purple nebula full of twinkling stars.'},
- tag_rgb:{k:'tag',n:'RGB Gamer',p:1800,g:3,fx:'rgb',d:'Cycles through every color there is. Nothing is louder on the leaderboard.'},
+ tag_rgb:{k:'tag',n:'RGB',p:1500,g:-5,r:4,fx:'rgb',d:'Cycles through every color there is. Nothing is louder on the leaderboard.'},
  tag_hollow:{k:'tag',n:'Hollow Purple',p:99999,g:-4,fx:'hollow',d:'Red and blue collide into a void of purple. Admin only: never sold.'},
  tag_ssj:{k:'tag',n:'Super Saiyan',p:99999,g:-4,fx:'ssj',d:'A golden aura that flares up around your name, crackling with lightning. Admin only: never sold.'},
  tag_upside:{k:'tag',n:'The Upside Down',p:99999,g:-4,fx:'upside',d:'Red neon from the other side, with ash drifting up and your name reflected upside down. Admin only: never sold.'},
@@ -1830,7 +1837,7 @@ const RAR=['Common','Uncommon','Rare','Epic','Legendary'];
 function nameTag(name,id){
   const it=ITEMS[id],n=esc(name);
   if(!it||it.k!=='tag'||id==='plain')return `<span class="nt">${n}</span>`;
-  const fx=it.fx,N={icy:7,lava:6,galaxy:8,gold:4,toxic:5,zap:4,hollow:8,ssj:9,upside:8,void:10,bankai:7,kame:8,avatar:4,matrix:8,saber:4,nether:14,nova:12,prism:6,aurora:9,bhole:9,holo:5,candy:7,tgold:7,tsilver:6,tbronze:5}[fx]||0;let parts='';
+  const fx=it.fx,N={icy:7,lava:6,galaxy:8,gold:4,toxic:5,zap:4,hollow:8,ssj:9,upside:8,void:10,bankai:7,kame:8,avatar:4,matrix:8,saber:4,nether:14,nova:12,prism:6,aurora:9,bhole:9,holo:5,candy:7,sea:7,tgold:7,tsilver:6,tbronze:5}[fx]||0;let parts='';
   const MX='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789';
   for(let i=0;i<N;i++)parts+=`<i style="--i:${i};--dx:${(((i*29)%21-10)/10).toFixed(1)};--dy:${(((i*17)%21-10)/10).toFixed(1)};--x:${(i*37+11)%92+4}%;--y:${(i*53+17)%80+10}%;--d:${((i*.61)%2.2).toFixed(2)}s"><b>${fx==='matrix'?Array.from({length:7},(_,j)=>MX[(i*7+j*13)%MX.length]).join(''):''}</b></i>`;
   let st=it.c?`--c:${it.c}`:it.gr?`--g:${it.gr}`:'';
@@ -1850,7 +1857,7 @@ function emoteChar(eq,cls=''){
   const n={em_confetti:14,em_fire:6,em_float:5,em_trophy:3}[e]||0;let p='';for(let i=0;i<n;i++)p+=`<i style="--i:${i}"></i>`;
   return `<span class="emo ${e}">${s}${e==='em_trophy'?TROPHY:''}${p?`<span class="emp">${p}</span>`:''}</span>`;
 }
-const rarity=p=>p<180?0:p<420?1:p<840?2:p<1800?3:4;
+const rarity=(p,it)=>it&&it.r!=null?it.r:p<180?0:p<420?1:p<840?2:p<1800?3:4;
 
 const SKINS={
  digger:{shirt:'#ffb938',vest:'#fff4c0',pants:'#3b4a6b',shoes:'#3a2a22',skin:'#f1c27d',hair:'#5a3420'},
@@ -2058,7 +2065,7 @@ function botsFor(day){
   const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const nm=shuf(names).slice(0,6),tags=byKind('tag').filter(id=>id!=='plain');
   /* six score bands spread from 120 to 260; 2 bots wear distinct uncommon tags, 4 wear distinct common ones */
-  const lo=shuf([0,1,2,3,4,5]),pool=[...shuf(tags.filter(id=>rarity(ITEMS[id].p)===1)).slice(0,2),...shuf(tags.filter(id=>rarity(ITEMS[id].p)===0)).slice(0,4)],tg=shuf(pool);
+  const lo=shuf([0,1,2,3,4,5]),pool=[...shuf(tags.filter(id=>rarity(ITEMS[id].p,ITEMS[id])===1)).slice(0,2),...shuf(tags.filter(id=>rarity(ITEMS[id].p,ITEMS[id])===0)).slice(0,4)],tg=shuf(pool);
   return nm.map((n,k)=>{const a=120+lo[k]*140/6,b=a+140/6;let tiers,s,best=null;
     for(let tries=0;tries<400;tries++){tiers=[];s=0;for(let i=0;i<7;i++){const x=r(),t=x<.42?0:x<.74?1:x<.92?2:x<.985?3:4;tiers.push(t);s+=TIERS[t].pts}
       if(s>=a&&s<=b)break;if(!best||Math.abs(s-(a+b)/2)<Math.abs(best.s-(a+b)/2))best={tiers,s};if(tries===399)({tiers,s}=best)}
@@ -2160,7 +2167,7 @@ function ribbonFor(id){const it=ITEMS[id];
   if(it.k==='tag')return ['new','NEW: NAME TAGS'];
   return null}
 function card(id,o={}){
-  const it=ITEMS[id],r=rarity(it.p),have=owns(id),worn=EQ()[it.k]===id,pr=priceOf(id),rib=o.rib===false?null:ribbonFor(id),can=ME&&PROF&&!have&&PROF.coins>=pr;
+  const it=ITEMS[id],r=rarity(it.p,it),have=owns(id),worn=EQ()[it.k]===id,pr=priceOf(id),rib=o.rib===false?null:ribbonFor(id),can=ME&&PROF&&!have&&PROF.coins>=pr;
   const price=o.locker?(have?(worn?'<span class="eqd">✓ EQUIPPED</span>':'<span class="own">OWNED</span>'):`<span class="lockp">🔒 ${inStock(id)?`${COIN}${fmt(pr)}`:'Not in the shop now'}</span>`)
     :have?`<span class="own">✓ OWNED</span>`:`<span class="pr ${can?'can':''}">${COIN}<b>${fmt(pr)}</b>${dealPrice(id)!=null?`<s>${fmt(it.p)}</s>`:''}</span>`;
   return `<button type="button" class="sc r${r}${o.wide?' wide':''}${have&&!o.locker?' have':''}${o.locker&&!have?' locked':''}${o.locker&&worn?' worn':''}" data-item="${id}">
@@ -2200,7 +2207,7 @@ function itemDesc(id){const it=ITEMS[id];if(it.d)return it.d;
   return {skin:'A whole new look for your digger.',hat:'Something for your digger to wear on top.',tool:'What your digger digs with.',tag:`Your name on the leaderboard in ${esc(it.n)}${it.gr?' colors':''}.`,emote:'Plays on the podium.'}[it.k]}
 function openItem(id,msg=''){
   const it=ITEMS[id];if(!it)return;ITEM_OPEN=id;SFX.click();
-  const r=rarity(it.p),have=owns(id),worn=EQ()[it.k]===id,pr=priceOf(id),stock=inStock(id),poor=ME&&PROF&&PROF.coins<pr,adm=it.k==='emote'&&!have;
+  const r=rarity(it.p,it),have=owns(id),worn=EQ()[it.k]===id,pr=priceOf(id),stock=inStock(id),poor=ME&&PROF&&PROF.coins<pr,adm=it.k==='emote'&&!have;
   const nm=ME?ME.username:'your_name';
   const prev=it.k==='tag'?`<div class="lbmock"><div><b>1</b><span>${nameTag(nm,id)}</span><em>312</em></div><div><b>2</b><span>${nameTag('bedrock_ben','tag_blue')}</span><em>288</em></div><div><b>3</b><span>${nameTag('potomac_pam','plain')}</span><em>261</em></div></div>`
     :`<div class="iart">${it.k==='emote'?emoteChar({...EQ(),emote:id}):charSVG(tryOn(id),'idle')}</div>`;
@@ -2287,7 +2294,7 @@ async function postScore(){
 /* after a posted daily: what your new coins can buy */
 function coinCard(earned){
   const bal=PROF?PROF.coins:0,aff=affordable().sort((a,b)=>priceOf(b)-priceOf(a)),next=stockList().filter(id=>!owns(id)&&priceOf(id)>bal).sort((a,b)=>priceOf(a)-priceOf(b))[0];
-  const mini=id=>`<button type="button" class="ccit r${rarity(ITEMS[id].p)}" data-item="${id}"><div class="ccst">${ITEMS[id].k==='tag'?nameTag(ME?ME.username:'you',id):charSVG(tryOn(id))}</div><div class="cci"><div><small>${esc(ITEMS[id].n)}</small><em>${RAR[rarity(ITEMS[id].p)]}</em></div><span>${COIN}${fmt(priceOf(id))}</span></div></button>`;
+  const mini=id=>`<button type="button" class="ccit r${rarity(ITEMS[id].p,ITEMS[id])}" data-item="${id}"><div class="ccst">${ITEMS[id].k==='tag'?nameTag(ME?ME.username:'you',id):charSVG(tryOn(id))}</div><div class="cci"><div><small>${esc(ITEMS[id].n)}</small><em>${RAR[rarity(ITEMS[id].p,ITEMS[id])]}</em></div><span>${COIN}${fmt(priceOf(id))}</span></div></button>`;
   return `<div class="coincard"><div class="cctop">${COIN}<b>+${fmt(earned)}</b><span>coins banked · you have <b>${fmt(bal)}</b></span></div>
    ${aff.length?`<p>That's enough for <b>${aff.length} ${aff.length===1?'item':'items'}</b> in the shop right now:</p><div class="ccrow">${aff.slice(0,3).map(mini).join('')}</div>`:next?`<p><b>${fmt(priceOf(next)-bal)}</b> more coins until <b>${esc(ITEMS[next].n)}</b>.</p><div class="gbar"><i style="width:${Math.min(100,bal/priceOf(next)*100).toFixed(1)}%"></i></div>`:''}
    <button class="big sm" id="ccShop">Spend coins in the shop →</button></div>`;
