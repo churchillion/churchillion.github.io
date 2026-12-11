@@ -957,6 +957,22 @@ b:has(> .ntx),h1:has(> .ntx){overflow:visible!important}.pwin h1 .ntx{font-size:
 @keyframes pbeam{from{left:-3em}to{left:calc(100% + 3em)}}
 .fx-prism .ntp i{left:var(--x);top:var(--y);width:6px;height:6px;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:hue-rotate(calc(var(--i) * 60deg)) drop-shadow(0 0 2px #ff5f6d);opacity:0;animation:psprk 2.4s ease-in-out infinite;animation-delay:calc(var(--d) * -1)}
 @keyframes psprk{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(90deg);opacity:1}}
+/* Trophy tags (admin only for now) */
+.fx-tgold{--m1:#fff3b0;--m2:#ffd23d;--m3:#c99512;--m4:#8a6408;--ink:#3a2600;--gl:#ffd23d}
+.fx-tsilver{--m1:#ffffff;--m2:#e3e8ee;--m3:#a9b2bf;--m4:#6e7787;--ink:#1d2430;--gl:#cfe3ff}
+.fx-tbronze{--m1:#ffd9b8;--m2:#e7a06a;--m3:#b5682f;--m4:#7a3f14;--ink:#3a1604;--gl:#ff9f5a}
+.fx-tgold,.fx-tsilver,.fx-tbronze{color:var(--ink);font-weight:800;background:linear-gradient(115deg,var(--m3),var(--m2) 18%,var(--m1) 30%,var(--m2) 42%,var(--m3) 58%,var(--m2) 74%,var(--m1) 84%,var(--m3));background-size:220% 100%;animation:tmetal 6s linear infinite;box-shadow:0 0 0 1.5px var(--m4),inset 0 1px 0 #fff9,inset 0 -2px 0 #0003,0 0 10px color-mix(in srgb,var(--gl) 55%,transparent);text-shadow:0 1px 0 #fff8}
+.fx-tgold{animation:tmetal 6s linear infinite,tglow 2.6s ease-in-out infinite}
+@keyframes tmetal{from{background-position:0 0}to{background-position:220% 0}}
+@keyframes tglow{0%,100%{box-shadow:0 0 0 1.5px var(--m4),inset 0 1px 0 #fff9,inset 0 -2px 0 #0003,0 0 8px #ffd23d66}50%{box-shadow:0 0 0 1.5px var(--m4),inset 0 1px 0 #fff9,inset 0 -2px 0 #0003,0 0 18px #ffd23dcc}}
+.tcup{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.25em;filter:drop-shadow(0 1px 0 #fff6)}
+.fx-tgold .fxo,.fx-tsilver .fxo,.fx-tbronze .fxo{inset:0;border-radius:inherit;overflow:hidden;z-index:1}
+.fx-tgold .fxo::before,.fx-tsilver .fxo::before,.fx-tbronze .fxo::before{content:'';position:absolute;top:-40%;bottom:-40%;width:1.4em;left:-2em;background:linear-gradient(90deg,#fff0,#fffd,#fff0);transform:skewX(-22deg);animation:tshine 3.4s ease-in-out infinite}
+.fx-tsilver .fxo::before{animation-duration:3.8s}.fx-tbronze .fxo::before{animation-duration:4.2s}
+@keyframes tshine{0%{left:-2em}55%,100%{left:calc(100% + 2em)}}
+.fx-tgold .ntp i,.fx-tsilver .ntp i,.fx-tbronze .ntp i{left:var(--x);top:var(--y);width:7px;height:7px;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 2px var(--gl));opacity:0;animation:psprk 2.2s ease-in-out infinite;animation-delay:calc(var(--d) * -1)}
+.mglint{transform-box:fill-box;transform-origin:center;animation:mglint 2.4s ease-in-out infinite}
+@keyframes mglint{0%,60%,100%{transform:scale(0);opacity:0}75%{transform:scale(1) rotate(45deg);opacity:1}}
 /* Aurora */
 .fx-aurora{color:#fff;background:linear-gradient(#020812,#061a2a);box-shadow:0 0 0 1px #6dffc455,0 0 16px #3affb033;text-shadow:0 0 3px #001,0 0 10px #6dffc4}
 .fx-aurora .ntp::before,.fx-aurora .ntp::after{content:'';position:absolute;inset:-40% -30%;filter:blur(5px);mix-blend-mode:screen}
@@ -1707,6 +1723,9 @@ const ITEMS={
  digger:{k:'skin',n:'Digger',p:0,g:-2},
  jake:{k:'skin',n:'Jake the Bulldog',p:3000,g:-1},
  rgbdawg:{k:'skin',n:'RGB Dawg',p:99999,g:-4},
+ champ_gold:{k:'skin',n:'Gold Champion',p:99999,g:-4,d:'A shining gold tracksuit with a first-place medal. Admin only: not released yet.'},
+ champ_silver:{k:'skin',n:'Silver Champion',p:99999,g:-4,d:'A polished silver tracksuit with a second-place medal. Admin only: not released yet.'},
+ champ_bronze:{k:'skin',n:'Bronze Champion',p:99999,g:-4,d:'A bronze tracksuit with a third-place medal. Admin only: not released yet.'},
  fan:{k:'skin',n:'Bulldog Fan',p:540,g:0},
  skeleton:{k:'skin',n:'Fossil',p:960,g:0},
  gym:{k:'skin',n:'Gym Class',p:420,g:1},
@@ -1787,6 +1806,9 @@ const ITEMS={
  tag_matrix:{k:'tag',n:'The Matrix',p:99999,g:-4,fx:'matrix',d:'Green code rains down behind your name. Admin only: never sold.'},
  tag_saber:{k:'tag',n:'Lightsaber',p:99999,g:-4,fx:'saber',d:'A humming blade ignites under your name and switches color every time it relights. Admin only: never sold.'},
  tag_nether:{k:'tag',n:'Nether Portal',p:99999,g:-4,fx:'nether',d:'A swirling purple portal in an obsidian frame, with particles drifting out. Admin only: never sold.'},
+ tag_tgold:{k:'tag',n:'Gold Trophy',p:99999,g:-4,fx:'tgold',d:'Polished gold with a trophy, a sweeping shine and sparkles. Admin only: not released yet.'},
+ tag_tsilver:{k:'tag',n:'Silver Trophy',p:99999,g:-4,fx:'tsilver',d:'Brushed silver with a trophy, a sweeping shine and sparkles. Admin only: not released yet.'},
+ tag_tbronze:{k:'tag',n:'Bronze Trophy',p:99999,g:-4,fx:'tbronze',d:'Warm bronze with a trophy, a sweeping shine and sparkles. Admin only: not released yet.'},
  tag_nova:{k:'tag',n:'Supernova',p:99999,g:-4,fx:'nova',d:'A star at the heart of your name swells, collapses, then explodes in a shockwave of light. Admin only: never sold.'},
  tag_prism:{k:'tag',n:'Prism',p:99999,g:-4,fx:'prism',d:'Clear glass that splits light into a rainbow, sweeping across your name. Admin only: never sold.'},
  tag_aurora:{k:'tag',n:'Aurora',p:99999,g:-4,fx:'aurora',d:'Northern lights ripple behind your name under a sky full of stars. Admin only: never sold.'},
@@ -1808,14 +1830,16 @@ const RAR=['Common','Uncommon','Rare','Epic','Legendary'];
 function nameTag(name,id){
   const it=ITEMS[id],n=esc(name);
   if(!it||it.k!=='tag'||id==='plain')return `<span class="nt">${n}</span>`;
-  const fx=it.fx,N={icy:7,lava:6,galaxy:8,gold:4,toxic:5,zap:4,hollow:8,ssj:9,upside:8,void:10,bankai:7,kame:8,avatar:4,matrix:8,saber:4,nether:14,nova:12,prism:6,aurora:9,bhole:9,holo:5,candy:7}[fx]||0;let parts='';
+  const fx=it.fx,N={icy:7,lava:6,galaxy:8,gold:4,toxic:5,zap:4,hollow:8,ssj:9,upside:8,void:10,bankai:7,kame:8,avatar:4,matrix:8,saber:4,nether:14,nova:12,prism:6,aurora:9,bhole:9,holo:5,candy:7,tgold:7,tsilver:6,tbronze:5}[fx]||0;let parts='';
   const MX='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789';
   for(let i=0;i<N;i++)parts+=`<i style="--i:${i};--dx:${(((i*29)%21-10)/10).toFixed(1)};--dy:${(((i*17)%21-10)/10).toFixed(1)};--x:${(i*37+11)%92+4}%;--y:${(i*53+17)%80+10}%;--d:${((i*.61)%2.2).toFixed(2)}s"><b>${fx==='matrix'?Array.from({length:7},(_,j)=>MX[(i*7+j*13)%MX.length]).join(''):''}</b></i>`;
   let st=it.c?`--c:${it.c}`:it.gr?`--g:${it.gr}`:'';
   if(fx==='hollow'||fx==='avatar')st=`--w:${(String(name).length*.56+1.1).toFixed(2)}em`;
   const txt=fx==='gear5'?[...String(name)].map((c,k)=>`<b style="--k:${k}">${esc(c)}</b>`).join(''):n;
-  const FXO=['hollow','ssj','void','kame','saber','spidey','nova','cycle','prism'];
-  return `<span class="nt ntx ${fx?'fx-'+fx:it.gr?'grad':'solid'}" style="${st}">${N||fx==='bankai'||fx==='nether'?`<span class="ntp">${parts}</span>`:''}<span class="ntt">${txt}</span>${fx==='upside'?`<span class="refl" aria-hidden="true">${n}</span>`:''}${FXO.includes(fx)?'<span class="fxo"></span>':''}</span>`;
+  const TCUP={tgold:['#ffe48a','#7a5300'],tsilver:['#ffffff','#4b5463'],tbronze:['#ffd2ad','#5e2f0c']}[fx];
+  const cup=TCUP?`<svg class="tcup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="${TCUP[0]}" stroke="${TCUP[1]}" stroke-width="1.4"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="${TCUP[1]}" stroke-width="1.8"/><path d="M11 13h2v4h-2z" fill="${TCUP[1]}"/><rect x="7.5" y="17" width="9" height="3.5" rx="1" fill="${TCUP[0]}" stroke="${TCUP[1]}" stroke-width="1.2"/></svg>`:'';
+  const FXO=['hollow','ssj','void','kame','saber','spidey','nova','cycle','prism','tgold','tsilver','tbronze'];
+  return `<span class="nt ntx ${fx?'fx-'+fx:it.gr?'grad':'solid'}" style="${st}">${N||fx==='bankai'||fx==='nether'?`<span class="ntp">${parts}</span>`:''}<span class="ntt">${cup}${txt}</span>${fx==='upside'?`<span class="refl" aria-hidden="true">${n}</span>`:''}${FXO.includes(fx)?'<span class="fxo"></span>':''}</span>`;
 }
 /* podium emotes: secret for now. Only admins with the "Podium emotes" toy on see them. */
 const emotesOn=()=>!!TOY.emotes;
@@ -1839,6 +1863,9 @@ const SKINS={
  skeleton:{shirt:'#1a1a1f',pants:'#1a1a1f',shoes:'#1a1a1f',skin:'#f2efe6',head:'skull',bones:1},
  robot:{shirt:'#9aa3ad',pants:'#6e7680',shoes:'#3a3f46',skin:'#b6bec7',head:'robot',bolts:1},
  rgbdawg:{shirt:'currentColor',logo:3,pants:'#17151f',shoes:'#f4f4f0',skin:'#c9c6c0',head:'dog',shorts:1,leg:'#c9c6c0',rgb:1,eye:'currentColor'},
+ champ_gold:{shirt:'url(#mt1)',metal:1,medal:['#ffc83d','#b8860b','1'],pants:'#2a2530',shoes:'#ffc83d',skin:'#f1c27d',hair:'#5a3420'},
+ champ_silver:{shirt:'url(#mt2)',metal:2,medal:['#e6eaf0','#7d8696','2'],pants:'#2a2530',shoes:'#d9dee6',skin:'#c68a5a',hair:'#1d140f'},
+ champ_bronze:{shirt:'url(#mt3)',metal:3,medal:['#e0965a','#8a4f22','3'],pants:'#2a2530',shoes:'#e0965a',skin:'#e8b48a',hair:'#c9852f'},
  jake:{shirt:'#2433b5',logo:2,pants:'#2433b5',shoes:'#2fa84f',skin:'#b3b0aa',head:'dog',shorts:1,leg:'#b3b0aa'},
 };
 const HATS={
@@ -1874,9 +1901,11 @@ const TOOLS={
 function charSVG(eq,cls=''){
   const S=SKINS[eq.skin]||SKINS.digger,hd=S.head||'human';let s='';
   s+=S.rgb?`<circle class="aura" cx="40" cy="58" r="36" fill="currentColor"/><ellipse cx="40" cy="107" rx="21" ry="4" fill="currentColor" opacity=".55"/>`:`<ellipse cx="40" cy="107" rx="19" ry="3.5" fill="#0006"/>`;
+  if(S.metal){const M=[0,['#fff6c8','#ffd23d','#b8860b','#ffe48a'],['#ffffff','#dfe4ea','#8a93a3','#f2f4f7'],['#ffdcbc','#e0965a','#8a4f22','#f3b88a']][S.metal];s+=`<defs><linearGradient id="mt${S.metal}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${M[0]}"/><stop offset=".35" stop-color="${M[1]}"/><stop offset=".7" stop-color="${M[2]}"/><stop offset="1" stop-color="${M[3]}"/></linearGradient></defs>`}
   const legc=S.shorts?(S.leg||S.skin):S.pants;
   s+=`<rect x="30" y="76" width="9" height="27" rx="3" fill="${legc}"/><rect x="42" y="76" width="9" height="27" rx="3" fill="${legc}"/>`;
   if(S.shorts)s+=`<rect x="28.5" y="73" width="24" height="13" rx="3" fill="${S.pants}"/>${S.logo===2?'<rect x="28.5" y="83" width="24" height="2" fill="#3bd16f"/>':S.rgb?'<rect x="28.5" y="82.5" width="24" height="2.5" fill="currentColor"/>':''}`;
+  if(S.metal)s+=`<path d="M32 78v23M49 78v23" stroke="${S.medal[0]}" stroke-width="2" stroke-linecap="round"/>`;
   if(S.bones)s+=`<path d="M34.5 80v20M46.5 80v20" stroke="#f2efe6" stroke-width="2" stroke-linecap="round"/>`;
   s+=`<rect x="27" y="99" width="13" height="7" rx="3.5" fill="${S.shoes}"/><rect x="41" y="99" width="15" height="7" rx="3.5" fill="${S.shoes}"/>`;
   s+=`<path d="M31 56L24 70" stroke="${S.shirt}" stroke-width="7" stroke-linecap="round"/><circle cx="24" cy="71" r="3.6" fill="${S.skin}"/>`;
@@ -1890,6 +1919,7 @@ function charSVG(eq,cls=''){
   if(S.logo===3)s+=`<text x="40.5" y="72" font-family="Bungee,sans-serif" font-size="12" fill="#fff" stroke="#0005" stroke-width=".8" text-anchor="middle">WC</text><rect x="26" y="77" width="29" height="2.5" fill="#fff" opacity=".85"/>`;
   if(S.bones)s+=`<path d="M33 56h15M32 61h17M33 66h15M40.5 52v22" stroke="#f2efe6" stroke-width="2" stroke-linecap="round"/>`;
   if(S.patch)s+=`<circle cx="33" cy="57" r="3" fill="#d6453a"/><rect x="44" y="55" width="7" height="5" rx="1" fill="#1f3fa8"/>`;
+  if(S.medal){const[mc,md,mn]=S.medal;s+=`<path d="M33 49L40.5 63L48 49" fill="none" stroke="#1f3fa8" stroke-width="3.2" stroke-linejoin="round"/><path d="M35.5 49L40.5 59" stroke="#2fa84f" stroke-width="1.2"/><path d="M45.5 49L40.5 59" stroke="#2fa84f" stroke-width="1.2"/><path d="M28 76L53 76" stroke="${md}" stroke-width="2.2" opacity=".55"/><path d="M29 55L35 79" stroke="#fff" stroke-width="2" opacity=".22"/><circle cx="40.5" cy="67" r="6.2" fill="${mc}" stroke="${md}" stroke-width="1.4"/><circle cx="40.5" cy="67" r="4.2" fill="none" stroke="${md}" stroke-width=".7" opacity=".7"/><text x="40.5" y="70" font-family="Bungee,sans-serif" font-size="7.5" fill="${md}" text-anchor="middle">${mn}</text><path class="mglint" d="M37 63.5l1.2 2.4 2.4 1.2-2.4 1.2-1.2 2.4-1.2-2.4-2.4-1.2 2.4-1.2z" fill="#fff"/>`}
   if(S.bolts)s+=`<rect x="32" y="56" width="17" height="12" rx="2" fill="#6e7680"/><circle cx="36" cy="62" r="2" fill="#ff4fb0"/><circle cx="40.5" cy="62" r="2" fill="#5ec8e8"/><circle cx="45" cy="62" r="2" fill="#ffc83d"/>`;
   let top=21;
   if(hd==='human'){
