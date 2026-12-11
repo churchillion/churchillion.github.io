@@ -614,6 +614,9 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 .morepop .chips{margin:0}
 .chips .why{cursor:help;text-decoration:underline dotted #ff4fb0aa;text-underline-offset:3px}
 .chips .why::after{content:"?";display:inline-grid;place-items:center;width:15px;height:15px;margin-left:5px;border-radius:50%;background:#ff4fb033;color:#ffb3df;font:800 10px Outfit;vertical-align:1px}
+.trw{display:inline-flex;gap:1px;margin-left:4px;vertical-align:-2px}.trw:empty{display:none}.pod .trw{display:flex;justify-content:center;margin:2px 0 0}.pod .trw:empty{display:none}
+.troph{display:inline-grid;place-items:center;width:15px;height:15px;cursor:help;border-radius:4px}.troph svg{width:13px;height:13px;filter:drop-shadow(0 1px 1px #0008)}.troph:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.whypop.trtip{border-color:var(--tc)}.whypop.trtip b{color:var(--tc)}
 .whypop{position:fixed;z-index:91;padding:10px 12px;border-radius:12px;background:#1d1218fa;border:1px solid #ff4fb0;box-shadow:0 14px 40px #000c;pointer-events:none;animation:dig .18s}
 .whypop b{display:flex;align-items:center;gap:6px;font:400 12px Bungee;letter-spacing:.04em;color:#ff4fb0;margin:0 0 4px}
 .whypop p{margin:0;font:600 13.5px/1.4 Outfit;color:#f3e6ea}
@@ -1532,8 +1535,10 @@ function showReveal(L,timeout){
   else{const ex=[L.P.list[3][0],L.P.list[2][1],L.P.list[0][0]].filter(Boolean);
     rv.innerHTML=`<div class="ic">${XICON}</div><h3 style="color:#b7b1bc">OUT OF TIME</h3>${L.raw?`<div class="q">“${esc(L.raw)}”</div>`:''}<div class="pts" style="color:#9a96a0">+0 PTS</div><p>No answer landed. A few that would have worked: ${ex.map(esc).join(', ')}.</p>`}
   rv.classList.add('on');
-  $('#next').textContent=G.i+1<LEN?'Dig deeper ▼':'See results ▼';$('#next').classList.add('on');
+  $('#next').textContent=G.i+1<LEN?'Dig deeper ▼':'See results ▼';$('#next').classList.add('on');G.nextAt=Date.now();
 }
+/* Enter on the keyboard digs deeper once the answer is revealed */
+addEventListener('keydown',e=>{if(e.key!=='Enter'||e.repeat||e.isComposing)return;const n=$('#next');if(!n||!n.classList.contains('on')||!n.getClientRects().length||Date.now()-(G.nextAt||0)<350)return;if(document.activeElement===n||document.querySelector('.modal.on,.page.on'))return;e.preventDefault();n.click()});
 $('#next').onclick=async()=>{
   if(G.busy)return;G.busy=true;SFX.click();
   $('#reveal').classList.remove('on');$('#next').classList.remove('on');
@@ -2051,13 +2056,14 @@ async function renderLb(){
   if(day!==lbKey())return;
   const rows=[...real,...botsFor(day)].sort((a,b)=>b.score-a.score||(a.bot?1:0)-(b.bot?1:0)),isMe=r=>ME&&!r.bot&&r.username===ME.username;
   const peek=day!==TODAY||doneToday();
-  const podium=[1,0,2].map(i=>{const r=rows[i];if(!r)return '<div></div>';return `<button type="button" class="pod p${i+1} ${isMe(r)?'me':''} ${peek?'peek':''}" data-top="${i}" ${peek?`aria-label="See ${esc(r.username)}'s answers"`:'disabled'}>${emoteChar(isMe(r)?EQ():safeEq(r.equipped))}<b>${nameTag(r.username,(isMe(r)?EQ():safeEq(r.equipped)).tag)}</b>${r.bot?'<i class="botm" title="Bot" aria-label="bot">🤖</i>':''}<em>${r.score}</em><div class="step"><span>${i+1}</span></div></button>`}).join('');
+  const podium=[1,0,2].map(i=>{const r=rows[i];if(!r)return '<div></div>';return `<button type="button" class="pod p${i+1} ${isMe(r)?'me':''} ${peek?'peek':''}" data-top="${i}" ${peek?`aria-label="See ${esc(r.username)}'s answers"`:'aria-disabled="true" tabindex="-1"'}>${emoteChar(isMe(r)?EQ():safeEq(r.equipped))}<b>${nameTag(r.username,(isMe(r)?EQ():safeEq(r.equipped)).tag)}</b>${r.bot?'<i class="botm" title="Bot" aria-label="bot">🤖</i>':`<span class="trw" data-u="${esc(r.username)}"></span>`}<em>${r.score}</em><div class="step"><span>${i+1}</span></div></button>`}).join('');
   const myIdx=rows.findIndex(isMe);
   $('#lbMain').innerHTML=`<p class="cheatnote">Cheating to get a higher score is discouraged.</p><div class="podium">${podium}</div>
    <p class="dim center small tophint">${rows.length?peek?'Tap someone on the podium to see their answers':"Finish today's dig to see the top 3's answers":''}</p><div id="topAns"></div>
-   <ol class="lb" start="4">${rows.slice(3).map((r,i)=>`<li class="${isMe(r)?'me':''}"><b>${i+4}</b><span>${nameTag(r.username,(isMe(r)?EQ():safeEq(r.equipped)).tag)}${r.bot?'<i class="botm" title="Bot" aria-label="bot">🤖</i>':''}</span><em>${r.score}</em></li>`).join('')}</ol>
+   <ol class="lb" start="4">${rows.slice(3).map((r,i)=>`<li class="${isMe(r)?'me':''}"><b>${i+4}</b><span>${nameTag(r.username,(isMe(r)?EQ():safeEq(r.equipped)).tag)}${r.bot?'<i class="botm" title="Bot" aria-label="bot">🤖</i>':`<span class="trw" data-u="${esc(r.username)}"></span>`}</span><em>${r.score}</em></li>`).join('')}</ol>
    ${ME&&myIdx<0&&isT?`<p class="dim center">Finish today's daily dig and your score lands here automatically.</p>`:''}
    <p class="dim center small">${real.length} real ${real.length===1?'player':'players'} · bot accounts are labeled${note?' · '+note:''}</p>`;
+  loadTrophies().then(fillTrophies);
   if(peek)$('#lbMain').querySelectorAll('[data-top]').forEach(b=>b.onclick=()=>showTop(day,rows[+b.dataset.top],+b.dataset.top,isMe(rows[+b.dataset.top])));
 }
 /* top 3 answer breakdowns */
@@ -2914,6 +2920,44 @@ async function renderArch(){
   try{archMerge(await rpc('archive_best',{p_visitor:VID,p_token:ME?ME.token:null}))}catch(e){}
   if($('#pgArch').classList.contains('on'))draw();
 }
+
+/* ---------- leaderboard trophies: past top-3 daily finishes (every dig after the first) ---------- */
+const TRC=[['Gold','#ffc83d','#b8860b'],['Silver','#d9dee6','#8a93a3'],['Bronze','#e0965a','#8a4f22']];
+const trophySVG=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="${TRC[p][1]}" stroke="${TRC[p][2]}" stroke-width="1.2"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="${TRC[p][1]}" stroke-width="1.8"/><path d="M11 13h2v4h-2z" fill="${TRC[p][2]}"/><rect x="7.5" y="17" width="9" height="3.5" rx="1" fill="${TRC[p][1]}" stroke="${TRC[p][2]}" stroke-width="1"/></svg>`;
+let TROPH=null,TROPHP=null;
+function loadTrophies(){
+  if(TROPH)return Promise.resolve(TROPH);if(TROPHP)return TROPHP;if(!ONLINE)return Promise.resolve({});
+  TROPHP=(async()=>{await loadArchive();const m={};
+    const days=Object.keys(DAILY).filter(k=>k<TODAY&&DAYNUM(k)>1&&k>'2026-12-02').sort();
+    await Promise.all(days.map(async k=>{let real;try{real=await rpc('get_leaderboard',{p_day:k})||[]}catch(e){return}
+      const rows=[...real,...botsFor(k)].sort((a,b)=>b.score-a.score||(a.bot?1:0)-(b.bot?1:0));
+      rows.slice(0,3).forEach((r,i)=>{if(!r.bot)(m[r.username]=m[r.username]||[]).push({p:i,day:k})})}));
+    for(const u in m)m[u].sort((a,b)=>a.p-b.p||a.day.localeCompare(b.day));
+    return TROPH=m})();
+  return TROPHP;
+}
+function fillTrophies(m){
+  document.querySelectorAll('#lbMain .trw[data-u]').forEach(w=>{const t=m[w.dataset.u]||[];
+    w.innerHTML=t.map(x=>`<i class="troph" tabindex="0" role="img" data-p="${x.p}" data-day="${x.day}" aria-label="${TRC[x.p][0]} trophy, Daily dig #${DAYNUM(x.day)}, ${longDay(x.day)}">${trophySVG(x.p)}</i>`).join('')})
+}
+let trPop=null,trT=0;
+function hideTr(){clearTimeout(trT);if(trPop){trPop.remove();trPop=null}}
+function showTr(el){
+  clearTimeout(trT);if(trPop&&trPop._el===el)return;hideTr();
+  const p=document.createElement('div'),k=el.dataset.day,c=TRC[+el.dataset.p];p.className='whypop trtip';p._el=el;p.setAttribute('role','tooltip');p.style.setProperty('--tc',c[1]);
+  p.innerHTML=`<b>Daily dig #${DAYNUM(k)}</b><p>${esc(longDay(k))}</p>`;
+  document.body.appendChild(p);trPop=p;
+  const r=el.getBoundingClientRect(),w=p.offsetWidth;
+  p.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';
+  const above=r.top>p.offsetHeight+20;p.style.top=(above?r.top-8-p.offsetHeight:r.bottom+8)+'px';
+}
+document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.troph');if(b&&hov())showTr(b)});
+document.addEventListener('mouseout',e=>{const b=e.target.closest&&e.target.closest('.troph');if(b&&hov())trT=setTimeout(hideTr,150)});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.troph');if(b){e.preventDefault();e.stopPropagation();if(trPop&&trPop._el===b&&!hov())hideTr();else showTr(b);return}if(trPop)hideTr()},true);
+document.addEventListener('focusin',e=>{const b=e.target.closest&&e.target.closest('.troph');if(b&&b.matches(':focus-visible'))showTr(b)});
+document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('.troph'))trT=setTimeout(hideTr,150)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTr()});
+addEventListener('scroll',hideTr,{passive:true,capture:true});addEventListener('resize',hideTr);
 
 loadShopToday().then(shopBadge);
 acctUI();refreshProfile();
