@@ -343,7 +343,7 @@ button.pod.sel .step{box-shadow:0 0 0 3px #fff8,0 0 18px #ffffff55}
 .sec2{margin:8px 0 12px;font:400 14px Bungee;letter-spacing:.14em;color:var(--dim)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .item{--rc:var(--t0);position:relative;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:#1d1218;border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);text-align:left;color:inherit;font:inherit}
-.item.r1{--rc:var(--t1)}.item.r2{--rc:var(--t2)}.item.r3{--rc:var(--t3)}.item.r4{--rc:var(--t4)}
+.item.r5{--rc:#ff5fd2}.item.r1{--rc:var(--t1)}.item.r2{--rc:var(--t2)}.item.r3{--rc:var(--t3)}.item.r4{--rc:var(--t4)}
 .item .pv{aspect-ratio:1/1;border-radius:10px;display:grid;place-items:center;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--rc) 35%,transparent),transparent 70%),#140c11}
 .item .pv .ch{height:86%;width:auto}
 .item.feat .pv .ch{height:90%}
@@ -643,7 +643,7 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 .sc{--a:#5d6675;--b:#2f343d;position:relative;display:flex;flex-direction:column;min-height:230px;padding:0;border:0;border-radius:12px;overflow:hidden;text-align:left;color:#fff;font:inherit;cursor:pointer;
   background:radial-gradient(120% 80% at 50% 30%,color-mix(in srgb,var(--a) 85%,#fff 15%),var(--a) 45%,var(--b));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--a) 70%,#fff 30%),0 4px 0 #0006;transition:transform .15s,box-shadow .15s}
 .sc:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 3px #fff,0 8px 18px #0008}.sc:active{transform:translateY(0)}
-.sc.r1{--a:#3fa83a;--b:#1a4f1c}.sc.r2{--a:#2f8de4;--b:#14337a}.sc.r3{--a:#a24ee6;--b:#3c1673}.sc.r4{--a:#ee8a2a;--b:#7a2d0c}
+.sc.r5{--a:#d23dff;--b:#2a0b55}.sc.r1{--a:#3fa83a;--b:#1a4f1c}.sc.r2{--a:#2f8de4;--b:#14337a}.sc.r3{--a:#a24ee6;--b:#3c1673}.sc.r4{--a:#ee8a2a;--b:#7a2d0c}
 .sc.wide{grid-column:span 2;min-height:270px}
 @media (max-width:380px){.sc.wide{grid-column:span 1}}
 .rays{position:absolute;inset:0 0 auto;height:75%;background:repeating-conic-gradient(from 0deg at 50% 45%,#ffffff12 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent);pointer-events:none;animation:rays 40s linear infinite}
@@ -683,7 +683,7 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 /* item detail sheet */
 .itemsheet{padding:0;width:min(440px,100%);overflow:hidden auto}
 .ihead{--a:#5d6675;--b:#2f343d;position:relative;display:grid;place-items:center;min-height:230px;padding:30px 16px 16px;background:radial-gradient(120% 90% at 50% 30%,color-mix(in srgb,var(--a) 85%,#fff 15%),var(--a) 45%,var(--b))}
-.ihead.r1{--a:#3fa83a;--b:#1a4f1c}.ihead.r2{--a:#2f8de4;--b:#14337a}.ihead.r3{--a:#a24ee6;--b:#3c1673}.ihead.r4{--a:#ee8a2a;--b:#7a2d0c}
+.ihead.r5{--a:#d23dff;--b:#2a0b55}.ihead.r1{--a:#3fa83a;--b:#1a4f1c}.ihead.r2{--a:#2f8de4;--b:#14337a}.ihead.r3{--a:#a24ee6;--b:#3c1673}.ihead.r4{--a:#ee8a2a;--b:#7a2d0c}
 .ihead.got{animation:got .6s}@keyframes got{40%{filter:brightness(1.8)}}
 .iart .ch,.iart .emo{height:200px;width:auto;filter:drop-shadow(0 8px 8px #0007)}.iart .emo .ch{height:100%}
 .lbmock{position:relative;width:100%;display:grid;gap:6px}
@@ -693,7 +693,7 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 .lbmock span{min-width:0}
 .iinfo{padding:16px 20px 22px}
 .rar{display:inline-block;padding:3px 8px;border-radius:6px;font:800 11px Outfit;letter-spacing:.08em;text-transform:uppercase;background:#ffffff1a}
-.rar.r1{background:#3fa83a}.rar.r2{background:#2f8de4}.rar.r3{background:#a24ee6}.rar.r4{background:#ee8a2a}
+.rar.r5{background:linear-gradient(90deg,#ff3d8c,#a24ee6,#3dc8ff)}.rar.r1{background:#3fa83a}.rar.r2{background:#2f8de4}.rar.r3{background:#a24ee6}.rar.r4{background:#ee8a2a}
 .iinfo h2{margin:8px 0 4px;font:400 26px/1.1 Bungee;text-transform:uppercase}
 .iinfo>p{margin:0 0 12px;color:var(--dim);font-weight:600}
 .iact{display:flex;flex-direction:column;gap:8px;align-items:stretch}
@@ -714,7 +714,7 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 .ccrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .ccit{--a:#9aa3b2;display:flex;flex-direction:column;padding:0;border:1px solid #ffffff17;border-radius:14px;background:#17121a;color:#fff;font:inherit;text-align:left;cursor:pointer;min-width:0;overflow:hidden;box-shadow:0 8px 20px -12px #000;transition:transform .15s,border-color .15s,box-shadow .15s}
 .ccit:hover,.ccit:focus-visible{transform:translateY(-3px);border-color:color-mix(in srgb,var(--a) 70%,transparent);box-shadow:0 12px 26px -12px color-mix(in srgb,var(--a) 70%,#000)}
-.ccit.r1{--a:#5fd35a}.ccit.r2{--a:#4ea3ff}.ccit.r3{--a:#b874ff}.ccit.r4{--a:#ffa040}
+.ccit.r1{--a:#5fd35a}.ccit.r2{--a:#4ea3ff}.ccit.r3{--a:#b874ff}.ccit.r4{--a:#ffa040}.ccit.r5{--a:#e070ff}
 .ccst{position:relative;display:grid;place-items:center;height:92px;background:radial-gradient(55% 75% at 50% 100%,color-mix(in srgb,var(--a) 30%,transparent),transparent 75%),linear-gradient(#ffffff0a,#ffffff00);overflow:hidden}
 .ccst::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 14px),repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 14px);-webkit-mask:radial-gradient(70% 90% at 50% 100%,#000,transparent);mask:radial-gradient(70% 90% at 50% 100%,#000,transparent)}
 .ccst::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--a),transparent);opacity:.8}
@@ -853,7 +853,7 @@ b:has(> .ntx),h1:has(> .ntx){overflow:visible!important}.pwin h1 .ntx{font-size:
 @keyframes ash{0%{transform:translate(0,0)}50%{transform:translate(4px,-1.2em)}100%{transform:translate(-2px,-2.4em);opacity:0}}
 @keyframes ustorm{0%,57%,59%,62%,100%{background:linear-gradient(#0b0204,#1a0405)}58%,60%{background:linear-gradient(#6a0f0a,#2a0606)}}
 @keyframes bolt{0%,57%{opacity:0}58%{opacity:1}59%{opacity:0}60%{opacity:.85}62%,100%{opacity:0}}
-.lb li .fx-upside,.pod .fx-upside{margin-bottom:8px}.pod .fx-gear5{margin:6px 0 9px}.pod .fx-ssj,.lb li .fx-ssj{margin-top:10px}
+.lb li .fx-upside,.pod .fx-upside{margin-bottom:8px}.pod .fx-gear5{margin:6px 0 9px}.lb li:has(.fx-dragon){padding-top:24px;padding-bottom:24px}.pod .fx-dragon{margin:1.2em .9em 1.6em}.lb li:has(.fx-globe){padding-bottom:16px}.pod .fx-ssj,.lb li .fx-ssj{margin-top:10px}
 @media (prefers-reduced-motion:reduce){.fx-ssj::before,.fxo,.ntp::before,.ntp::after,.fx-hollow::before,.fx-hollow::after,.ntt,.refl{animation:none!important}}
 /* ---- admin tags, set 2 ---- */
 /* Infinite Void */
@@ -979,6 +979,37 @@ b:has(> .ntx),h1:has(> .ntx){overflow:visible!important}.pwin h1 .ntx{font-size:
 @keyframes seawave{to{background-position:40px 100%}}@keyframes seawave2{to{background-position:-30px 100%}}
 .fx-sea .ntp i{left:var(--x);bottom:0;width:5px;height:5px;border-radius:50%;border:1px solid #bff6ff;background:#bff6ff33;opacity:0;animation:seabub 3.4s ease-in infinite;animation-delay:calc(var(--d) * -1.5)}
 @keyframes seabub{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-1.6em) translateX(3px) scale(1.1);opacity:0}}
+/* Mythical: Dragon */
+.fx-dragon{color:#fff1c4;margin:.75em 1.15em;padding:2px 11px 3px;background:radial-gradient(circle at 50% 120%,#ff5a1f55,#0000 60%),radial-gradient(circle at 25% 0,#ffffff12 0 2px,#0000 3px) 0 0/.7em .5em,radial-gradient(circle at 75% 50%,#ffffff10 0 2px,#0000 3px) 0 0/.7em .5em,linear-gradient(180deg,#3a0a0c,#1c0506);box-shadow:0 0 0 1.5px #d4a017,0 0 0 3px #5a0d0d,0 0 14px #ff4a1a99,inset 0 0 10px #ff4a1a55;text-shadow:0 0 2px #000,0 0 8px #ff7a1a,0 0 16px #ff3d1a88;animation:dglow 2.2s ease-in-out infinite}
+.fx-dragon .ntt{text-shadow:none;background:linear-gradient(90deg,#ffe08a,#fff6d8,#ffb02e,#ffe08a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:dmolten 3s linear infinite;filter:drop-shadow(0 0 3px #ff6a1a)}
+@keyframes dglow{0%,100%{box-shadow:0 0 0 1.5px #d4a017,0 0 0 3px #5a0d0d,0 0 12px #ff4a1a88,inset 0 0 10px #ff4a1a44}50%{box-shadow:0 0 0 1.5px #ffd24a,0 0 0 3px #7a1410,0 0 22px #ff5a1acc,inset 0 0 14px #ff6a1a77}}
+@keyframes dmolten{to{background-position:200% 0}}
+.fx-dragon .ntp i{left:var(--x);bottom:-2px;width:3px;height:3px;border-radius:50%;background:#ffb02e;box-shadow:0 0 4px #ff6a1a;opacity:0;animation:demb 2.6s ease-out infinite;animation-delay:calc(var(--d) * -1.2)}
+@keyframes demb{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(calc(var(--dx) * 6px),-1.9em);opacity:0}}
+.drw{position:absolute;inset:0;pointer-events:none;z-index:3}
+.drg,.dtr{position:absolute;left:0;top:0;animation:dpath 7s linear infinite}
+.drg{width:2.8em;height:1.9em;margin:-1.05em 0 0 -1.4em;filter:drop-shadow(0 2px 3px #000a) drop-shadow(0 0 4px #ff4a1a88)}
+.drg svg{width:100%;height:100%;display:block;animation:drot 7s linear infinite}
+.dtr{width:.6em;height:.6em;margin:-.3em 0 0 -.3em;border-radius:50%;background:radial-gradient(circle,#fff3b0,#ffb02e 40%,#ff3d1a99 60%,#ff3d1a00 72%);filter:blur(.5px);animation-delay:calc(var(--k) * .07s);opacity:calc(1 - var(--k) * .14);transform:scale(calc(1 - var(--k) * .11))}
+.dwg{transform-box:view-box;transform-origin:24px 15px;animation:dflap .32s ease-in-out infinite alternate}.dwg2{animation-delay:-.12s}
+@keyframes dflap{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}
+.dfl{transform-box:fill-box;transform-origin:0 50%;opacity:0;animation:dfire 7s linear infinite}
+@keyframes dfire{0%,5%{opacity:0;transform:scaleX(.2)}8%,19%{opacity:1;transform:scaleX(1)}22%,52%{opacity:0;transform:scaleX(.2)}55%,66%{opacity:1;transform:scaleX(1)}69%,100%{opacity:0;transform:scaleX(.2)}}
+@keyframes dpath{0%{left:-.2em;top:-.6em}33%{left:calc(100% + .2em);top:-.6em}38%{left:calc(100% + .85em);top:50%}43%{left:calc(100% + .2em);top:calc(100% + .6em)}83%{left:-.2em;top:calc(100% + .6em)}88%{left:-.85em;top:50%}93%,100%{left:-.2em;top:-.6em}}
+@keyframes drot{0%,30%{transform:rotateY(0) rotate(0)}36%,39%{transform:rotateY(0) rotate(90deg)}45%,80%{transform:rotateY(180deg) rotate(0)}86%,89%{transform:rotateY(180deg) rotate(-90deg)}96%,100%{transform:rotateY(360deg) rotate(0)}}
+/* Mythical: Snow Globe */
+.fx-globe{color:#fff;margin:.35em .2em .85em;padding:4px 15px 11px;border-radius:999px;background:linear-gradient(180deg,#0b2a5c,#1d4f8f 70%,#3d78b8);box-shadow:0 0 0 2px #e8f6ffcc,0 0 0 3.5px #9fd3ff55,inset 0 0 12px #bfe6ff66,0 0 16px #9fd3ff66;text-shadow:0 1px 2px #061a3a,0 0 8px #bfe6ff;transform-origin:50% 140%;animation:gshake 7s ease-in-out infinite}
+.fx-globe .ntt{position:relative;z-index:1}
+.fx-globe .ntp{background:radial-gradient(ellipse 70% 30% at 50% 108%,#f4fbff 0 62%,#cfe6f7 64%,#0000 66%),radial-gradient(ellipse 30% 26% at 10% 104%,#ffffff 0 60%,#0000 63%),radial-gradient(ellipse 30% 26% at 90% 104%,#ffffff 0 60%,#0000 63%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 0L9 6H7L10 10H0L3 6H1Z' fill='%232f8a5a'/%3E%3Cpath d='M4 10h2v3H4z' fill='%235a3a22'/%3E%3Cpath d='M5 0L7 3H3Z' fill='%23fff'/%3E%3C/svg%3E") 5% calc(100% - 3px)/.75em 1.05em no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 0L9 6H7L10 10H0L3 6H1Z' fill='%23256f48'/%3E%3Cpath d='M4 10h2v3H4z' fill='%235a3a22'/%3E%3Cpath d='M5 0L7 3H3Z' fill='%23fff'/%3E%3C/svg%3E") 96% calc(100% - 3px)/.6em .85em no-repeat}
+.fx-globe .ntp i{left:var(--x);top:calc(100% - 7px + var(--dy) * 1px);width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 3px #fff;animation:gsnow 7s linear infinite}
+.fx-globe .ntp i:nth-child(3n){width:2px;height:2px}.fx-globe .ntp i:nth-child(4n){width:4px;height:4px;opacity:.85}
+@keyframes gsnow{0%,56%{top:calc(100% - 7px + var(--dy) * .6px);transform:translateX(0);opacity:.9}60%{top:calc(10% + var(--dy) * 2px);transform:translateX(calc(var(--dx) * 10px));opacity:1}64%{top:calc(25% + var(--dy) * 2px);transform:translateX(calc(var(--dx) * -7px))}70%{top:calc(30% + var(--dy) * 1.5px);transform:translateX(calc(var(--dx) * 6px))}82%{top:calc(55% + var(--dy) * 1px);transform:translateX(calc(var(--dx) * -3px))}94%{transform:translateX(calc(var(--dx) * 2px))}100%{top:calc(100% - 7px + var(--dy) * .6px);transform:translateX(0);opacity:.9}}
+@keyframes gshake{0%,55%,73%,100%{transform:rotate(0) translate(0)}57%{transform:rotate(-7deg) translate(-3px,-2px)}59%{transform:rotate(6deg) translate(3px,-3px)}61%{transform:rotate(-6deg) translate(-3px,-1px)}63%{transform:rotate(5deg) translate(2px,-2px)}65%{transform:rotate(-4deg) translate(-2px,0)}67%{transform:rotate(3deg) translate(1px,-1px)}69%{transform:rotate(-1.5deg)}71%{transform:rotate(.8deg)}}
+.gbase{position:absolute;z-index:-1;left:14%;right:14%;top:calc(100% - 4px);height:.75em;border-radius:2px 2px 7px 7px;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);background:linear-gradient(180deg,#ffd76a 0 22%,#b8860b 22% 30%,#8a5a2b 30%,#5a3418);box-shadow:0 3px 6px #000a}
+.gbase::after{content:'';position:absolute;left:50%;top:42%;width:28%;height:28%;transform:translateX(-50%);border-radius:2px;background:linear-gradient(90deg,#b8860b,#ffe9a0,#b8860b)}
+.gshine{position:absolute;z-index:2;inset:2px 9px 55% 9px;border-radius:999px 999px 40% 40%;background:linear-gradient(180deg,#ffffff55,#ffffff08);pointer-events:none}
+.gshine::after{content:'';position:absolute;left:6%;top:18%;width:12%;height:30%;border-radius:50%;background:#ffffffaa;filter:blur(1px)}
+@media (prefers-reduced-motion:reduce){.fx-globe,.drg,.dtr,.drg svg{animation:none}}
 /* Aurora */
 .fx-aurora{color:#fff;background:linear-gradient(#020812,#061a2a);box-shadow:0 0 0 1px #6dffc455,0 0 16px #3affb033;text-shadow:0 0 3px #001,0 0 10px #6dffc4}
 .fx-aurora .ntp::before,.fx-aurora .ntp::after{content:'';position:absolute;inset:-40% -30%;filter:blur(5px);mix-blend-mode:screen}
@@ -1816,6 +1847,8 @@ const ITEMS={
  tag_tgold:{k:'tag',n:'Gold Trophy',p:99999,g:-4,fx:'tgold',d:'Polished gold with a trophy, a sweeping shine and sparkles. Admin only: not released yet.'},
  tag_tsilver:{k:'tag',n:'Silver Trophy',p:99999,g:-4,fx:'tsilver',d:'Brushed silver with a trophy, a sweeping shine and sparkles. Admin only: not released yet.'},
  tag_tbronze:{k:'tag',n:'Bronze Trophy',p:99999,g:-4,fx:'tbronze',d:'Warm bronze with a trophy, a sweeping shine and sparkles. Admin only: not released yet.'},
+ tag_dragon:{k:'tag',n:'Dragon',p:99999,g:-4,r:5,fx:'dragon',d:'A dragon circles your name, breathing fire, over a plate of glowing scales and embers. Admin only: never sold.'},
+ tag_globe:{k:'tag',n:'Snow Globe',p:99999,g:-4,r:5,fx:'globe',d:'Your name in a snowy glass globe on a wooden base. Every few seconds it shakes and the snow swirls back down. Admin only: never sold.'},
  tag_nova:{k:'tag',n:'Supernova',p:99999,g:-4,fx:'nova',d:'A star at the heart of your name swells, collapses, then explodes in a shockwave of light. Admin only: never sold.'},
  tag_prism:{k:'tag',n:'Prism',p:99999,g:-4,fx:'prism',d:'Clear glass that splits light into a rainbow, sweeping across your name. Admin only: never sold.'},
  tag_aurora:{k:'tag',n:'Aurora',p:99999,g:-4,fx:'aurora',d:'Northern lights ripple behind your name under a sky full of stars. Admin only: never sold.'},
@@ -1832,12 +1865,12 @@ const ITEMS={
  em_float:{k:'emote',n:'Levitate',p:1800,g:-4,d:'Floats above the podium in a glowing aura.'},
 };
 const SHOP_GROUPS=4,DEF_EQ={skin:'digger',hat:'hardhat',tool:'shovel',tag:'plain',emote:'noemote'};
-const RAR=['Common','Uncommon','Rare','Epic','Legendary'];
+const RAR=['Common','Uncommon','Rare','Epic','Legendary','Mythical'];
 /* name tags: a player's name, styled by the tag they wear. Shown on the leaderboard, podium and locker. */
 function nameTag(name,id){
   const it=ITEMS[id],n=esc(name);
   if(!it||it.k!=='tag'||id==='plain')return `<span class="nt">${n}</span>`;
-  const fx=it.fx,N={icy:7,lava:6,galaxy:8,gold:4,toxic:5,zap:4,hollow:8,ssj:9,upside:8,void:10,bankai:7,kame:8,avatar:4,matrix:8,saber:4,nether:14,nova:12,prism:6,aurora:9,bhole:9,holo:5,candy:7,sea:7,tgold:7,tsilver:6,tbronze:5}[fx]||0;let parts='';
+  const fx=it.fx,N={icy:7,lava:6,galaxy:8,gold:4,toxic:5,zap:4,hollow:8,ssj:9,upside:8,void:10,bankai:7,kame:8,avatar:4,matrix:8,saber:4,nether:14,nova:12,prism:6,aurora:9,bhole:9,holo:5,candy:7,sea:7,tgold:7,tsilver:6,tbronze:5,dragon:8,globe:18}[fx]||0;let parts='';
   const MX='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789';
   for(let i=0;i<N;i++)parts+=`<i style="--i:${i};--dx:${(((i*29)%21-10)/10).toFixed(1)};--dy:${(((i*17)%21-10)/10).toFixed(1)};--x:${(i*37+11)%92+4}%;--y:${(i*53+17)%80+10}%;--d:${((i*.61)%2.2).toFixed(2)}s"><b>${fx==='matrix'?Array.from({length:7},(_,j)=>MX[(i*7+j*13)%MX.length]).join(''):''}</b></i>`;
   let st=it.c?`--c:${it.c}`:it.gr?`--g:${it.gr}`:'';
@@ -1845,8 +1878,9 @@ function nameTag(name,id){
   const txt=fx==='gear5'?[...String(name)].map((c,k)=>`<b style="--k:${k}">${esc(c)}</b>`).join(''):n;
   const TCUP={tgold:['#ffe48a','#7a5300'],tsilver:['#ffffff','#4b5463'],tbronze:['#ffd2ad','#5e2f0c']}[fx];
   const cup=TCUP?`<svg class="tcup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="${TCUP[0]}" stroke="${TCUP[1]}" stroke-width="1.4"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="${TCUP[1]}" stroke-width="1.8"/><path d="M11 13h2v4h-2z" fill="${TCUP[1]}"/><rect x="7.5" y="17" width="9" height="3.5" rx="1" fill="${TCUP[0]}" stroke="${TCUP[1]}" stroke-width="1.2"/></svg>`:'';
+  const MYTH=fx==='dragon'?`<span class="drw" aria-hidden="true">${[1,2,3,4,5,6].map(k=>`<i class="dtr" style="--k:${k}"></i>`).join('')}<span class="drg"><svg viewBox="0 0 48 32" overflow="visible"><path class="dfl" d="M44 15Q52 9 62 13Q56 15 63 18Q53 20 44 17Z" fill="url(#dfg)"/><defs><linearGradient id="dfg" x1="0" x2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset=".35" stop-color="#ffb02e"/><stop offset="1" stop-color="#ff3d1f" stop-opacity="0"/></linearGradient><linearGradient id="dbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a3a"/><stop offset="1" stop-color="#8a0f12"/></linearGradient></defs><g class="dwg dwg2"><path d="M22 15L17 3L22 6L26 2L28 7L31 6L28 15Z" fill="#6e0c10"/></g><path d="M15 19Q7 24 3 17Q1 13 4 11" fill="none" stroke="url(#dbg)" stroke-width="3" stroke-linecap="round"/><path d="M4 11L0 8L6 8Z" fill="#ffb02e"/><path d="M17 22l-1 5M26 22l1 5" stroke="#8a0f12" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="22" cy="18" rx="10" ry="5.5" fill="url(#dbg)"/><path d="M14 20Q22 24 31 19" stroke="#ffb35a" stroke-width="1.6" fill="none"/><path d="M29 15Q33 9 37 9L44 11Q46 13 44 16L38 16Q34 17 31 20Z" fill="url(#dbg)"/><path d="M37 9L35 4L39 8M40 9.5L40 5L42 9.8" fill="#ffd27a" stroke="#ffd27a" stroke-width=".8" stroke-linejoin="round"/><circle cx="40" cy="12" r="1.2" fill="#ffe066"/><circle cx="40" cy="12" r="2.4" fill="#ffe06655"/><path d="M18 13Q24 11 29 13" stroke="#ffd27a" stroke-width="1" fill="none" stroke-dasharray="1.5 1.5"/><g class="dwg"><path d="M21 15L14 1L20 5L24 0L27 6L31 3L28 15Z" fill="#b3161b" stroke="#ff6a3d" stroke-width=".9" stroke-linejoin="round"/><path d="M21 15L20 5M24.5 15L24 1M28 15L31 4" stroke="#ff8a5a" stroke-width=".6"/></g></svg></span></span>`:fx==='globe'?`<span class="gbase" aria-hidden="true"></span><span class="gshine" aria-hidden="true"></span>`:'';
   const FXO=['hollow','ssj','void','kame','saber','spidey','nova','cycle','prism','tgold','tsilver','tbronze'];
-  return `<span class="nt ntx ${fx?'fx-'+fx:it.gr?'grad':'solid'}" style="${st}">${N||fx==='bankai'||fx==='nether'?`<span class="ntp">${parts}</span>`:''}<span class="ntt">${cup}${txt}</span>${fx==='upside'?`<span class="refl" aria-hidden="true">${n}</span>`:''}${FXO.includes(fx)?'<span class="fxo"></span>':''}</span>`;
+  return `<span class="nt ntx ${fx?'fx-'+fx:it.gr?'grad':'solid'}" style="${st}">${N||fx==='bankai'||fx==='nether'?`<span class="ntp">${parts}</span>`:''}<span class="ntt">${cup}${txt}</span>${fx==='upside'?`<span class="refl" aria-hidden="true">${n}</span>`:''}${FXO.includes(fx)?'<span class="fxo"></span>':''}${MYTH}</span>`;
 }
 /* podium emotes: secret for now. Only admins with the "Podium emotes" toy on see them. */
 const emotesOn=()=>!!TOY.emotes;
