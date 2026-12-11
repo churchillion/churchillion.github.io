@@ -162,10 +162,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lbpick select{flex:1;min-height:40px;border-radius:10px;border:1px solid #ffffff2a;background:#1a1015;color:#fff;font:700 15px Outfit;padding:0 10px}
 .lb{list-style:none;margin:0;padding:0}
 .lb li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid #ffffff14}
-.lb li b{font:400 15px Bungee;color:var(--dim);text-align:center}
-.lb li:nth-child(1) b{color:var(--gold)}.lb li:nth-child(2) b{color:#d6dbe6}.lb li:nth-child(3) b{color:#d08a4e}
-.lb li span{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lb li em{font:400 15px Bungee;font-style:normal;color:#fff;white-space:nowrap}
+.lb li>b{font:400 15px Bungee;color:var(--dim);text-align:center}
+.lb li:nth-child(1)>b{color:var(--gold)}.lb li:nth-child(2)>b{color:#d6dbe6}.lb li:nth-child(3)>b{color:#d08a4e}
+.lb li>span{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb li>em{font:400 15px Bungee;font-style:normal;color:#fff;white-space:nowrap}
 .lb li.me{background:#ffc83d1c;border-radius:8px}
 .big.alt{background:#ffffff1f;color:#f3e4d2;box-shadow:0 6px 0 #0006}
 .botm{margin-left:4px;font-size:10px;font-style:normal;vertical-align:1px}.pod .botm{margin:1px 0 0}
@@ -314,8 +314,8 @@ body.ingame .acct,body.ingame .coins,body.ingame #sugTop{opacity:0;pointer-event
 .pod{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
 .pod .ch{width:clamp(58px,15vw,92px);height:auto;margin-bottom:-6px;position:relative;z-index:1}
 .pod.p1 .ch{width:clamp(70px,19vw,112px)}
-.pod .tag{margin:2px 0 0}.pod b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px;margin-top:8px}
-.pod em{font:400 18px Bungee;font-style:normal;color:#fff}
+.pod .tag{margin:2px 0 0}.pod>b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px;margin-top:8px}
+.pod>em{font:400 18px Bungee;font-style:normal;color:#fff}
 .pod .step{width:100%;margin-top:6px;border-radius:10px 10px 4px 4px;display:grid;place-items:center;font:400 28px Bungee;color:#3a1010}
 .pod.p1 .step{height:92px;background:linear-gradient(#ffd75e,#e0a520)}.pod.p2 .step{height:66px;background:linear-gradient(#e6eaf1,#aab2c0)}.pod.p3 .step{height:50px;background:linear-gradient(#e7a06a,#b0673a)}
 .pod.me b{color:var(--gold)}
@@ -327,7 +327,7 @@ button.pod.sel .step{box-shadow:0 0 0 3px #fff8,0 0 18px #ffffff55}
 .topans{border:1px solid #ffffff1f;border-radius:14px;background:#ffffff08;padding:10px 12px;margin:0 0 14px;animation:taopen .18s ease-out}
 @keyframes taopen{from{opacity:0;transform:translateY(-6px)}}
 .tah{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid #ffffff14;margin-bottom:4px}
-.tah .ch{width:38px;height:auto;flex:none}.tah>div{flex:1;min-width:0}.tah b{font-weight:800;font-size:16px}.tah small{display:block;color:var(--dim);font-weight:600}
+.tah .ch{width:38px;height:auto;flex:none}.tah>div{flex:1;min-width:0}.tah>div>b{font-weight:800;font-size:16px}.tah small{display:block;color:var(--dim);font-weight:600}
 .tax{background:#ffffff14;border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;flex:none}
 .tar{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid #ffffff0d}.tar:last-child{border:0}
 .tar .n{font:400 13px Bungee;color:var(--dim)}.tq{display:block;font-size:12px;color:var(--dim)}.ta{display:block;font:800 16px Outfit;overflow-wrap:anywhere}
@@ -455,7 +455,7 @@ button.pod.sel .step{box-shadow:0 0 0 3px #fff8,0 0 18px #ffffff55}
 .pcode small{font:800 12px Outfit;letter-spacing:.2em;color:var(--dim)}.pcode b{font:400 clamp(40px,12vw,64px)/1 Bungee;letter-spacing:.18em;color:var(--gold)}
 .pslots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
 .pslot{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:14px;background:#ffffff0b;border:1px solid #ffffff1c;min-height:150px}
-.pslot .ch{width:70px;height:98px}.pslot b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pslot .ch{width:70px;height:98px}.pslot>b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pslot.me{border-color:var(--gold);background:#ffc83d14}
 .pslot.empty{justify-content:center;border-style:dashed;color:var(--dim);font-weight:600;font-size:13px}
 .pslot .kick{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:1px solid #ffffff33;background:#0006;color:#ffb3a8;font:700 16px/1 Outfit}
@@ -519,7 +519,7 @@ button.pod.sel .step{box-shadow:0 0 0 3px #fff8,0 0 18px #ffffff55}
 @keyframes rgbc{0%,100%{color:#ff3b5c}17%{color:#ff9f1c}33%{color:#ffe03d}50%{color:#3ddc6a}67%{color:#2fb8ff}83%{color:#a46bff}}
 @keyframes aura{50%{transform:scale(1.12);opacity:.3}}
 @keyframes twk{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(90deg);opacity:1}}
-@media (prefers-reduced-motion:reduce){.ch .rgbw,.ch .aura,.ch .sp{animation:none}.ch .sp{opacity:.8}}.prow b{display:block}.prow small{color:var(--dim);font-weight:600}
+@media (prefers-reduced-motion:reduce){.ch .rgbw,.ch .aura,.ch .sp{animation:none}.ch .sp{opacity:.8}}.prow>div>b{display:block}.prow small{color:var(--dim);font-weight:600}
 .confetti{position:fixed;top:-12px;z-index:60;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:rain linear forwards}
 .cta.gift .pv{width:74px;flex:0 0 74px}.cta.gift .pv .ch{width:100%;height:auto}
 /* suggestions */
@@ -779,8 +779,8 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 /* RGB Gamer */
 .fx-rgb{color:#fff;background:linear-gradient(90deg,#ff3d3d,#ffd23d,#3bd16f,#3dd6ff,#7d5bff,#ff4fb0,#ff3d3d);background-size:300% 100%;animation:rgbslide 3s linear infinite;text-shadow:0 1px 2px #000a,0 0 6px #0006;box-shadow:0 0 14px #ffffff55}
 @keyframes rgbslide{to{background-position:300% 0}}
-.pod .nt{max-width:100%}.pod b{overflow:visible}.pod b .ntx{margin-top:2px}
-.lb li span{overflow:visible}.lb li span .nt{max-width:100%}
+.pod .nt{max-width:100%}.pod>b{overflow:visible}.pod b .ntx{margin-top:2px}
+.lb li>span{overflow:visible}.lb li>span>.nt{max-width:100%}
 .tah b .ntx{font-size:15px}
 
 /* ---- podium emotes (admin preview) ---- */
@@ -853,7 +853,7 @@ b:has(> .ntx),h1:has(> .ntx){overflow:visible!important}.pwin h1 .ntx{font-size:
 @keyframes ash{0%{transform:translate(0,0)}50%{transform:translate(4px,-1.2em)}100%{transform:translate(-2px,-2.4em);opacity:0}}
 @keyframes ustorm{0%,57%,59%,62%,100%{background:linear-gradient(#0b0204,#1a0405)}58%,60%{background:linear-gradient(#6a0f0a,#2a0606)}}
 @keyframes bolt{0%,57%{opacity:0}58%{opacity:1}59%{opacity:0}60%{opacity:.85}62%,100%{opacity:0}}
-.lb li .fx-upside,.pod .fx-upside{margin-bottom:8px}.pod .fx-ssj,.lb li .fx-ssj{margin-top:10px}
+.lb li .fx-upside,.pod .fx-upside{margin-bottom:8px}.pod .fx-gear5{margin:6px 0 9px}.pod .fx-ssj,.lb li .fx-ssj{margin-top:10px}
 @media (prefers-reduced-motion:reduce){.fx-ssj::before,.fxo,.ntp::before,.ntp::after,.fx-hollow::before,.fx-hollow::after,.ntt,.refl{animation:none!important}}
 /* ---- admin tags, set 2 ---- */
 /* Infinite Void */
