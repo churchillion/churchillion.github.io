@@ -1076,6 +1076,63 @@ b:has(> .ntx),h1:has(> .ntx){overflow:visible!important}.pwin h1 .ntx{font-size:
 @keyframes cyc{to{--cy:360deg}}
 @media (prefers-reduced-motion:reduce){.fx-nova .ntp::before,.fx-nova .ntp::after,.fx-nova .fxo,.fx-bhole .ntp::before,.fx-holo,.fx-cycle .fxo,.fx-aurora .ntp::before,.fx-aurora .ntp::after{animation:none!important}}
 
+
+/* ===== Page revamp: hero cards, section headers and cards in the shop/locker style ===== */
+#pgLb{--ac:#ffc83d;--acd:#9a5a08}#pgArch{--ac:#3fc3d6;--acd:#125e78}#pgParty{--ac:#ff4fb0;--acd:#8a1d5a}#pgSet,#pgStats{--ac:#8b7bff;--acd:#3a2d9a}
+.phead,.phero{position:relative;display:flex;align-items:center;gap:16px;margin:0 0 18px;padding:18px;border-radius:18px;overflow:hidden;border:1px solid #ffffff14;
+ background:radial-gradient(85% 150% at 6% 100%,color-mix(in srgb,var(--ac,#ffc83d) 36%,transparent),transparent 70%),radial-gradient(55% 90% at 100% 0%,color-mix(in srgb,var(--ac,#ffc83d) 12%,transparent),transparent),linear-gradient(#2a1a22,#1d1218);box-shadow:0 4px 0 #0006}
+.phead::before,.phero::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 12% 100%,#ffffff08 0 5deg,transparent 5deg 15deg);pointer-events:none;-webkit-mask:linear-gradient(90deg,#000,transparent 70%);mask:linear-gradient(90deg,#000,transparent 70%)}
+.phead>*,.phero>*{position:relative}
+.phead h1,.phero h1{margin:0;font:400 clamp(28px,7vw,42px)/1.02 Bungee;font-style:italic;letter-spacing:.02em;color:#fff;text-shadow:0 4px 0 var(--acd,#8a2a1f),0 0 26px color-mix(in srgb,var(--ac,#ffc83d) 45%,transparent)}
+.phead p,.phero p{margin:6px 0 0;color:#e9dccd;font-weight:600}
+.phead .crest.sm{width:66px;filter:drop-shadow(0 6px 12px #0009)}
+.phero .dawgsvg{filter:drop-shadow(0 8px 14px #0009)}
+.pkick{display:inline-block;margin-bottom:6px;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--ac,#ffc83d) 22%,#0000);border:1px solid color-mix(in srgb,var(--ac,#ffc83d) 50%,#0000);font:400 11px Bungee;letter-spacing:.08em;color:var(--ac,#ffc83d)}
+.seg{padding:5px;border-radius:14px;background:#0004;border:1px solid #ffffff12}
+.seg button{border-radius:10px;font:400 14px Bungee;letter-spacing:.04em}
+.seg button.on{box-shadow:0 3px 0 #a86f0a}
+.lbpick{margin:-4px 0 18px}.lbpick select{border-radius:12px;background:#0004;border-color:#ffffff1f;min-height:44px}
+.cta{border-radius:18px;box-shadow:0 4px 0 #0006;position:relative;overflow:hidden}
+.cta b{font-style:italic}
+.ssec2{margin:22px 0 0}
+/* podium stage */
+.podium{position:relative;padding:22px 12px 0;margin:6px 0 12px;border-radius:18px;border:1px solid #ffffff12;
+ background:radial-gradient(60% 70% at 50% 25%,#ffc83d26,transparent 70%),repeating-conic-gradient(from 0deg at 50% 30%,#ffffff07 0 6deg,transparent 6deg 18deg),linear-gradient(#26171e,#1a1015);box-shadow:0 4px 0 #0006}
+.podium>.pod:first-child,.podium>.pod:last-child{padding-bottom:0}
+.pod .step{border-radius:12px 12px 0 0;box-shadow:inset 0 3px 0 #ffffff55,inset 0 -6px 0 #0002}
+.cheatnote{margin:0 0 10px}
+/* ranking rows */
+.lb li{margin:0 0 7px;padding:9px 12px 9px 8px;border:1px solid #ffffff10;border-radius:12px;background:linear-gradient(90deg,#ffffff0d,#ffffff04);grid-template-columns:32px minmax(0,1fr) auto}
+.lb li>b{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#ffffff10;font-size:13px;color:#d8cbbd}
+.lb li:nth-child(-n+7)>b{background:#ffc83d22;color:var(--gold)}
+.lb li>em{color:var(--gold);font-size:16px}.lb li>em::after{content:" PTS";font:800 10px Outfit;letter-spacing:.08em;color:var(--dim)}
+.lb li.me{background:linear-gradient(90deg,#ffc83d33,#ffc83d0d);border-color:#ffc83d77;border-radius:12px}
+.lb li:has(.botm){background:#ffffff06}
+.lbfoot{margin-top:10px}
+/* archive */
+.arow{grid-template-columns:auto minmax(0,1fr) auto;gap:14px;padding:12px;border-radius:14px;border:1px solid #ffffff10;background:linear-gradient(90deg,#ffffff0d,#ffffff04);margin-bottom:9px;box-shadow:0 3px 0 #0005}
+.anum{display:grid;place-items:center;width:54px;height:54px;border-radius:12px;background:radial-gradient(120% 90% at 50% 20%,#59d6e6,#1f8aa3 55%,#0f4a5e);box-shadow:inset 0 0 0 2px #8fe6f088,0 3px 0 #0006;font:400 11px Bungee;color:#dff8fb;line-height:1;text-align:center}
+.anum b{display:block;font:400 22px Bungee;color:#fff;margin-top:2px}
+.arow.best .anum{background:radial-gradient(120% 90% at 50% 20%,#ffe07a,#e0a520 55%,#8a5a08);box-shadow:inset 0 0 0 2px #ffe9a888,0 3px 0 #0006;color:#5a3600}
+.arow.best .anum b{color:#3a1f00}
+.arow h4{font-style:italic;color:#fff;font-size:16px}
+.arow .play{border-radius:10px;font:400 14px Bungee;letter-spacing:.04em;box-shadow:0 4px 0 #a86f0a}
+.arow .play:active{transform:translateY(3px);box-shadow:0 1px 0 #a86f0a}
+.apill{display:inline-block;margin:6px 6px 0 0;padding:2px 9px;border-radius:99px;background:#ffffff12;font:800 12px Outfit;color:#e9dccd}
+.apill.g{background:#ffc83d26;color:var(--gold)}.apill.t{background:#3fc3d626;color:#7fe3ef}
+/* results */
+.rtop{position:relative;margin:10px 0 0;padding:18px 18px 16px;border-radius:18px;border:1px solid #ffffff14;overflow:hidden;
+ background:radial-gradient(70% 120% at 0% 0%,#ffc83d2a,transparent 70%),radial-gradient(60% 100% at 100% 100%,#5ec8e824,transparent 70%),linear-gradient(#2a1a22,#1d1218);box-shadow:0 4px 0 #0006}
+.rtop .score{margin-top:0}
+.rtop .score b{font-style:italic;text-shadow:0 5px 0 #8a2a1f,0 0 30px #ffc83d44}
+.sec{margin:30px 0 12px;font:400 clamp(17px,4.2vw,22px) Bungee;font-style:italic;letter-spacing:.02em;color:#fff}
+.sec::after{border-top:2px solid #ffffff14}
+.cores{padding:14px 12px 12px;border-radius:16px;border:1px solid #ffffff10;background:linear-gradient(#ffffff0a,#ffffff03)}
+.tube{border-radius:12px;box-shadow:inset 0 0 0 2px #ffffff10}
+.legend{gap:7px}
+.legend div{border:1px solid #ffffff10;border-radius:12px;background:#ffffff08;padding:10px 12px}
+.legend div.me{background:linear-gradient(90deg,#ffc83d2e,#ffc83d0a);border-color:#ffc83d77}
+details{border-radius:14px;border-color:#ffffff14;background:linear-gradient(90deg,#ffffff0b,#ffffff04)}
 /* ===== Holiday theme (html.hol, on all of December) ===== */
 .hol .sky{background:linear-gradient(#86afd8,#c9def0 55%,#f1e4ee)}
 .hol .sun{background:#fffaf0;box-shadow:0 0 70px 26px #fff4d677}
@@ -1820,16 +1877,16 @@ function results(R,fresh){
   const arch=R.mode==='archive',label=daily?`DAILY DIG #${DAYNUM(R.day)}`:arch?`ARCHIVE DIG #${DAYNUM(R.day)}`:R.mode==='practice'?'TIME MACHINE DIG':'ENDLESS DIG';
   $('#rin').innerHTML=`
    <div class="rhead"><b>CHURCHILLION</b><span>${label} COMPLETE</span></div>
-   <div class="score"><b id="fScore">${fresh?0:s}</b><span>−${fmt(R.depth)}m</span></div>
+   <div class="rtop"><div class="score"><b id="fScore">${fresh?0:s}</b><span>−${fmt(R.depth)}m</span></div>
    <div class="bell"><svg viewBox="0 0 700 150" preserveAspectRatio="none"><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8e8" stop-opacity=".55"/><stop offset="1" stop-color="#5ec8e8" stop-opacity=".05"/></linearGradient></defs><path d="${path}L700 150L0 150Z" fill="#ffffff0c"/>${upTo?`<path d="${upTo}L${Math.min(s,700)} 150L0 150Z" fill="url(#bg1)"/>`:''}<path d="${path}" fill="none" stroke="#5ec8e8" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="you" style="left:${clamp(s/700*100,0,100)}%"></div></div>
    <div class="axis">${[0,100,200,300,400,500,600,700].map(v=>`<span>${v}</span>`).join('')}</div>
-   <div class="pct">BETTER THAN ${pc}% OF DIGGERS</div>
+   <div class="pct">BETTER THAN ${pc}% OF DIGGERS</div></div>
    <p class="note">${daily?`You've played today's dig. A new one unlocks in ${untilReset()}.`:arch?`Replay of the ${longDay(R.day)} dig. Archive runs don't count for the leaderboard.<br><b id="archBest">${archBestLine(R.day)}</b>`:'Endless digs deal 7 random prompts each time.'}${daily?'':`<br><span class="coinhint">${COIN} Only the daily dig pays coins: every point you score there is a coin for the shop.</span>`}</p>${daily?'<div class="post" id="postBox"></div>':''}
-   <div class="sec">CORE SAMPLES · DEEPER = RARER</div>
+   <div class="sec">Core samples</div>
    <div class="cores">${R.log.map((l,i)=>{const c=l.ti>=0?TIERS[l.ti].c:'#5a5560';return `<div class="core"><div class="tube"><div class="fill" data-h="${l.pts}" style="background:linear-gradient(#6e4a2a,${c})">${l.ti>=0?ICON[l.ti](c):''}</div></div><small>${i+1}</small><b style="color:${c}">${l.pts}</b></div>`}).join('')}</div>
-   <div class="sec">WHERE YOU LANDED</div>
+   <div class="sec">Where you landed</div>
    <div class="legend">${bands.map((b,i)=>`<div class="${i===ti?'me':''}">${ICON[i](TIERS[i].c)}<b style="color:${TIERS[i].c}">${b[0]}</b><span>${b[1]}</span></div>`).join('')}</div>
-   <div class="sec">EVERY ANSWER YOU COULD HAVE DUG UP</div>
+   <div class="sec">Every answer you could have dug up</div>
    <div id="allAns">${allAnsHTML(R)}</div>
    <div class="rbtns"><button class="big" id="again">${daily?'Try endless dig ∞':arch?'Replay this day ↻':'Dig again ∞'}</button>${arch?'<button class="chipbtn" id="toArch">Archive</button>':''}<button class="chipbtn" id="copy">Copy result</button></div>
    <div style="margin-top:12px;text-align:center"><button class="chipbtn" id="surface">Back to the surface</button></div>`;
@@ -2221,9 +2278,9 @@ async function renderLb(){
   const myIdx=rows.findIndex(isMe);
   $('#lbMain').innerHTML=`<p class="cheatnote">Cheating to get a higher score is discouraged.</p><div class="podium">${podium}</div>
    <p class="dim center small tophint">${rows.length?peek?'Tap someone on the podium to see their answers':"Finish today's dig to see the top 3's answers":''}</p><div id="topAns"></div>
-   <ol class="lb" start="4">${rows.slice(3).map((r,i)=>`<li class="${isMe(r)?'me':''}"><b>${i+4}</b><span>${nameTag(r.username,(isMe(r)?EQ():safeEq(r.equipped)).tag)}${r.bot?'<i class="botm" title="Bot" aria-label="bot">🤖</i>':`<span class="trw" data-u="${esc(r.username)}"></span>`}</span><em>${r.score}</em></li>`).join('')}</ol>
+   ${rows.length>3?`<div class="shd ssec2"><h3>Rankings</h3><span class="timer">${rows.length} diggers</span></div>`:''}<ol class="lb" start="4">${rows.slice(3).map((r,i)=>`<li class="${isMe(r)?'me':''}"><b>${i+4}</b><span>${nameTag(r.username,(isMe(r)?EQ():safeEq(r.equipped)).tag)}${r.bot?'<i class="botm" title="Bot" aria-label="bot">🤖</i>':`<span class="trw" data-u="${esc(r.username)}"></span>`}</span><em>${r.score}</em></li>`).join('')}</ol>
    ${ME&&myIdx<0&&isT?`<p class="dim center">Finish today's daily dig and your score lands here automatically.</p>`:''}
-   <p class="dim center small">${real.length} real ${real.length===1?'player':'players'} · bot accounts are labeled${note?' · '+note:''}</p>`;
+   <p class="dim center small lbfoot">${real.length} real ${real.length===1?'player':'players'} · bot accounts are labeled${note?' · '+note:''}</p>`;
   loadTrophies().then(fillTrophies);
   if(peek)$('#lbMain').querySelectorAll('[data-top]').forEach(b=>b.onclick=()=>showTop(day,rows[+b.dataset.top],+b.dataset.top,isMe(rows[+b.dataset.top])));
 }
@@ -3069,8 +3126,8 @@ async function renderArch(){
   const B=$('#archBody'),draw=()=>{
     const days=pastDays();
     B.innerHTML=`<div class="phead"><img class="crest sm" src="logo.png" alt=""><div><h1>Archive</h1><p>Replay any past daily dig as many times as you want. Archive runs never count for the leaderboard.</p></div></div>
-     ${days.length?days.map(k=>{const i=archInfo(k);return `<div class="arow${i.best!=null?' best':''}"><div><h4>Daily #${DAYNUM(k)}<small>${longDay(k)}</small></h4>
-       <p>${i.daily!=null?`Daily score <b>${i.daily}</b> · `:''}${i.best!=null?`Best replay <b class="pb">${i.best}</b> · ${i.plays} ${i.plays===1?'play':'plays'}`:'Not replayed yet'}</p></div>
+     ${days.length?`<div class="shd"><h3>Past digs</h3><span class="timer">${days.length} digs</span></div>`:''}${days.length?days.map(k=>{const i=archInfo(k);return `<div class="arow${i.best!=null?' best':''}"><div class="anum">DIG<b>${DAYNUM(k)}</b></div><div><h4>${longDay(k)}</h4>
+       <p>${i.daily!=null?`<span class="apill">Daily ${i.daily}</span>`:''}${i.best!=null?`<span class="apill g">Best ${i.best}</span><span class="apill">${i.plays} ${i.plays===1?'play':'plays'}</span>`:'<span class="apill t">Not replayed yet</span>'}</p></div>
        <button class="play" data-day="${k}">${i.best!=null?'Replay':'Play'}</button></div>`}).join('')
       :`<p class="dim center">No past digs yet. Check back after today's dig.</p>`}`;
     B.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{const d=b.dataset.day;if(!DAILY[d])return;closePages();start('archive',DAILY[d],d)});
