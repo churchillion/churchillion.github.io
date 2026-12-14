@@ -38,3 +38,5 @@
 - Every migration ends by revoking execute on all functions, then granting the full public RPC list to `anon, authenticated`. Copy the previous list forward when you add functions.
 - **Never commit the admin password** (or its hash) to the repo. Set it privately in the SQL editor.
 - Never commit or share the Supabase secret key. The publishable key in index.html is public by design.
+- Holiday theme: `html.hol`, on automatically all of December (`?holiday=0` / `?holiday=1` to force). Snow, lights strings (`.hstr`), Santa hat on the crest, snowy school + snowman in `build()`, snow caps drawn per element width by `capSVG()` (selector `SCSEL`). All holiday CSS is under `.hol`.
+- Page style: pages open with a hero card (`.phead`/`.phero`, accent per page via `--ac`/`--acd`), shop-style section headers (`.shd` + `.timer` chip), card rows (`.lb li`, `.arow` with `.anum`), results hero `.rtop`.
