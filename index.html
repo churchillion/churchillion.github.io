@@ -773,6 +773,18 @@ body.fx-fire::after{content:'';position:fixed;inset:0;z-index:65;pointer-events:
 @keyframes cpuff{0%{transform:translateY(5px) scale(.3);opacity:0}35%{opacity:.9}100%{transform:translateY(-12px) scale(1.2);opacity:0}}
 @keyframes neon{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.45}}
 /* Overcharged */
+.fx-hyper{color:#f2fbff;background:radial-gradient(ellipse at 50% 50%,#1b3a8a 0%,#0a1440 45%,#04061a 100%);box-shadow:0 0 0 1.5px #7fd6ff99,0 0 14px #3d8bff88;text-shadow:0 0 8px #7fd6ff,0 0 2px #fff;overflow:hidden;animation:hypbreath 3.2s ease-in-out infinite}
+.fx-hyper::before{content:'';position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 50%,#7fd6ff66,#0000 60%);animation:hypcore 3.2s ease-in-out infinite}
+.fx-hyper .ntp i{left:50%;top:var(--y);width:2px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,#fff0,#fff,#bfe8ff);transform-origin:left center;opacity:0;animation:warp 1.6s cubic-bezier(.5,0,.9,.6) infinite;animation-delay:calc(var(--d) * -1)}
+.fx-hyper .ntp i:nth-child(odd){transform:scaleX(-1);animation-name:warpL}
+@keyframes warp{0%{opacity:0;transform:translateX(0) scaleX(1)}20%{opacity:.55}100%{opacity:0;transform:translateX(calc(var(--dx) * 8px + 55px)) scaleX(14)}}
+@keyframes warpL{0%{opacity:0;transform:translateX(0) scaleX(-1)}20%{opacity:.55}100%{opacity:0;transform:translateX(calc(var(--dx) * 8px - 55px)) scaleX(-14)}}
+@keyframes hypbreath{0%,100%{box-shadow:0 0 0 1.5px #7fd6ff99,0 0 12px #3d8bff77}50%{box-shadow:0 0 0 1.5px #bfe8ff,0 0 20px #3d8bffcc}}
+@keyframes hypcore{0%,100%{opacity:.5;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.fx-pepper{color:#b3121f;background:repeating-linear-gradient(-45deg,#fff 0 9px,#e8202f 9px 16px,#fff 16px 19px,#ff8a94 19px 21px);background-size:200% 100%;animation:pepslide 6s linear infinite;box-shadow:0 0 0 1.5px #e8202f,0 0 10px #ff6b7a66;text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 1px #fff;font-weight:900}
+.fx-pepper .ntp i{left:var(--x);top:var(--y);width:5px;height:5px;background:radial-gradient(circle,#fff,#dff6ff 50%,#fff0 70%);opacity:0;animation:pepsp 2.6s ease-in-out infinite;animation-delay:calc(var(--d) * -1.2)}
+@keyframes pepslide{to{background-position:-60px 0}}
+@keyframes pepsp{0%,100%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.2) rotate(45deg)}}
 .fx-zap{color:#effcff;background:linear-gradient(90deg,#071433,#0f2f6e,#071433);box-shadow:0 0 0 1.5px #5ec8e8,0 0 14px #5ec8e8aa;text-shadow:0 0 6px #5ec8e8,0 0 2px #fff;animation:zap 2.2s steps(1) infinite}
 .fx-zap .ntp i{left:var(--x);top:var(--y);width:9px;height:2px;background:#ffe866;box-shadow:0 0 5px #ffe866;transform:rotate(-35deg);opacity:0;animation:spark 1.1s steps(1) infinite;animation-delay:calc(var(--d) * -1)}
 @keyframes zap{0%,100%{transform:none}46%{transform:translate(1px,-1px)}48%{transform:translate(-1px,1px)}50%{transform:none}}
@@ -1109,6 +1121,11 @@ b:has(> .ntx),h1:has(> .ntx){overflow:visible!important}.pwin h1 .ntx{font-size:
 .lb li.me{background:linear-gradient(90deg,#ffc83d33,#ffc83d0d);border-color:#ffc83d77;border-radius:12px}
 .lb li:has(.botm){background:#ffffff06}
 .lbfoot{margin-top:10px}
+.lbmore{display:flex;flex-direction:column;align-items:center;gap:2px;margin:14px auto 0;min-width:200px}.lbmore small{font:600 12px/1 inherit;opacity:.75;letter-spacing:0;text-transform:none}
+.ckrow{align-items:flex-start}.ckrow.held{border-color:#ff5a5a55;background:#ff5a5a0d}.ckrow.removed{opacity:.55}.ckrow.approved{border-color:#7ad97a44}
+.cksus{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-content:center;text-align:center;border:3px solid var(--c);color:var(--c);line-height:1}.cksus b{font-size:19px}.cksus small{font-size:10px;opacity:.8}
+.ckwhy{margin:6px 0 6px 18px;padding:0;font-size:13px}.ckwhy li{margin:2px 0}
+.cklog{display:flex;flex-wrap:wrap;gap:5px}.ckans{font-size:12px;border:1px solid;border-radius:8px;padding:3px 7px;background:#ffffff08}.ckans small{opacity:.7}
 /* archive */
 .arow{grid-template-columns:auto minmax(0,1fr) auto;gap:14px;padding:12px;border-radius:14px;border:1px solid #ffffff10;background:linear-gradient(90deg,#ffffff0d,#ffffff04);margin-bottom:9px;box-shadow:0 3px 0 #0005}
 .anum{display:grid;place-items:center;width:54px;height:54px;border-radius:12px;background:radial-gradient(120% 90% at 50% 20%,#59d6e6,#1f8aa3 55%,#0f4a5e);box-shadow:inset 0 0 0 2px #8fe6f088,0 3px 0 #0006;font:400 11px Bungee;color:#dff8fb;line-height:1;text-align:center}
@@ -1916,6 +1933,9 @@ const ITEMS={
  robot:{k:'skin',n:'Robot',p:600,g:1},
  lab:{k:'skin',n:'Mad Scientist',p:600,g:2},
  astro:{k:'skin',n:'Astronaut',p:1080,g:2},
+ skipatrol:{k:'skin',n:'Ski Patrol',p:960,g:2,d:'Red ski patrol jacket with a white cross, a striped scarf and snow goggles.'},
+ snowday:{k:'skin',n:'Snow Day',p:540,g:2,d:'A puffy teal winter jacket, a knit scarf and snow boots.'},
+ referee:{k:'skin',n:'Referee',p:360,g:-5,d:'Black and white stripes and a whistle. Calls it like they see it.'},
  night:{k:'skin',n:'Night Shift',p:480,g:3},
  lunch:{k:'skin',n:'Lunch Legend',p:660,g:3},
  none:{k:'hat',n:'No hat',p:0,g:-2},
@@ -1975,6 +1995,9 @@ const ITEMS={
  tag_candy:{k:'tag',n:'Cotton Candy',p:540,g:-5,fx:'candy',d:'A pastel pink, purple and blue swirl that slowly drifts, with little puffs floating up.'},
  tag_neon:{k:'tag',n:'Neon Sign',p:650,g:1,fx:'neon',d:'A pink neon sign that buzzes and flickers like it\'s about to burn out.'},
  tag_lava:{k:'tag',n:'Molten',p:1320,g:2,fx:'lava',d:'Flowing lava colors with embers floating up off your name.'},
+ tag_hyper:{k:'tag',n:'Hyperdrive',p:1250,g:2,fx:'hyper',d:'Stars stretch into light streaks as your name jumps to warp speed, with a blue engine glow.'},
+ tag_pepper:{k:'tag',n:'Peppermint',p:480,g:-5,fx:'pepper',d:'Red and white candy cane stripes that slowly slide, with a frosty sparkle.'},
+ tag_matcha:{k:'tag',n:'Matcha',p:240,g:-5,gr:'linear-gradient(90deg,#7fae4f,#c8e08a)'},
  tag_zap:{k:'tag',n:'Overcharged',p:1080,g:2,fx:'zap',d:'Electric blue with sparks crackling around your name.'},
  tag_galaxy:{k:'tag',n:'Galaxy Brain',p:1500,g:3,fx:'galaxy',d:'A drifting purple nebula full of twinkling stars.'},
  tag_rgb:{k:'tag',n:'RGB',p:1500,g:-5,r:4,fx:'rgb',d:'Cycles through every color there is. Nothing is louder on the leaderboard.'},
@@ -2017,7 +2040,7 @@ const RAR=['Common','Uncommon','Rare','Epic','Legendary','Mythical'];
 function nameTag(name,id){
   const it=ITEMS[id],n=esc(name);
   if(!it||it.k!=='tag'||id==='plain')return `<span class="nt">${n}</span>`;
-  const fx=it.fx,N={icy:7,lava:6,galaxy:8,gold:4,toxic:5,zap:4,hollow:8,ssj:9,upside:8,void:10,bankai:7,kame:8,avatar:4,matrix:8,saber:4,nether:14,nova:12,prism:6,aurora:9,bhole:9,holo:5,candy:7,sea:7,tgold:7,tsilver:6,tbronze:5,dragon:8,globe:18}[fx]||0;let parts='';
+  const fx=it.fx,N={icy:7,lava:6,galaxy:8,gold:4,toxic:5,zap:4,hollow:8,ssj:9,upside:8,void:10,bankai:7,kame:8,avatar:4,matrix:8,saber:4,nether:14,nova:12,prism:6,aurora:9,bhole:9,holo:5,candy:7,sea:7,tgold:7,tsilver:6,tbronze:5,dragon:8,globe:18,hyper:12,pepper:6}[fx]||0;let parts='';
   const MX='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789';
   for(let i=0;i<N;i++)parts+=`<i style="--i:${i};--dx:${(((i*29)%21-10)/10).toFixed(1)};--dy:${(((i*17)%21-10)/10).toFixed(1)};--x:${(i*37+11)%92+4}%;--y:${(i*53+17)%80+10}%;--d:${((i*.61)%2.2).toFixed(2)}s"><b>${fx==='matrix'?Array.from({length:7},(_,j)=>MX[(i*7+j*13)%MX.length]).join(''):''}</b></i>`;
   let st=it.c?`--c:${it.c}`:it.gr?`--g:${it.gr}`:'';
@@ -2049,6 +2072,9 @@ const SKINS={
  lunch:{shirt:'#e9e3d6',apron:'#7fb3d5',pants:'#4a4a55',shoes:'#fff',skin:'#d9a17a',hair:'#7b4a2a',net:1},
  astro:{shirt:'#eef2f6',pants:'#eef2f6',shoes:'#9aa3ad',skin:'#f1c27d',hair:'#5a3420',helmet:1,patch:1},
  skeleton:{shirt:'#1a1a1f',pants:'#1a1a1f',shoes:'#1a1a1f',skin:'#f2efe6',head:'skull',bones:1},
+ skipatrol:{shirt:'#d6332f',cross:1,scarf:['#1f3fa8','#fff'],pants:'#2a2a33',shoes:'#f4f4f0',skin:'#e8b48a',hair:'#3a2418',ski:1},
+ snowday:{shirt:'#2bb3b1',puff:'#1f8e8c',scarf:['#ff4f6a','#ffd23f'],pants:'#3b4a6b',shoes:'#7b4a2a',skin:'#c68a5a',hair:'#1d140f'},
+ referee:{shirt:'#f4f4f0',stripes:1,pants:'#1b1b22',shoes:'#1b1b22',skin:'#f1c27d',hair:'#7b4a2a',whistle:1},
  robot:{shirt:'#9aa3ad',pants:'#6e7680',shoes:'#3a3f46',skin:'#b6bec7',head:'robot',bolts:1},
  rgbdawg:{shirt:'currentColor',logo:3,pants:'#17151f',shoes:'#f4f4f0',skin:'#c9c6c0',head:'dog',shorts:1,leg:'#c9c6c0',rgb:1,eye:'currentColor'},
  champ_gold:{shirt:'url(#mt1)',metal:1,medal:['#ffc83d','#b8860b','1'],pants:'#2a2530',shoes:'#ffc83d',skin:'#f1c27d',hair:'#5a3420'},
@@ -2109,12 +2135,18 @@ function charSVG(eq,cls=''){
   if(S.patch)s+=`<circle cx="33" cy="57" r="3" fill="#d6453a"/><rect x="44" y="55" width="7" height="5" rx="1" fill="#1f3fa8"/>`;
   if(S.medal){const[mc,md,mn]=S.medal;s+=`<path d="M33 49L40.5 63L48 49" fill="none" stroke="#1f3fa8" stroke-width="3.2" stroke-linejoin="round"/><path d="M35.5 49L40.5 59" stroke="#2fa84f" stroke-width="1.2"/><path d="M45.5 49L40.5 59" stroke="#2fa84f" stroke-width="1.2"/><path d="M28 76L53 76" stroke="${md}" stroke-width="2.2" opacity=".55"/><path d="M29 55L35 79" stroke="#fff" stroke-width="2" opacity=".22"/><circle cx="40.5" cy="67" r="6.2" fill="${mc}" stroke="${md}" stroke-width="1.4"/><circle cx="40.5" cy="67" r="4.2" fill="none" stroke="${md}" stroke-width=".7" opacity=".7"/><text x="40.5" y="70" font-family="Bungee,sans-serif" font-size="7.5" fill="${md}" text-anchor="middle">${mn}</text><path class="mglint" d="M37 63.5l1.2 2.4 2.4 1.2-2.4 1.2-1.2 2.4-1.2-2.4-2.4-1.2 2.4-1.2z" fill="#fff"/>`}
   if(S.bolts)s+=`<rect x="32" y="56" width="17" height="12" rx="2" fill="#6e7680"/><circle cx="36" cy="62" r="2" fill="#ff4fb0"/><circle cx="40.5" cy="62" r="2" fill="#5ec8e8"/><circle cx="45" cy="62" r="2" fill="#ffc83d"/>`;
+  if(S.puff)s+=`<path d="M27 57.5h27M26.5 65h28M27 72.5h27" stroke="${S.puff}" stroke-width="1.8" stroke-linecap="round"/><path d="M40.5 50v29" stroke="${S.puff}" stroke-width="1.3"/>`;
+  if(S.stripes)s+=`<clipPath id="refc"><rect x="26" y="48" width="29" height="32" rx="9"/></clipPath><g clip-path="url(#refc)" fill="#1b1b22"><rect x="29" y="47" width="3.6" height="34"/><rect x="36.5" y="47" width="3.6" height="34"/><rect x="44" y="47" width="3.6" height="34"/><rect x="51.5" y="47" width="3.6" height="34"/></g><path d="M34 49L40.5 54L47 49" fill="none" stroke="#1b1b22" stroke-width="2.4"/>`;
+  if(S.whistle)s+=`<path d="M36 50Q40 60 44 50" stroke="#ff7a2a" stroke-width="1" fill="none"/><rect x="38.5" y="58" width="6" height="3.6" rx="1.6" fill="#c9ccd2" stroke="#6e7680" stroke-width=".7"/>`;
+  if(S.cross)s+=`<rect x="28" y="59" width="8.5" height="8.5" rx="1" fill="#fff"/><rect x="31.2" y="60.3" width="2.2" height="6" fill="#d6332f"/><rect x="29.3" y="62.2" width="6" height="2.2" fill="#d6332f"/><path d="M26 74h29" stroke="#fff" stroke-width="1.8" opacity=".85"/>`;
+  if(S.scarf){const[a,b]=S.scarf;s+=`<path d="M28 49.5Q40.5 56 53 49.5" stroke="${a}" stroke-width="5.2" fill="none" stroke-linecap="round"/><path d="M31 51.5l2.4-2.6M36 53.2l2-3M42 53.4l2-3.1M47.5 52l2.2-2.8" stroke="${b}" stroke-width="1.6"/><path d="M39 53l-1 12.5h5l-.6-12.5Z" fill="${a}"/><path d="M38.2 58.5h4.6M38 62h4.8" stroke="${b}" stroke-width="1.4"/>`}
   let top=21;
   if(hd==='human'){
     s+=`<circle cx="27.5" cy="36" r="3.4" fill="${S.skin}"/><circle cx="40" cy="33" r="15" fill="${S.skin}"/>`;
     s+=`<path d="M25 33Q24 17 40 17Q55 17 56 29Q50 22 41 24Q33 24 30 33Z" fill="${S.hair}"/>`;
     s+=`<ellipse cx="45" cy="33" rx="1.9" ry="2.4" fill="#1b1216"/><ellipse cx="52" cy="33" rx="1.9" ry="2.4" fill="#1b1216"/><ellipse cx="42.5" cy="39.5" rx="2.6" ry="1.5" fill="#e0806a" opacity=".4"/><path d="M48.6 34.6Q51.2 37.6 48.9 38.4" stroke="#0000002e" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M46 41.5Q49.5 44 53 41" stroke="#5a2a20" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
     if(S.goggles)s+=`<path d="M25 31H42" stroke="#333" stroke-width="2"/><rect x="41" y="28.5" width="15" height="8" rx="4" fill="#5ec8e8cc" stroke="#333" stroke-width="1.5"/>`;
+    if(S.ski)s+=`<path d="M25 30.5Q40 26.5 57 29.5" stroke="#1b1b22" stroke-width="3" fill="none"/><rect x="40" y="26.5" width="17" height="9" rx="4.5" fill="url(#skig)" stroke="#1b1b22" stroke-width="1.5"/><defs><linearGradient id="skig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset=".5" stop-color="#ff7a2a"/><stop offset="1" stop-color="#c13bff"/></linearGradient></defs><path d="M43 29l3-1.5" stroke="#fff" stroke-width="1.2" opacity=".8"/>`;
     if(S.net)s+=`<path d="M25 30Q25 16 40 16Q55 16 55 30Z" fill="#ffffff44" stroke="#fff" stroke-width=".7" stroke-dasharray="1.6 1.4"/>`;
     if(S.helmet){s+=`<circle cx="40" cy="33" r="19.5" fill="#bfe6ff30" stroke="#eef2f6" stroke-width="3.5"/><path d="M47 20Q55 24 56.5 31" stroke="#fff" stroke-width="2" fill="none" opacity=".85"/>`;top=16}
   }else if(hd==='skull'){
@@ -2258,6 +2290,7 @@ function botsFor(day){
 const dayShift=(k,d)=>{const [y,m,dd]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd+d)).toISOString().slice(0,10)};
 let lbDay='today',LBARCH=0;const lbKey=()=>lbDay==='today'?TODAY:lbDay;
 const safeEq=e=>{const o={...DEF_EQ};if(e)for(const k in DEF_EQ)if(e[k]&&ITEMS[e[k]]&&ITEMS[e[k]].k===k)o[k]=e[k];return o};
+let LBALL='';
 async function renderLb(){
   const B=$('#lbBody'),day=lbKey(),has=!!DAILY[day],isT=day===TODAY,last=pastDays()[0]||dayShift(TODAY,-1);
   B.innerHTML=`<div class="phead"><img class="crest sm" src="logo.png" alt=""><div><h1>${isT?"Today's dig":day===dayShift(TODAY,-1)?"Yesterday's dig":longDay(day)}</h1><p>${has?`Daily dig #${DAYNUM(day)}${isT?` · resets in ${untilReset()}`:' · final'}`:'No daily dig that day'}</p></div></div>
@@ -2270,7 +2303,7 @@ async function renderLb(){
   if(ONLINE&&!LBARCH){LBARCH=1;loadArchive().then(()=>{if($('#pgLb').classList.contains('on')&&$('#lbPick')&&$('#lbPick').options.length-1<pastDays().length)renderLb()})}
   if(!has)return;
   let real=[],note='';
-  if(ONLINE){try{real=await rpc('get_leaderboard',{p_day:day})||[]}catch(e){note="Couldn't reach the leaderboard right now."}}
+  const all=LBALL===day;if(ONLINE){try{real=await rpc('get_leaderboard',all?{p_day:day,p_all:true}:{p_day:day})||[]}catch(e){note="Couldn't reach the leaderboard right now."}}
   if(day!==lbKey())return;
   const rows=[...real,...botsFor(day)].sort((a,b)=>b.score-a.score||(a.bot?1:0)-(b.bot?1:0)),isMe=r=>ME&&!r.bot&&r.username===ME.username;
   const peek=day!==TODAY||doneToday();
@@ -2279,9 +2312,11 @@ async function renderLb(){
   $('#lbMain').innerHTML=`<p class="cheatnote">Cheating to get a higher score is discouraged.</p><div class="podium">${podium}</div>
    <p class="dim center small tophint">${rows.length?peek?'Tap someone on the podium to see their answers':"Finish today's dig to see the top 3's answers":''}</p><div id="topAns"></div>
    ${rows.length>3?`<div class="shd ssec2"><h3>Rankings</h3><span class="timer">${rows.length} diggers</span></div>`:''}<ol class="lb" start="4">${rows.slice(3).map((r,i)=>`<li class="${isMe(r)?'me':''}"><b>${i+4}</b><span>${nameTag(r.username,(isMe(r)?EQ():safeEq(r.equipped)).tag)}${r.bot?'<i class="botm" title="Bot" aria-label="bot">🤖</i>':`<span class="trw" data-u="${esc(r.username)}"></span>`}</span><em>${r.score}</em></li>`).join('')}</ol>
+   ${!all&&real.length&&+real[0].total>real.length?`<button type="button" class="big sm lbmore" id="lbMore">See More <small>${fmt(+real[0].total-real.length)} more diggers</small></button>`:''}
    ${ME&&myIdx<0&&isT?`<p class="dim center">Finish today's daily dig and your score lands here automatically.</p>`:''}
-   <p class="dim center small lbfoot">${real.length} real ${real.length===1?'player':'players'} · bot accounts are labeled${note?' · '+note:''}</p>`;
+   <p class="dim center small lbfoot">${fmt(real.length&&+real[0].total||0)} real ${+(real.length&&real[0].total)===1?'player':'players'} · bot accounts are labeled${note?' · '+note:''}</p>`;
   loadTrophies().then(fillTrophies);
+  const mb=$('#lbMore');if(mb)mb.onclick=()=>{SFX.click();mb.disabled=true;mb.firstChild.textContent='Loading… ';LBALL=day;const y=scrollY;renderLb().then(()=>scrollTo(0,y))};
   if(peek)$('#lbMain').querySelectorAll('[data-top]').forEach(b=>b.onclick=()=>showTop(day,rows[+b.dataset.top],+b.dataset.top,isMe(rows[+b.dataset.top])));
 }
 /* top 3 answer breakdowns */
@@ -3046,8 +3081,8 @@ let plQ='',plSort='new',plRows=[],plSeq=0;
 async function renderPlayers(more){
   const B=$('#plBody');if(!ADMIN){closePages();return}
   if(!$('#plForm')){B.innerHTML=`<div class="phead"><div><h1>Players</h1><p>Search accounts, ban trolls, pull scores off the leaderboard, fix coins.</p></div></div>
-    <div class="seg" id="plTabs"><button type="button" data-t="all">All accounts</button><button type="button" data-t="online">Online now <span id="plOnN"></span></button></div>
-    <div id="plOnline" hidden></div><div id="plAll">
+    <div class="seg" id="plTabs"><button type="button" data-t="all">All accounts</button><button type="button" data-t="online">Online now <span id="plOnN"></span></button><button type="button" data-t="check">Score check <span id="plChN"></span></button></div>
+    <div id="plOnline" hidden></div><div id="plCheck" hidden></div><div id="plAll">
     <form id="plForm" class="plsearch"><input id="plQ" placeholder="search usernames (blank = everyone)" autocapitalize="off" spellcheck="false"><button class="big sm">Search</button></form>
     <div class="seg three" id="plSort">${[['new','Newest'],['coins','Richest'],['name','A–Z']].map(([k,n])=>`<button type="button" data-s="${k}">${n}</button>`).join('')}</div>
     <p class="dim small" id="plSum"></p><div id="plList"></div><button type="button" class="chipbtn" id="plMore" hidden>Load more</button></div>`;
@@ -3056,8 +3091,9 @@ async function renderPlayers(more){
     $('#plSort').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{plSort=b.dataset.s;SFX.click();renderPlayers()});
     $('#plMore').onclick=()=>renderPlayers(true)}
   $('#plTabs').querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===plTab));
-  $('#plAll').hidden=plTab!=='all';$('#plOnline').hidden=plTab!=='online';
+  $('#plAll').hidden=plTab!=='all';$('#plOnline').hidden=plTab!=='online';$('#plCheck').hidden=plTab!=='check';
   if(plTab==='online')return renderOnline();
+  if(plTab==='check')return renderCheck();
   $('#plSort').querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===plSort));
   if(document.activeElement!==$('#plQ'))$('#plQ').value=plQ;const L=$('#plList'),M=$('#plMore'),seq=++plSeq;if(!more&&!plRows.length)L.innerHTML='<p class="dim">Loading…</p>';
   let d;try{d=await rpc('admin_players2',{p_pw:ADMIN,p_q:plQ,p_sort:plSort,p_off:more?plRows.length:0})}catch(e){L.innerHTML=`<p class="err">${esc(e.missing?'Run supabase/11-admin-players-all.sql first.':e.message)}</p>`;return}
@@ -3081,6 +3117,28 @@ async function renderPlayers(more){
 }
 Object.assign(PAGES,{pgParty:()=>renderParty(),pgInbox:()=>renderInbox(),pgPlayers:()=>{plRows=[];renderPlayers()}});
 /* keep the player list live: refresh every 15s while it's open (skipped while typing or after loading extra pages) */
+/* score check: runs the server flagged as possibly not legit (supabase/24-score-check.sql) */
+let ckDay='';
+const SUSPC=n=>n>=70?'#ff5a5a':n>=40?'#ffb03a':'#7ad97a';
+async function renderCheck(){
+  const L=$('#plCheck'),day=ckDay||TODAY;if(!L.innerHTML)L.innerHTML='<p class="dim">Loading…</p>';
+  let rows;try{rows=await rpc('admin_flagged',{p_pw:ADMIN,p_day:day})}catch(e){L.innerHTML=`<p class="err">${esc(e.missing?'Run supabase/24-score-check.sql first.':e.message)}</p>`;return}
+  if(plTab!=='check')return;
+  const held=rows.filter(r=>r.status==='held').length;$('#plChN').textContent=held?`(${held})`:'';
+  const days=[TODAY,...pastDays()].slice(0,30);
+  const tl=l=>(l||[]).map((a,i)=>{const t=+a.ti,c=t>=0?TIERS[t].c:'#9a96a0',sec=a.ms?(a.ms/1000).toFixed(1)+'s':'?',f=[a.pa?'pasted':'',a.hid>2500?`tab away ${(a.hid/1000).toFixed(0)}s`:'',a.k===0&&a.len>=3&&!a.pa&&!a.mob?'no keys':'',a.mob?'phone':''].filter(Boolean).join(', ');
+    return `<span class="ckans" style="border-color:${c}66"><b style="color:${c}">${t>=0?TIERS[t].pts:0}</b> ${a.n?esc(a.n):'<i>missed</i>'} <small>${sec}${f?' · '+esc(f):''}</small></span>`}).join('');
+  L.innerHTML=`<label class="lbpick">Day <select id="ckPick">${days.map(k=>`<option value="${k}" ${k===day?'selected':''}>${k===TODAY?'Today':longDay(k)}${DAILY[k]?` · #${DAYNUM(k)}`:''}</option>`).join('')}</select></label>
+   <p class="dim small">Every daily score gets a suspicion score from 0 to 100 when it's posted. 70+ is <b>held</b>: hidden from the leaderboard with no coins until you approve it. 40–69 is posted but listed here to look at.</p>
+   ${rows.length?rows.map(r=>`<div class="plrow ckrow ${r.status}"><div class="cksus" style="--c:${SUSPC(r.susp)}"><b>${r.susp}</b><small>sus</small></div>
+    <div class="plinfo"><b>${esc(r.username)}</b> <span class="pill ${r.status==='held'||r.status==='removed'?'bad':''}">${r.status==='ok'?'on the board':r.status}</span> <small>${r.score} pts</small>
+    <ul class="ckwhy">${(r.reasons||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="cklog">${tl(r.log)}</div></div>
+    <div class="plact">${r.status!=='approved'?`<button class="chipbtn" data-ok="${esc(r.username)}">✓ Approve</button>`:''}${r.status!=='removed'?`<button class="chipbtn danger" data-no="${esc(r.username)}">Remove</button>`:''}</div></div>`).join(''):'<p class="dim">Nothing flagged for this day.</p>'}`;
+  $('#ckPick').onchange=e=>{ckDay=e.target.value;renderCheck()};
+  const act=async(b,a)=>{const u=b.dataset.ok||b.dataset.no;if(a==='remove'&&!confirm(`Remove ${u}'s score? It comes off the leaderboard and they lose the coins it paid.`))return;b.textContent='…';
+    try{await rpc('admin_review',{p_pw:ADMIN,p_name:u,p_day:day,p_action:a});renderCheck()}catch(e){b.textContent=e.message}};
+  L.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>act(b,'approve'));L.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>act(b,'remove'));
+}
 /* who's online and what they're doing */
 let plTab='all';
 const PLACE={menu:['🏠','Home screen'],daily:['⛏️','Daily dig'],endless:['∞','Endless dig'],archive:['🗄️','Archive replay'],practice:['⏳','Time machine'],results:['📊','Results screen'],
