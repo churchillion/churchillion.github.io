@@ -1644,7 +1644,7 @@ $('#rndBtn').onclick=()=>start('endless');
 function pips(){$('#pips').innerHTML=G.prompts.map((_,i)=>{const r=G.log[i];return `<i class="${i===G.i&&!r?'cur':''}" style="${r?`background:${r.ti>=0?TIERS[r.ti].c:'#5a5560'};border-color:transparent`:''}"></i>`}).join('');$('#pipl').textContent=`PROMPT ${Math.min(G.i+1,LEN)} OF ${LEN}`}
 function hud(){countTo($('#hDepth'),G.shownDepth,G.depth,'m');countTo($('#hScore'),G.shownScore,G.score,'');G.shownDepth=G.depth;G.shownScore=G.score}
 function countTo(el,a,b,suf,ms=900){const t0=performance.now();const f=n=>{const k=clamp((n-t0)/ms,0,1),e=1-(1-k)**3;el.textContent=fmt(a+(b-a)*e)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-function saveDaily(state){if(G.mode!=='daily')return;const old=store.get('churchillion:daily:'+G.day)||{};store.set('churchillion:daily:'+G.day,{posted:old.posted,tainted:G.tainted||old.tainted,state,at:G.i,ps:G.pstart||null,score:G.score,depth:G.depth,log:G.log.map(l=>({raw:l.raw,ti:l.ti,pts:l.pts,name:l.name}))})}
+function saveDaily(state){if(G.mode!=='daily')return;const old=store.get('churchillion:daily:'+G.day)||{};store.set('churchillion:daily:'+G.day,{posted:old.posted,tainted:G.tainted||old.tainted,state,at:G.i,ps:G.pstart||null,score:G.score,depth:G.depth,log:G.log.map(l=>({raw:l.raw,ti:l.ti,pts:l.pts,name:l.name,tm:l.tm}))})}
 
 async function start(mode,list,day){
   SFX.click();ac();build();setCam(0);
@@ -1668,7 +1668,7 @@ function ask(){
   const inp=$('#ans');inp.value='';inp.disabled=false;$('#dropBtn').disabled=false;setTimeout(()=>inp.focus(),350);
   const C=2*Math.PI*25,fg=$('#ringFg');fg.style.strokeDasharray=C;$('#ring').classList.remove('hurry');
   /* a resumed daily keeps the clock that was already running for this prompt, so refreshing never buys time */
-  const el=Math.max(0,G.resumeEl||0);G.resumeEl=0;G.pstart=Date.now()-el*1000;saveDaily('playing');
+  const el=Math.max(0,G.resumeEl||0);G.resumeEl=0;G.pstart=Date.now()-el*1000;G.tm={t0:performance.now()-el*1000,k:0,f:0,pa:0,hid:0,hs:document.hidden?performance.now():0,bl:0,rl:el>0?1:0};saveDaily('playing');
   let t0=performance.now()-el*1000,lt=performance.now(),last=SECS;$('#secs').textContent=Math.max(0,Math.ceil(SECS-el));
   $('#xray').innerHTML='X-RAY · '+[...P.list[4],...P.list[3].slice(0,2)].map(esc).join(' · ');$('#xray').hidden=!TOY.xray;
   G.timer=setInterval(()=>{const now=performance.now();if(TOY.freeze)t0+=now-lt;lt=now;$('#ring').classList.toggle('frozen',!!TOY.freeze);const left=Math.max(0,SECS-(now-t0)/1000),s=Math.ceil(left);fg.style.strokeDashoffset=C*(1-left/SECS);
@@ -1698,7 +1698,7 @@ async function land(hit,raw,timeout){
   const inp=$('#ans');inp.disabled=true;$('#dropBtn').disabled=true;inp.blur();
   if(timeout)SFX.timeup();
   const ti=hit?hit.ti:-1,pts=ti>=0?TIERS[ti].pts:0,shown=hit?hit.name:raw;
-  G.log[G.i]={P:G.prompts[G.i],raw,ti,pts,name:shown};
+  G.log[G.i]={P:G.prompts[G.i],raw,ti,pts,name:shown,tm:runTm(raw,hit)};
   G.depth+=pts*M_PER_PT;G.score+=pts;saveDaily('playing');G.depth-=pts*M_PER_PT;G.score-=pts;
   $('#prompt').classList.remove('on');$('#dock').classList.remove('on');
   await wait(350);
@@ -2466,10 +2466,10 @@ async function postScore(){
   if(!ME)return show(`<span><b>Don't lose this score.</b> Make a free account to post it to today's leaderboard and bank ${s.score} coins.</span><button class="big sm" data-signup>Make an account</button>`);
   if(!s.claimed)rpc('claim_run',{p_visitor:VID,p_token:ME.token,p_day:TODAY}).then(()=>{const t=store.get(DKEY());if(t){t.claimed=true;store.set(DKEY(),t)}}).catch(()=>{});
   if(!s.posted){
-    try{const d=await rpc('submit_score',{p_token:ME.token,p_day:TODAY,p_score:s.score,p_depth:s.depth});s.posted=true;s.dup=!(d&&d.posted);store.set(DKEY(),s);if(!s.dup){s.earned=s.score;store.set(DKEY(),s);refreshProfile(true)}}
+    try{const d=await rpc('submit_score',{p_token:ME.token,p_day:TODAY,p_score:s.score,p_depth:s.depth,p_log:(s.log||[]).map(l=>({n:l.ti>=0?l.name:null,ti:l.ti,pts:l.pts,...(l.tm||{})}))});s.posted=true;s.dup=!(d&&d.posted);s.held=!!(d&&d.held);store.set(DKEY(),s);if(!s.dup&&!s.held){s.earned=s.score;store.set(DKEY(),s);refreshProfile(true)}}
     catch(e){if(/sign in/i.test(e.message))setMe(null);return show(`<span>${esc(e.message)}</span>`)}
   }
-  show(`<span>${s.dup?'Only your first dig of the day counts on the leaderboard.':s.synced?'You played this dig on another device.':`Posted as <b>${esc(ME.username)}</b>${s.earned?` · <b class="gold">+${s.earned} coins</b>`:''}`}</span><button class="chipbtn" id="pLb">See leaderboard</button>`);
+  show(`<span>${s.held?'Your score is being double-checked before it shows on the leaderboard. That can take a little while.':s.dup?'Only your first dig of the day counts on the leaderboard.':s.synced?'You played this dig on another device.':`Posted as <b>${esc(ME.username)}</b>${s.earned?` · <b class="gold">+${s.earned} coins</b>`:''}`}</span><button class="chipbtn" id="pLb">See leaderboard</button>`);
   if(s.earned&&box)loadShopToday().then(()=>{if(!box.isConnected||box.querySelector('.coincard'))return;box.insertAdjacentHTML('beforeend',coinCard(s.earned));const b=$('#ccShop');if(b)b.onclick=()=>openPage('pgShop');box.querySelectorAll('[data-item]').forEach(x=>x.onclick=()=>{openPage('pgShop');openItem(x.dataset.item)})});
 }
 /* after a posted daily: what your new coins can buy */
@@ -3214,6 +3214,15 @@ if(HOLI){
   sn.innerHTML=Array.from({length:42},()=>{const z=2+Math.random()*3.5;return `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.35+Math.random()*.5).toFixed(2)};animation-duration:${(9+Math.random()*12).toFixed(1)}s;animation-delay:-${(Math.random()*20).toFixed(1)}s"></i>`}).join('');
   document.body.append(sn);
 }
+/* ---------- run telemetry for the score check (how each answer was typed) ---------- */
+function runTm(raw,hit){const t=G.tm;if(!t)return {rl:1};const now=performance.now();if(t.hs)t.hid+=now-t.hs,t.hs=document.hidden?now:0;
+  return {ms:Math.round(now-t.t0),k:t.k,ty:t.f?Math.round(now-t.f):0,len:(raw||'').length,pa:t.pa,hid:Math.round(t.hid),bl:t.bl,mi:G.misses||0,fz:hit&&hit.exact===false?1:0,rl:t.rl,mob:matchMedia('(pointer:coarse)').matches?1:0}}
+{const a=$('#ans'),T=()=>G&&G.mode==='daily'&&G.tm&&!G.busy?G.tm:null;
+ a.addEventListener('keydown',e=>{const t=T();if(!t||e.key==='Enter')return;t.k++;if(!t.f)t.f=performance.now()});
+ a.addEventListener('paste',()=>{const t=T();if(t)t.pa++});
+ a.addEventListener('input',e=>{const t=T();if(!t)return;if(e.inputType==='insertFromPaste'||e.inputType==='insertFromDrop')t.pa++;if(!t.f)t.f=performance.now()});
+ const away=()=>{const t=T();if(t&&!t.hs){t.hs=performance.now();t.bl++}},back=()=>{const t=T();if(t&&t.hs){t.hid+=performance.now()-t.hs;t.hs=0}};
+ document.addEventListener('visibilitychange',()=>document.hidden?away():back());addEventListener('blur',away);addEventListener('focus',back);}
 acctUI();refreshProfile();
 }
 </script>
