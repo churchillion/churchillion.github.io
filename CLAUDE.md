@@ -30,6 +30,7 @@
 - Prompts with lots of possible answers (animals, countries, foods…): **500–750 answers max**. Don't go bigger, it takes too long.
 - `prompts2.js` answer strings are ordered most common to rarest, comma-separated, with `|` for aliases. Tiers are cut automatically and the last 2 are "One in a Churchillion".
 - Keep it school-appropriate: no profanity or innuendo in answers.
+- A daily prompt may leave its One in a Churchillion tier empty (`""`, with `x: false`); the results screen skips empty tiers and bots never score that tier.
 - Daily prompts get exactly one "One in a Churchillion" answer and an `x` explanation of why it's the rarest (shown when players hover or tap it on the results screen). `x` can be a string or an `{answer: text}` map; prompts without it show a generic line. Set `x` to `false` to turn off the hover "?" for that prompt.
 
 ## Supabase
