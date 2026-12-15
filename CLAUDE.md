@@ -35,6 +35,7 @@
 
 ## Supabase
 - Migrations live in `supabase/` and are run by hand in the SQL editor, in order.
+- **Giving the owner SQL to run:** never paste long SQL into chat and never send a `.sql`/`.txt` file (those download). Write a Markdown file in the scratchpad (e.g. `run-dig11.md`) holding a one-line heading and the SQL in a ```sql fenced block, and send it with SendUserFile `display: 'render'` so it opens in the side panel to copy. Only a one or two line query may go inline in chat.
 - Tables use RLS with no policies; everything goes through `security definer` RPCs.
 - Every migration ends by revoking execute on all functions, then granting the full public RPC list to `anon, authenticated`. Copy the previous list forward when you add functions.
 - **Never commit the admin password** (or its hash) to the repo. Set it privately in the SQL editor.
