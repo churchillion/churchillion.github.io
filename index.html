@@ -1478,6 +1478,7 @@ function dl(a,b,max=9){
 const STOPW=new Set(['the','and','of','a','an','in','on','for','to','club','team','with','de','la','le','el','new','old','great','little','big','red','black','white','one','two']);
 function judge(P,raw){
   const n=norm(raw);if(!n)return null;
+  if(P.no){if(!P.noS)P.noS=new Set(P.no.map(norm));if(P.noS.has(n)||P.noS.has(n.replace(/ /g,'')))return null}
   for(const k of [n,n.replace(/s$/,''),n+'s',n.replace(/es$/,''),n.replace(/ies$/,'y')])if(P.map.has(k))return {...P.map.get(k),exact:true};
   if(!P.flat){P.flat=new Map();for(const [k,v] of P.map){const f=k.replace(/ /g,'');if(!P.flat.has(f))P.flat.set(f,{k,v})}}
   const nf=n.replace(/ /g,'');
